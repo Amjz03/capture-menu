@@ -256,15 +256,13 @@ class Settings(QtWidgets.QWidget):
                 self.pc_rows.addLayout(line)
 
     def _pick_picture(self, screen: QtGui.QScreen):
-        """The panel's picture, picked each time the page opens: the newest capture, or with none yet,
-        the screen as it is now (taken before the page covers it)."""
+        """The panel's picture: what's on the screen right now, the game or the desktop, taken each time
+        the page opens, before it covers the screen (the app's own windows, the menu, left out)."""
         if not self.TABS:
             return
-        shot = next((t for t in (self.ctl.thumb(p) for p in self.ctl.recent_items()[:12]) if t), None)
-        if shot:
-            self.preview.set_picture(shot)
-        else:
-            self.preview.pixmap = screen.grabWindow(0)
+        ui_theme.out_of_capture(True)
+        self.preview.pixmap = screen.grabWindow(0)
+        ui_theme.out_of_capture(False)
 
     _gpu = ""
 
