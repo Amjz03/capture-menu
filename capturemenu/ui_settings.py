@@ -207,9 +207,6 @@ class Settings(QtWidgets.QWidget):
         codec = obs_client.codec_of(enc).upper().replace("H264", "H.264")
         quality = dict(next(r.choices for r in self.rows if r.key == "quality")).get(cfg["quality"], "")
         self.preview.tag = f"{h}p  ·  {cfg['fps']} FPS  ·  {quality}  ·  {codec}"
-        if self.preview.pixmap.isNull():
-            shot = next((t for t in (self.ctl.thumb(p) for p in self.ctl.recent_items()[:12]) if t), None)
-            self.preview.set_picture(shot)
         self.preview.update()
 
         def mb(c, e):
@@ -257,6 +254,17 @@ class Settings(QtWidgets.QWidget):
                     line.addWidget(chip)
                 line.addStretch()
                 self.pc_rows.addLayout(line)
+
+    def _pick_picture(self, screen: QtGui.QScreen):
+        """The panel's picture, picked each time the page opens: the newest capture, or with none yet,
+        the screen as it is now (taken before the page covers it)."""
+        if not self.TABS:
+            return
+        shot = next((t for t in (self.ctl.thumb(p) for p in self.ctl.recent_items()[:12]) if t), None)
+        if shot:
+            self.preview.set_picture(shot)
+        else:
+            self.preview.pixmap = screen.grabWindow(0)
 
     _gpu = ""
 
@@ -709,9 +717,11 @@ class Settings(QtWidgets.QWidget):
         if self.encoder is None:
             threading.Thread(target=lambda: runtime.safe_emit(self.encoder_ready, obs_client.pick_encoder(obs_client.gpu_names(), preferences.load_state().get("failed_encoders", []))),
                              daemon=True).start()
+        screen = windows.ui_screen(fresh)
+        self._pick_picture(screen)
         self._refresh()
         ui_theme.dress(self)
-        self.place(windows.ui_screen(fresh))
+        self.place(screen)
         self.show()
         ui_theme.bring_to_front(self)
         self.rows[0].setFocus()
@@ -1086,8 +1096,7 @@ class Welcome(Settings):
                 obs_client.gpu_names(), preferences.load_state().get("failed_encoders", []))), daemon=True).start()
         self._ask_gpu()
         screen = windows.ui_screen(True)
-        if self.preview.pixmap.isNull():    # nothing recorded yet: the screen as it is now, before the page covers it
-            self.preview.pixmap = screen.grabWindow(0)
+        self._pick_picture(screen)
         self._show_section(self.tabs[0][2])
         self._refresh()
         ui_theme.dress(self)

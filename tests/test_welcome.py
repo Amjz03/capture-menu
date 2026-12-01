@@ -110,6 +110,27 @@ s = ui_settings.Settings(ctl)
 assert {"mic_on", "buffer_minutes", "double_press_seconds", "hotkey", "clips_dir"} <= {r.key for r in s.rows}
 print("in Settings PASS")
 
+# Settings' picture is picked each time it opens: the newest capture, or the screen when there's none
+from PySide6 import QtGui
+pics = []
+for i, colour in enumerate(("red", "blue")):
+    img = QtGui.QImage(64, 36, QtGui.QImage.Format_RGB32); img.fill(QtGui.QColor(colour))
+    img.save(str(tmp / f"thumb{i}.png")); pics.append(tmp / f"thumb{i}.png")
+items = []
+ctl.recent_items = lambda: list(items)
+ctl.thumb = lambda p: p
+grabbed = []
+QtGui.QScreen.grabWindow = lambda self, *a: (grabbed.append(True), QtGui.QPixmap(8, 8))[1]
+s.open((2560, 1440)); s.hide()
+assert grabbed and s.preview.pixmap.width() == 8, "nothing recorded yet: the screen"
+items[:] = [pics[0]]
+s.open((2560, 1440)); s.hide()
+assert s.preview.pixmap.toImage().pixelColor(1, 1) == QtGui.QColor("red")
+items[:] = [pics[1], pics[0]]          # a new capture since: Settings shows it the next time it opens
+s.open((2560, 1440)); s.hide()
+assert s.preview.pixmap.toImage().pixelColor(1, 1) == QtGui.QColor("blue")
+print("picture follows the newest capture PASS")
+
 # a new version found in the background: Settings shows it, the notice opens Settings on it
 from capturemenu import ui_notices
 s._on_update_found({"version": "9.9.9", "page": "", "url": None, "size": 0, "digest": None})
