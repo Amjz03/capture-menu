@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.0.49 · 2026-12-01
+
+- **Settings shows what's on your screen right now:** the picture beside the settings is the game or the desktop as it is when Settings opens, taken each time, without Capture Menu's own windows in it.
 ## 0.0.48 · 2026-12-01
 
 - **The first start looks like Settings now,** in four short steps: Basics, Recording, Controls and Library down the side, a tick on each one done, and Next / Back between them. What you'll get sits beside them, with a picture of your screen until something is recorded. "You can change it later in Settings" is said once, under each step's title.
