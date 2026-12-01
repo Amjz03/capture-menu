@@ -546,5 +546,11 @@
   "plays everywhere": "يشتغل في كل مكان",
   "Show the QR code": "اعرض رمز QR",
   "This week": "هذا الأسبوع",
-  "All earlier captures": "كل اللقطات السابقة"
+  "All earlier captures": "كل اللقطات السابقة",
+  "Welcome": "مرحبًا",
+  "Basics": "الأساسيات",
+  "Next": "التالي",
+  "Step {n} of {total} · You can change any of it later in Settings": "الخطوة {n} من {total} · يمكنك تغيير أي منها لاحقًا من الإعدادات",
+  "Save the last": "احفظ آخر",
+  "Any of them, any time, all from the same recording.": "أيّها شئت، في أي وقت، وكلها من التسجيل نفسه."
 }

@@ -1206,6 +1206,7 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
         self.on_activate = None
         self.stacked = False                  # Settings: name, explanation, then the choices under them, as a card
         self.before_focus = None              # Settings shows the row's section first (a hidden row takes no focus)
+        self.foot = None                      # value -> (bold part, line under it): more under the choices
         self.setFixedHeight(self.H)
         self.setFocusPolicy(Qt.StrongFocus)
         self.setCursor(Qt.PointingHandCursor)
@@ -1232,8 +1233,8 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
         except (TypeError, ValueError, KeyError):
             return        # the page is still filling its rows in: an explanation may read another row's value
         metrics = QtGui.QFontMetrics(ui_theme.font(15 if self.stacked else 14))
-        if self._below():       # pad 14, name, gap, explanation, gap 10, choices 50, pad 14
-            height = int(self._seg_top() + 50 + 14)
+        if self._below():       # pad 14, name, gap, explanation, gap 10, choices 50, (foot,) pad 14
+            height = int(self._seg_top() + 50 + 14 + self._foot_h())
             if height != self.height():
                 self.setFixedHeight(height)
             return
@@ -1353,6 +1354,31 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
 
     def _seg_top(self) -> float:
         return self._desc_rect().bottom() + 10
+
+    def _foot_doc(self) -> QtGui.QTextDocument | None:
+        """The lines under the choices: a lead in the explanation's colour, the part that matters in bold."""
+        if not self.foot:
+            return None
+        try:
+            lead, bold, line = self.foot(self.value)
+        except (TypeError, ValueError, KeyError):
+            return None
+        doc = QtGui.QTextDocument()
+        doc.setDefaultFont(ui_theme.font(15))
+        opt = doc.defaultTextOption()
+        opt.setTextDirection(Qt.RightToLeft if language.is_rtl() else Qt.LeftToRight)
+        opt.setAlignment(language.lead())
+        doc.setDefaultTextOption(opt)
+        doc.setDocumentMargin(0)
+        doc.setTextWidth(max(100, self.width() - 58))
+        esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")
+        doc.setHtml(f'<div style="color: rgba(236,240,250,214)">{esc(lead)} <b style="color: {ui_theme.INK}">'
+                    f'{esc(bold)}</b><br>{esc(line)}</div>')
+        return doc
+
+    def _foot_h(self) -> float:
+        doc = self._foot_doc() if self._below() else None
+        return doc.size().height() + 8 if doc else 0
 
     def _segments(self) -> list[QtCore.QRectF]:
         """Where each choice sits when they're all shown at once (empty: too many or too long for that)."""
@@ -1531,6 +1557,12 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
                 p.setPen(QtGui.QColor(236, 240, 250, 214))
                 p.setFont(ui_theme.font(17))
             p.drawText(seg, Qt.AlignCenter, label)
+        doc = self._foot_doc()
+        if doc is not None:
+            p.save()
+            p.translate(29, self._value_rect().bottom() + 10)
+            doc.drawContents(p)
+            p.restore()
 
 
 def back_button(on_click) -> QtWidgets.QPushButton:

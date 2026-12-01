@@ -61,9 +61,9 @@ class Settings(QtWidgets.QWidget):
         sl = QtWidgets.QVBoxLayout(self.side)
         sl.setContentsMargins(20, 28, 20, 22)
         sl.setSpacing(6)
-        page_title = QtWidgets.QLabel(language.tr("Settings"), objectName="vTitle")
-        page_title.setContentsMargins(8, 0, 0, 18)
-        sl.addWidget(page_title)
+        self.page_title = QtWidgets.QLabel(language.tr("Settings"), objectName="vTitle")
+        self.page_title.setContentsMargins(8, 0, 0, 18)
+        sl.addWidget(self.page_title)
         self.tabs_row = QtWidgets.QVBoxLayout()
         self.tabs_row.setSpacing(6)
         sl.addLayout(self.tabs_row)
@@ -357,7 +357,7 @@ class Settings(QtWidgets.QWidget):
                                    self._codec_text)
         self._row("buffer_minutes", "Replay buffer", "choice",
                   [(m, language.tr("{n} min", n=m)) for m in (5, 10, 15, 30, 60)], self._buffer_text,
-                  custom=lambda v: language.tr("{n} min", n=v))
+                  custom=lambda v: language.tr("{n} min", n=v)).foot = self._lengths_foot
         self._row("voice_track", "Voice on its own track", "bool",
                   describe=lambda v: "So you can share a clip with or without your voice")
         self._row("hdr", "HDR", "choice", [("auto", "Auto"), ("off", "Off")],
@@ -532,6 +532,12 @@ class Settings(QtWidgets.QWidget):
                               obs_client.choose_encoder(self.encoder or "nvenc_av1", self._plan_cfg()["video_codec"]))
         return language.tr("The longest clip you can save. Takes up to {gb} GB on the drive, not RAM", gb=f"{mb / 1024:.1f}")
 
+    def _lengths_foot(self, v) -> tuple[str, str, str]:
+        """Under the buffer's choices: every length Save recent offers that fits in it."""
+        secs = [s for s in sorted(self.ctl.cfg["durations_seconds"]) if s <= int(v or 30) * 60]
+        return (language.tr("Save the last"), " · ".join(language.duration_label(s, short=True) for s in secs),
+                language.tr("Any of them, any time, all from the same recording."))
+
     def values(self) -> dict:
         return {r.key: r.value for r in self.rows if not r.key.startswith("_")}
 
@@ -697,15 +703,7 @@ class Settings(QtWidgets.QWidget):
                 found = "offline"
             runtime.safe_emit(self.mics_ready, found)
         threading.Thread(target=ask_obs, daemon=True).start()
-        if self.TABS and not self._gpu and not getattr(self, "_gpu_asked", False):
-            self._gpu_asked = True
-
-            def ask_gpu():
-                names = obs_client.gpu_names()
-                found = next((n for n in names if any(k in n.lower() for k in ("nvidia", "geforce", "radeon", "arc"))),
-                             names[0] if names else "")
-                runtime.safe_emit(self.gpu_ready, found)
-            threading.Thread(target=ask_gpu, daemon=True).start()
+        self._ask_gpu()
         if self.encoder is None:
             self.encoder = getattr(self.ctl, "best_encoder", None)
         if self.encoder is None:
@@ -717,6 +715,19 @@ class Settings(QtWidgets.QWidget):
         self.show()
         ui_theme.bring_to_front(self)
         self.rows[0].setFocus()
+
+    def _ask_gpu(self):
+        """The graphics card's name for the panel, found once in the background."""
+        if not self.TABS or self._gpu or getattr(self, "_gpu_asked", False):
+            return
+        self._gpu_asked = True
+
+        def ask_gpu():
+            names = obs_client.gpu_names()
+            found = next((n for n in names if any(k in n.lower() for k in ("nvidia", "geforce", "radeon", "arc"))),
+                         names[0] if names else "")
+            runtime.safe_emit(self.gpu_ready, found)
+        threading.Thread(target=ask_gpu, daemon=True).start()
 
     PANEL_W = 1000
 
@@ -904,98 +915,149 @@ class Settings(QtWidgets.QWidget):
 
 
 class Welcome(Settings):
-    """The first start: the choices worth making before anything is recorded, each saying it can be
-    changed later in Settings. The language comes first, so the rest are read in it. Same page and
-    rows as Settings; Start saves them and setup goes on, OBS set up with them. Choices the app only
-    reads as it starts (keys, controller button, double press, folder) restart it once on Start.
-    Which screen and HDR are only asked when there's a choice (two screens, Windows HDR on)."""
+    """The first start: the choices worth making before anything is recorded, laid out like Settings
+    (the steps down the side, their questions, what they add up to) in four short steps. The language
+    comes first, so the rest are read in it. Next goes on; Start, on the last step, saves them and setup
+    goes on, OBS set up with them. Choices the app only reads as it starts (keys, controller button,
+    double press, folder) restart it once on Start. Which screen and HDR are only asked when there's
+    a choice (two screens, Windows HDR on)."""
 
-    LATER = "You can change it later in Settings."
     READ_AT_START = ("hotkey", "controller_button", "controller_hold_ms", "double_press_seconds", "clips_dir")
-
-    TABS = False           # short enough to read top to bottom
+    TAB_NAMES = {"BASICS": "Basics", "RECORDING": "Recording", "CONTROLS": "Controls", "LIBRARY": "Library"}
+    TAB_ICONS = {"BASICS": "settings", "RECORDING": "video", "CONTROLS": "gamepad", "LIBRARY": "drive"}
+    step = 0
 
     def __init__(self, ctl: capture_controller.Controller, done):
         self.done = done
         super().__init__(ctl)
         self.setProperty("captureMenuPage", "welcome")
-        self.title.setText(language.tr("Welcome to Capture Menu"))
-        self.save_btn.setText(language.tr("Start"))
-        for b in (self.back_btn, self.defaults_btn, self.cancel_btn):
+        self.page_title.setText(language.tr("Welcome"))
+        for b in (self.defaults_btn, self.cancel_btn):
             b.hide()
 
-    def _later(self, text: str) -> str:
-        first = language.tr(text).rstrip()
-        if not first.endswith((".", "?", "؟", "!")):
-            first += "."      # Settings' own descriptions have no full stop
-        return f"{first} {language.tr(self.LATER)}"
-
     def _build_rows(self):
-        self._section("GENERAL")
+        self._section("BASICS")
         lang = self._row("language", "Which language?", "choice",
                          [("auto", "Default"), *language.LANGUAGES.items()],
-                         lambda v: self._later("The page switches to it right away."))
+                         lambda v: "The page switches to it right away.")
         lang.changed.connect(self._switch_language)
         self._row("start_with_windows", "Start with Windows?", "bool",
-                  describe=lambda v: self._later("Capture Menu and OBS start when you sign in" if v else
-                                                 "Start it yourself from the Start menu"))
+                  describe=lambda v: "Capture Menu and OBS start when you sign in" if v else
+                  "Start it yourself from the Start menu")
+        self._row("mic_on", "Record your microphone?", "bool",
+                  describe=lambda v: "Your voice goes into your clips." if v else "Clips have the game's sound only.")
 
         self._section("RECORDING")
         self._row("buffer_minutes", "How much should it keep?", "choice",
-                  [(m, language.tr("The last {n} min", n=m)) for m in (5, 10, 15, 30, 60)],
-                  lambda v: self._later(language.tr("Takes up to {gb} GB on the drive, not RAM.", gb=f"{self._buffer_gb(v):.1f}")))
-        self._row("double_press_seconds", "What should a double press save?", "choice",
-                  [(0, "Off"), (15, "15 sec"), (30, "30 sec"), (60, "1 min"), (120, "2 min")],
-                  lambda v: self._later("Press twice quickly to save without opening the menu" if v else
-                                        "Double-pressing does nothing extra"),
-                  custom=lambda v: language.tr("{n} sec", n=v))
+                  [(m, language.tr("{n} min", n=m)) for m in (5, 10, 15, 30, 60)],
+                  lambda v: language.tr("Takes up to {gb} GB on the drive, not RAM.", gb=f"{self._buffer_gb(v):.1f}"),
+                  custom=lambda v: language.tr("{n} min", n=v)).foot = self._lengths_foot
         self._row("quality", "What quality?", "choice",
                   [("light", "Light"), ("balanced", "Balanced"), ("high", "High"), ("max", "Max")],
-                  lambda v: self._later("Higher is sharper and makes bigger files."))
+                  lambda v: "Higher is sharper and makes bigger files.")
         self.res_row = self._row("resolution", "What resolution should it record?", "choice", [("native", "Native")],
-                                 lambda v: self._later("Lower uses less space."))
+                                 lambda v: "Lower uses less space.")
         self._row("fps", "How many frames per second?", "choice", [(30, "30 FPS"), (60, "60 FPS"), (120, "120 FPS")],
-                  lambda v: self._later("60 suits every game; 120 is for fast shooters."))
+                  lambda v: "60 suits every game; 120 is for fast shooters.")
         if windows.windows_hdr():
             self._row("hdr", "Record in HDR?", "choice", [("auto", "Auto"), ("off", "Off")],
-                      lambda v: self._later("HDR clips while Windows HDR is on." if v == "auto" else
-                                            "Always normal colours (SDR)"))
+                      lambda v: "HDR clips while Windows HDR is on." if v == "auto" else "Always normal colours (SDR)")
         if len(QtGui.QGuiApplication.screens()) > 1:
             self.screen_row = self._row("capture_screen", "Which screen should it record?", "choice",
-                                        [("follow", "Follow the game")], lambda v: self._later(self._screen_text(v)))
-
-        self._section("DEVICES")
-        self._row("mic_on", "Record your microphone?", "bool",
-                  describe=lambda v: self._later("Your voice goes into your clips." if v else
-                                                 "Clips have the game's sound only."))
+                                        [("follow", "Follow the game")], self._screen_text)
 
         self._section("CONTROLS")
         hk = self._row("hotkey", "Which keys open the menu?", "action",
-                       describe=lambda v: self._later("Press Enter, then the new keys."))
+                       describe=lambda v: "Press Enter, then the new keys.")
         hk.on_activate = self._listen_hotkey
         self._row("controller_button", "Which controller button opens it?", "choice",
                   [("create", "Create / View"), ("ps", "PS / Xbox button"), ("touchpad", "Touchpad"),
                    ("mute", "Mute / Share")],
-                  lambda v: self._later("Like Create on the PS5."))
+                  lambda v: "Like Create on the PS5.")
         # a game that uses the same button (View opens the map in many games on an Xbox pad) keeps its tap
         self._row("controller_hold_ms", "Open it with a press or a hold?", "choice", [(0, "A press"), (400, "A hold")],
-                  lambda v: self._later("Hold keeps a quick tap for the game, if it uses the same button"),
+                  lambda v: "Hold keeps a quick tap for the game, if it uses the same button",
                   custom=lambda v: language.tr("A hold ({n} ms)", n=v))
+        self._row("double_press_seconds", "What should a double press save?", "choice",
+                  [(0, "Off"), (15, "15 sec"), (30, "30 sec"), (60, "1 min"), (120, "2 min")],
+                  lambda v: "Press twice quickly to save without opening the menu" if v else
+                  "Double-pressing does nothing extra",
+                  custom=lambda v: language.tr("{n} sec", n=v))
 
         self._section("LIBRARY")
         folder = self._row("clips_dir", "Where should your clips go?", "action",
-                           describe=lambda v: self._later("A folder per game. 30 minutes can take a few GB."))
+                           describe=lambda v: "A folder per game. 30 minutes can take a few GB.")
         folder.on_activate = self._pick_folder
         self.rows_layout.addStretch()
 
+    # ---- the steps: Next and Back move between them, the side shows where you are
+    def _show_section(self, card: ui_widgets.SettingsCard):
+        super()._show_section(card)
+        self.step = next(i for i, t in enumerate(self.tabs) if t[2] is card)
+        for i, ((b, _, _), (key, _, _)) in enumerate(zip(self.tabs, self._sections)):
+            b.setIcon(ui_theme.qicon("check" if i < self.step else self.TAB_ICONS[key]))   # done: a tick
+        last = self.step == len(self.tabs) - 1
+        self.back_btn.setVisible(self.step > 0)
+        self.save_btn.setText(language.tr("Start") if last else language.tr("Next"))
+        self.save_btn.setIcon(ui_theme.qicon("check", ui_theme.DARK) if last else QtGui.QIcon())
+        self._say_step()
+        self.update_hints()
+
+    def _say_step(self):
+        self.info.setStyleSheet("")
+        self.info.setText(language.tr("Step {n} of {total} · You can change any of it later in Settings",
+                                      n=self.step + 1, total=max(1, len(self.tabs))))
+
+    def _go(self, i: int):
+        card = self.tabs[i][2]
+        self._show_section(card)
+        first = next((r for r in self.rows if r.parent() is card), None)
+        if first is not None:
+            first.setFocus()
+
+    def save(self):
+        """Next (Y / S): the next step; on the last one, Start."""
+        if self.step < len(self.tabs) - 1:
+            self._go(self.step + 1)
+        else:
+            self._start()
+
+    def go_back(self):
+        """Back (◯ / B / Esc): the step before; on the first one, start with what's picked."""
+        if self.step > 0:
+            self._go(self.step - 1)
+        else:
+            self._start()
+
+    def _keep(self) -> tuple[dict, dict]:
+        """Every choice on the page into config.json (Start with Windows is Windows' own entry)."""
+        chosen = self.values()
+        before = self._saved()
+        preferences.save_config({k: v for k, v in chosen.items() if k != "start_with_windows"})
+        if runtime.IS_WINDOWS and chosen.get("start_with_windows") != before.get("start_with_windows"):
+            windows.set_start_with_windows(bool(chosen["start_with_windows"]))
+        self.ctl.cfg.update(chosen)
+        return chosen, before
+
+    def _start(self):
+        chosen, before = self._keep()
+        preferences.update_state(lambda s: s.update(welcomed=True))
+        runtime.log.info("first start: %s", ", ".join(f"{k}={v}" for k, v in chosen.items()))
+        self.hide()
+        if any(chosen.get(k) != before.get(k) for k in self.READ_AT_START):
+            self._restart()     # comes back already welcomed, with the new keys, button and folder
+        else:
+            self.done()
+
     def _switch_language(self, *_):
         """The language is the first question, so the rest are read in it: a different language
-        restarts the app straight back here (these questions are only done once Start is pressed)."""
+        restarts the app straight back here, with what's picked so far (these questions are only
+        done once Start is pressed)."""
         choice = next(r.value for r in self.rows if r.key == "language")
         wanted = language.system_language() if choice not in language.LANGUAGES else choice
         if wanted == language.LANG:
             return
-        preferences.save_config({"language": choice})
+        self._keep()
         runtime.log.info("first start: language %s", choice)
         self.hide()
         self._restart()
@@ -1006,7 +1068,7 @@ class Welcome(Settings):
 
     def _refresh(self):
         super()._refresh()
-        self.info.setText(language.tr("A few quick choices before it starts recording"))
+        self._say_step()
 
     def open(self, screen_px: tuple[int, int] | None = None):
         if screen_px:
@@ -1022,34 +1084,24 @@ class Welcome(Settings):
         if self.encoder is None:     # the quality line's bitrate follows the graphics card, found in the background
             threading.Thread(target=lambda: runtime.safe_emit(self.encoder_ready, obs_client.pick_encoder(
                 obs_client.gpu_names(), preferences.load_state().get("failed_encoders", []))), daemon=True).start()
+        self._ask_gpu()
+        screen = windows.ui_screen(True)
+        if self.preview.pixmap.isNull():    # nothing recorded yet: the screen as it is now, before the page covers it
+            self.preview.pixmap = screen.grabWindow(0)
+        self._show_section(self.tabs[0][2])
         self._refresh()
         ui_theme.dress(self)
-        self.place(windows.ui_screen(True))
+        self.place(screen)
         self.show()
         ui_theme.bring_to_front(self)
         self.rows[0].setFocus()
 
-    def save(self):
-        chosen = self.values()
-        before = self._saved()
-        preferences.save_config({k: v for k, v in chosen.items() if k != "start_with_windows"})
-        if runtime.IS_WINDOWS and chosen.get("start_with_windows") != before.get("start_with_windows"):
-            windows.set_start_with_windows(bool(chosen["start_with_windows"]))
-        self.ctl.cfg.update(chosen)
-        preferences.update_state(lambda s: s.update(welcomed=True))
-        runtime.log.info("first start: %s", ", ".join(f"{k}={v}" for k, v in chosen.items()))
-        self.hide()
-        if any(chosen.get(k) != before.get(k) for k in self.READ_AT_START):
-            self._restart()     # comes back already welcomed, with the new keys, button and folder
-        else:
-            self.done()
-
-    def go_back(self):
-        self.save()        # Esc / B: start with what's picked (the recommended choices if nothing changed)
-
     def update_hints(self):
         pad = input_devices.input_mode().mode != "keyboard"
+        go = "Start" if self.step == len(getattr(self, "tabs", [])) - 1 else "Next"
+        back = self.step > 0
         self.hints.set_items(
-            [("DPAD_UD", "Move"), ("DPAD_LR", "Change"), ("A", "Select"), ("Y", "Start")] if pad
-            else [("k:↑ ↓", "Move"), ("k:← →", "Change"), ("k:Enter", "Select"), ("k:S", "Start")],
+            [("DPAD_UD", "Move"), ("DPAD_LR", "Change"), ("A", "Select"), ("Y", go)] + ([("B", "Back")] if back else [])
+            if pad else
+            [("k:↑ ↓", "Move"), ("k:← →", "Change"), ("k:Enter", "Select"), ("k:S", go)] + ([("k:Esc", "Back")] if back else []),
             input_devices.input_mode().mode)

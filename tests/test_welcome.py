@@ -28,12 +28,29 @@ def welcome():
 
 w = welcome()
 keys = [r.key for r in w.rows]
-one_screen = ["language", "start_with_windows", "buffer_minutes", "double_press_seconds", "quality", "resolution",
-              "fps", "mic_on", "hotkey", "controller_button", "controller_hold_ms", "clips_dir"]
-assert keys in (one_screen, one_screen[:7] + ["capture_screen"] + one_screen[7:]), keys
+steps = [["language", "start_with_windows", "mic_on"], ["buffer_minutes", "quality", "resolution", "fps"],
+         ["hotkey", "controller_button", "controller_hold_ms", "double_press_seconds"], ["clips_dir"]]
+flat = sum(steps, [])
+assert keys in (flat, flat[:7] + ["capture_screen"] + flat[7:]), keys
 assert "hdr" not in keys, "HDR is only asked when Windows HDR is on"
-assert all(r.describe(r.value).endswith("You can change it later in Settings.") for r in w.rows), \
-    [r.describe(r.value) for r in w.rows]
+# four steps down the side, like Settings; the header says which one and that it can all change later
+assert [b.property("name") for b, _, _ in w.tabs] == ["Basics", "Recording", "Controls", "Library"]
+assert [[r.key for r in w.rows if r.parent() is c and r.key != "capture_screen"] for _, _, c in w.tabs] == steps
+assert w.step == 0 and w.back_btn.isHidden() and w.save_btn.text() == "Next"
+assert w.info.text() == "Step 1 of 4 · You can change any of it later in Settings", w.info.text()
+w.save()                          # Next
+assert w.step == 1 and not w.back_btn.isHidden() and w.title.text() == "Recording"
+assert w.focusWidget() is w.rows[3] or not w.isActiveWindow()
+# under How much should it keep?: every length Save recent offers that fits, all from the one recording
+buf = {r.key: r for r in w.rows}["buffer_minutes"]
+assert buf.foot(30)[1] == "15 sec · 30 sec · 1 min · 3 min · 5 min · 15 min · 30 min", buf.foot(30)
+assert buf.foot(5)[1] == "15 sec · 30 sec · 1 min · 3 min · 5 min", buf.foot(5)
+assert buf._foot_h() > 0, "drawn under the choices"
+w.go_back()                       # Back
+assert w.step == 0 and w.isVisible()
+w._go(3)
+assert w.save_btn.text() == "Start" and w.step == 3
+w._go(0)
 # the recommended choices come picked
 v = w.values()
 assert (v["language"], v["buffer_minutes"], v["double_press_seconds"], v["quality"], v["resolution"], v["fps"],
@@ -46,7 +63,8 @@ print(*(f"{r.label} · {r.describe(r.value)}" for r in w.rows), sep="\n")
 rows = {r.key: r for r in w.rows}
 rows["buffer_minutes"].step(-1); rows["quality"].step(1); rows["mic_on"].activate(); rows["fps"].step(1)
 rows["resolution"].step(1); rows["start_with_windows"].activate()
-w.save()
+w.save(); w.save(); w.save(); assert w.isVisible() and w.step == 3
+w.save()                          # Start
 assert not w.isVisible() and len(started) == 1 and restarted == []
 saved = json.loads(preferences.CONFIG_PATH.read_text())
 assert {k: saved[k] for k in ("buffer_minutes", "quality", "mic_on", "fps", "resolution")} == \
@@ -59,7 +77,7 @@ print("choices saved PASS")
 started.clear()
 w2 = welcome()
 {r.key: r for r in w2.rows}["double_press_seconds"].step(1)
-w2.save()
+w2._go(3); w2.save()
 assert restarted == [True] and started == [] and json.loads(preferences.CONFIG_PATH.read_text())["double_press_seconds"] == 60
 print("startup choices restart PASS")
 
@@ -68,8 +86,11 @@ restarted.clear()
 w3 = welcome()
 w3.rows[0].set_value("en", emit=True)
 assert restarted == [] and w3.isVisible(), "the language it's already in: nothing happens"
+{r.key: r for r in w3.rows}["mic_on"].activate()        # picked before the language: comes back with it
 w3.rows[0].set_value("ar", emit=True)
-assert restarted == [True] and not w3.isVisible() and json.loads(preferences.CONFIG_PATH.read_text())["language"] == "ar"
+cfg = json.loads(preferences.CONFIG_PATH.read_text())
+assert restarted == [True] and not w3.isVisible() and cfg["language"] == "ar"
+assert cfg["mic_on"] is True, cfg
 print("language first PASS")
 
 # Esc (◯ / B) starts with what's picked
