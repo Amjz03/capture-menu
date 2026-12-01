@@ -12,6 +12,8 @@ const SET_AR = {
 "Video format": "صيغة الفيديو",
 "Auto": "تلقائي",
 "Replay buffer": "مدة الاحتفاظ",
+"Save the last": "احفظ آخر",
+"Any of them, any time, all from the same recording.": "أيّها شئت، في أي وقت، وكلها من التسجيل نفسه.",
 "Voice on its own track": "صوتك في مسار منفصل",
 "So you can share a clip with or without your voice": "لتشارك المقطع بصوتك أو دونه",
 "HDR": "HDR",
@@ -431,7 +433,9 @@ function makePages(ctx) {
       ["codec", "Video format", (v) => v.codec === "auto" ? tr("{codec}, the best your graphics card can record. Shared copies are always H.264", { codec: "AV1" })
         : v.codec === "h264" ? tr("H.264 plays everywhere; AV1 and HEVC make smaller files") : tr("Smaller files than H.264 at the same quality. Shared copies are always H.264"), "choice",
         [["auto", tr("Auto")], ["av1", "AV1"], ["hevc", "HEVC"], ["h264", "H.264"]]],
-      ["buf", "Replay buffer", (v) => tr("The longest clip you can save. Takes up to {gb} GB on the drive, not RAM", { gb: (sizes(v) * v.buf / 1024).toFixed(1) }), "choice", [5, 10, 15, 30, 60].map((n) => [n, nmin(n)])],
+      ["buf", "Replay buffer", (v) => tr("The longest clip you can save. Takes up to {gb} GB on the drive, not RAM", { gb: (sizes(v) * v.buf / 1024).toFixed(1) }), "choice", [5, 10, 15, 30, 60].map((n) => [n, nmin(n)]),
+        // as the app: under the choices, every length Save recent offers that fits in the buffer
+        (v) => `${tr("Save the last")} <b>${LENS.filter((s) => s !== null && s <= v.buf * 60).map(lenLabel).join(" · ")}</b><br>${tr("Any of them, any time, all from the same recording.")}`],
       ["track", "Voice on its own track", () => tr("So you can share a clip with or without your voice"), "bool"],
       ["hdr", "HDR", (v) => v.hdr === "auto" ? tr("HDR clips while Windows HDR is on. Shared copies get normal colours") : tr("Always normal colours (SDR)"), "choice", [["auto", tr("Auto")], ["off", tr("Off")]]],
       ["col", "Colours", (v) => v.col === "natural" ? tr("Colours exactly as Windows shows them") : tr("More colour and contrast when an HDR screen is recorded in normal colours"), "choice",
@@ -465,8 +469,8 @@ function makePages(ctx) {
     [t.general, "settings", [
       ["boot", "Start with Windows", () => tr("Capture Menu and OBS start when you sign in"), "bool"],
       ["lang", "Language", () => tr("Capture Menu restarts in the new language when you save"), "choice", [["auto", tr("Default")], ["en", "English"], ["ar", "العربية"]]],
-      ["_upd", "Updates", () => st.upd ? tr("You have the newest version, {version}", { version: "0.0.45" }) : tr("Press Enter to look for a new version. Nothing is installed unless you say so"), "action",
-        () => st.upd ? tr("Up to date") : tr("Version {version}", { version: "0.0.45" })],
+      ["_upd", "Updates", () => st.upd ? tr("You have the newest version, {version}", { version: "0.0.49" }) : tr("Press Enter to look for a new version. Nothing is installed unless you say so"), "action",
+        () => st.upd ? tr("Up to date") : tr("Version {version}", { version: "0.0.49" })],
       ["_share", "Share Capture Menu", () => tr("Opens the website, to send its link to anyone"), "action", () => tr("Open the website")],
       ["_def", "Restore defaults", () => tr("Every setting back to how it came. Nothing changes until you save"), "action", () => tr("Restore")]]],
   ];
@@ -477,7 +481,7 @@ function makePages(ctx) {
   function sizes(v) { return kbps(v) * 60 / 8 / 1000 * (v.track ? 1.6 : 1.25); }       // MB a minute
   const fits = (opts) => opts.length <= 6 && opts.reduce((s, o) => s + String(o[1]).length * 9.5 + 40, 0) < 760;
   function rowHtml(r, i) {
-    const [k, label, desc, kind, opts] = r, v = st.vals, on = i === st.row ? " on" : "";
+    const [k, label, desc, kind, opts, foot] = r, v = st.vals, on = i === st.row ? " on" : "";
     const head = `<b>${tr(label)}</b><span>${desc(v)}</span>`;
     if (kind === "bool") return `<div class="set-row line${on}" data-a="row" data-i="${i}"><div>${head}</div><button class="st-sw${v[k] ? " on" : ""}" data-a="flip" data-k="${k}"></button></div>`;
     if (kind === "keys" || kind === "folder" || kind === "action") {
@@ -487,7 +491,7 @@ function makePages(ctx) {
     }
     const cur = opts.findIndex((o) => String(o[0]) === String(v[k]));
     if (fits(opts)) return `<div class="set-row${on}" data-a="row" data-i="${i}">${head}<div class="st-seg">${opts.map(([val, l]) =>
-      `<button data-a="opt" data-k="${k}" data-v="${val}" class="${String(v[k]) === String(val) ? "on" : ""}">${esc(l)}</button>`).join("")}</div></div>`;
+      `<button data-a="opt" data-k="${k}" data-v="${val}" class="${String(v[k]) === String(val) ? "on" : ""}">${esc(l)}</button>`).join("")}</div>${foot ? `<p class="st-foot">${foot(v)}</p>` : ""}</div>`;
     return `<div class="set-row line${on}" data-a="row" data-i="${i}"><div>${head}</div><div class="st-pill">
       <button data-a="step" data-k="${k}" data-v="-1" class="${cur > 0 ? "" : "dim"}">${svg(lang === "ar" ? "right" : "left", 18)}</button><span>${esc(opts[cur][1])}</span>
       <button data-a="step" data-k="${k}" data-v="1" class="${cur < opts.length - 1 ? "" : "dim"}">${svg(lang === "ar" ? "left" : "right", 18)}</button></div></div>`;
