@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.50 · 2026-12-04
+
+- **No OBS Studio to install any more:** Capture Menu records with a recording engine built into it. Setup has nothing to download but FFmpeg, no second program runs beside it, and it uses about half the CPU it did. The OBS Studio earlier versions downloaded is closed on the first start; if you use OBS yourself, it's never touched.
+- **Clips are as long as you ask:** a keyframe every second, so the last 15 sec is 15 seconds, not up to 2 more.
+- **HDR keeps recording when your graphics card falls back to H.264:** in normal colours, instead of not recording at all.
+- **Warnings say what to do:** no more "open OBS to see why", and a warning's fix button now shows in Arabic too.
+- **License: GNU GPL version 2 or later** (it was MIT), as the recording engine and the FFmpeg that come with it are GPL. THIRD-PARTY-NOTICES.md lists every part and where its source is.
 ## 0.0.49 · 2026-12-01
 
 - **Settings shows what's on your screen right now:** the picture beside the settings is the game or the desktop as it is when Settings opens, taken each time, without Capture Menu's own windows in it.
