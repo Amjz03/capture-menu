@@ -42,7 +42,7 @@
 - **Works with a controller:** DualSense, Xbox and most others, with on-screen hints that match.
 - **Follows your game** across monitors and TVs, or always records the screen you pick. The menu shows in your clips and screen shares, but never in its own screenshots.
 - **English and Arabic:** the whole interface, mirrored right to left in Arabic, like the PS5.
-- **One-click install:** Capture Menu records with OBS Studio's engine, built in and set up for your PC automatically: no OBS window and nothing else to install but FFmpeg. If you use OBS yourself, your OBS isn't touched.
+- **One-click install:** the recording engine is built in and set up for your PC automatically: no second program, no window, nothing else to install but FFmpeg.
 
 <p align="center">
   <img src="docs/poster.jpg" alt="Capture Menu over Call of Duty and Red Dead Redemption 2">
@@ -70,7 +70,7 @@ winget install Amjz03.CaptureMenu
 
 **Update:** when a new version is out, a notice says so. Click it, or open Settings → General → **Updates**, and press Enter to install. Capture Menu restarts by itself and keeps your settings and captures. Nothing is downloaded until you press.
 
-**Remove:** Windows **Settings → Apps → Installed apps → Capture Menu → Uninstall**. Your captures, your own OBS (if you have one) and FFmpeg stay.
+**Remove:** Windows **Settings → Apps → Installed apps → Capture Menu → Uninstall**. Your captures and FFmpeg stay.
 
 ## Using it
 
@@ -107,7 +107,7 @@ The updater checks every download against the SHA-256 that GitHub lists for the 
 
 ## Privacy
 
-Capture Menu records with OBS's engine inside the app, on your own PC. The only thing it sends out is a request to GitHub for the latest version number when it starts and once an hour, with nothing about you or your PC in it. Updates download only when you choose to install one. Your clips and screenshots stay on your PC (apart from what you send to your phone over your own Wi-Fi).
+Capture Menu records on your own PC. The only thing it sends out is a request to GitHub for the latest version number when it starts and once an hour, with nothing about you or your PC in it. Updates download only when you choose to install one. Your clips and screenshots stay on your PC (apart from what you send to your phone over your own Wi-Fi).
 
 ## Credits and license
 

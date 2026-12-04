@@ -77,7 +77,7 @@ const SET_AR = {
 "A notice once a day while the clips drive is this low": "تنبيه مرة في اليوم ما دامت المساحة في قرص المقاطع بهذا القدر",
 "No notice when the clips drive runs low": "بدون تنبيه عند انخفاض مساحة قرص المقاطع",
 "Start with Windows": "التشغيل مع ويندوز",
-"Capture Menu and OBS start when you sign in": "يبدأ Capture Menu وOBS عند تسجيل الدخول إلى ويندوز",
+"Capture Menu starts when you sign in": "يبدأ Capture Menu عند تسجيل الدخول إلى ويندوز",
 "Language": "اللغة",
 "Capture Menu restarts in the new language when you save": "يعيد Capture Menu تشغيل نفسه باللغة الجديدة عند الحفظ",
 "Updates": "التحديثات",
@@ -467,7 +467,7 @@ function makePages(ctx) {
       ["low", "Warn me when the drive has less than", (v) => v.low ? tr("A notice once a day while the clips drive is this low") : tr("No notice when the clips drive runs low"), "choice",
         [[0, tr("Never")], [5, ngb(5)], [10, ngb(10)], [20, ngb(20)], [50, ngb(50)]]]]],
     [t.general, "settings", [
-      ["boot", "Start with Windows", () => tr("Capture Menu and OBS start when you sign in"), "bool"],
+      ["boot", "Start with Windows", () => tr("Capture Menu starts when you sign in"), "bool"],
       ["lang", "Language", () => tr("Capture Menu restarts in the new language when you save"), "choice", [["auto", tr("Default")], ["en", "English"], ["ar", "العربية"]]],
       ["_upd", "Updates", () => st.upd ? tr("You have the newest version, {version}", { version: "0.0.49" }) : tr("Press Enter to look for a new version. Nothing is installed unless you say so"), "action",
         () => st.upd ? tr("Up to date") : tr("Version {version}", { version: "0.0.49" })],

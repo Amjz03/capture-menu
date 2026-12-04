@@ -13,18 +13,15 @@ Everything about using and setting up Capture Menu. Back to the [README](../READ
 Setup does all of this by itself:
 
 - installs Capture Menu to `%LOCALAPPDATA%\Programs\CaptureMenu`
-- downloads Capture Menu's **own copy of OBS Studio** (the official release, checked before it's used) into `%LOCALAPPDATA%\CaptureMenu\OBS`, and installs **FFmpeg** if you don't have it
-- turns on that OBS's WebSocket (port 4456) with a random password and saves it to `config.json`
-
-**Your own OBS stays yours.** Capture Menu records with its own OBS, with its own settings, scenes and logs. If you use OBS yourself (to stream or record), it's never changed, closed or restarted, and both run side by side. Capture Menu 0.0.41 and older used your OBS: the first start of a newer version stops only the last-minutes recording it left running there.
-
-**A Windows Firewall message the first time.** When Capture Menu's OBS starts for the first time, Windows may ask whether to allow OBS Studio on your networks. Either answer is fine: Capture Menu only talks to its OBS on this PC, which the firewall doesn't block.
+- installs **FFmpeg** if you don't have it (everything Capture Menu records with comes with it)
 - adds Capture Menu to the Start menu and to Windows startup, and starts it
 - checks everything, and if something isn't ready, offers a log that says what to fix
 
-**First start.** Capture Menu sets up OBS for your PC and restarts it once: your main screen's resolution at 60 FPS, the best encoder for your graphics card (RTX 40/50: AV1, older NVIDIA: HEVC, AMD/Intel: their hardware encoder), a bitrate that suits the resolution, MP4 recordings and a Display Capture source. You'll see *Setting up OBS · 2560×1440 · 60 FPS · NVENC AV1 8000 Kbps*, then *OBS is ready*. It only runs again if your main monitor or graphics card changes.
+**Nothing else to install or keep open.** Capture Menu records with a recording engine built into it (OBS Studio's, see [Credits](../THIRD-PARTY-NOTICES.md)): no second program, no window. If you use OBS Studio yourself, it's never changed, closed or restarted.
 
-**Always on, out of the way.** Capture Menu starts with Windows and runs in the background with no window or taskbar button. A notice says *Capture Menu is running* when the PC starts, and its icon sits next to the clock: click it to open the bar, right-click for the gallery, Settings or Quit. Its OBS starts minimized to the tray too. Only one copy runs at a time.
+**First start.** Capture Menu sets recording up for your PC: your main screen's resolution at 60 FPS, the best encoder for your graphics card (RTX 40/50: AV1, older NVIDIA: HEVC, AMD/Intel: their hardware encoder), a bitrate that suits the resolution, and MP4 recordings. You'll see *Setting up recording · 2560×1440 · 60 FPS · NVENC AV1 8000 Kbps*, then *Ready to record*. If your graphics card can't run that encoder, it moves to the next one by itself.
+
+**Always on, out of the way.** Capture Menu starts with Windows and runs in the background with no window or taskbar button. A notice says *Capture Menu is running* when the PC starts, and its icon sits next to the clock: click it to open the bar, right-click for the gallery, Settings or Quit. Only one copy runs at a time.
 
 ## Using it
 
@@ -165,9 +162,9 @@ Titles like "Boss down on the first try" show in the viewer, Recent row and gall
 
 ### More
 
-- **Mic.** The Mic tile (or **M**) mutes your microphone in OBS; it turns red when off.
+- **Mic.** The Mic tile (or **M**) mutes your microphone; it turns red when off.
 - **Your voice on its own track.** Recordings carry 3 audio tracks: everything, game only and mic only. Players use the first, so clips sound normal; *Without my voice* uses the second.
-- **Monitors and TVs.** The bar, notifications and viewer open on the screen of the window in front. When a game fills a screen, OBS switches to record that screen within about 2 seconds, scaled to your recording resolution. Alt-tabbing to another screen doesn't move it. The last minutes keep what was captured at the time, so minutes before a move show the old screen. To always record one screen instead, pick it in Settings → Devices → Recording screen.
+- **Monitors and TVs.** The bar, notifications and viewer open on the screen of the window in front. When a game fills a screen, recording switches to that screen within about 2 seconds, scaled to your recording resolution. Alt-tabbing to another screen doesn't move it. The last minutes keep what was captured at the time, so minutes before a move show the old screen. To always record one screen instead, pick it in Settings → Devices → Recording screen.
 - **REC timer.** A manual recording shows a small red *REC 12:34* in a corner. Clicks go through it. A recording left running also says so every 30 minutes, since it keeps every minute on the drive until you stop it.
 - **Storage warning.** Past 200 GB of captures, or under 20 GB free on the drive (once a day), you get a notice. Both amounts are in Settings → Library. Nothing is ever deleted for you.
 - **Sounds and vibration.** A chime when a clip is saved, a shutter click for screenshots and a tone when recording starts; the controller buzzes too while you're using it. Replace the `.wav` files in `assets\sounds` with your own if you like.
@@ -179,12 +176,12 @@ Titles like "Boss down on the first try" show in the viewer, Recent row and gall
 Open it from the **Settings** tile at the end of the bar, **,** on the keyboard, or the tray icon. Move with ↑ ↓, change with ← →, **S** (△ / Y) saves, **Esc** (◯ / B) cancels; with unsaved changes Esc asks once, and a second press leaves without saving. With the mouse, click a value to change it (a click on the row's name only moves the highlight). **Restore defaults** goes back to the original setup.
 
 - **Recording:** resolution (Native, 1440p, 1080p, 720p), frame rate (30, 60, 120), quality (Light, Balanced, High, Max), video format (Auto, AV1, HEVC, H.264), how much to keep (5 to 60 min), voice on its own track, HDR (Auto, Off), REC indicator (top left, top right, off).
-- **Devices:** recording screen (follow the game, or one of your screens by name), microphone (the one Windows uses, or any microphone OBS can record).
+- **Devices:** recording screen (follow the game, or one of your screens by name), microphone (the one Windows uses, or any other microphone).
 - **Controls:** keyboard shortcut, optional shortcuts that take a screenshot or start / stop a recording without the bar, controller button, press or hold, double-press to save, rumble, sounds.
 - **Library:** clips folder, screenshots folder (the clips folder unless you pick another), storage warning, low-space warning. Changing the clips folder moves nothing: the captures in the old folder stay there and stay in the gallery, with their favorites and titles.
 - **General:** start with Windows, language (Default, which follows Windows, English or العربية), updates.
 
-The page shows how much drive space the last minutes take. Saving restarts Capture Menu (after a clip that's being saved or trimmed is finished); a changed recording setting also updates OBS and restarts it once. Sounds, rumble, the warnings, the REC indicator, *Record your microphone* and *Start with Windows* apply at once, with no restart. The video format never asks for more than your graphics card can do (AV1 on an older card falls back to HEVC).
+The page shows how much drive space the last minutes take. Saving restarts Capture Menu (after a clip that's being saved or trimmed is finished); a changed recording setting applies as it starts again. Sounds, rumble, the warnings, the REC indicator, *Record your microphone* and *Start with Windows* apply at once, with no restart. The video format never asks for more than your graphics card can do (AV1 on an older card falls back to HEVC).
 
 ### `config.json`
 
@@ -206,10 +203,11 @@ The Settings page writes to `config.json` in the install folder. You can also ed
 | `controller_hold_ms` | Hold time before the bar opens; `0` = on press. Use `400` if your game uses the same button |
 | `double_press_seconds` | Seconds saved by a double press; `0` = off |
 | `double_press_ms` | How soon the second press must come, 150 to 600 (default `350`). The bar waits this long after one press, so lower opens it sooner |
-| `capture_screen` | `follow`: OBS records the screen your game is on; or one screen, as picked in Settings |
+| `capture_screen` | `follow`: records the screen your game is on; or one screen, as picked in Settings |
 | `mic_device` | `default`: Windows' microphone; or a microphone's id, as picked in Settings |
-| `obs_display_source` | The OBS Display Capture source to switch. Empty = the first one |
-| `obs_auto_setup` | `true`: set OBS up for this PC on first run |
+| `engine` | `libobs` (default): the recording engine built into Capture Menu. `obs`: OBS Studio over its WebSocket instead, as before 0.0.50 (it must be installed in `%LOCALAPPDATA%\CaptureMenu\OBS`) |
+| `obs_display_source` | With `engine` `obs`: the OBS Display Capture source to switch. Empty = the first one |
+| `obs_auto_setup` | `true`: set recording up for this PC on first run |
 | `voice_track` | Record your voice on its own audio track |
 | `sounds` / `rumble` | Sound cues / controller vibration |
 | `storage_warn_gb` | Warn past this many GB of captures; `0` = never |
@@ -227,11 +225,11 @@ The Settings page writes to `config.json` in the install folder. You can also ed
 
 ### HDR
 
-With **HDR** on **Auto** (the default), clips are recorded in HDR (10-bit, Rec.2100 PQ) whenever Windows HDR is on for your main screen and the video format is AV1 or HEVC; otherwise in normal colours. Capture Menu checks this when it starts, and sets OBS up again (restarting it once) when it changes. HDR clips keep their HDR when trimmed. Copies you share, thumbnails and previews are converted to normal colours, so they look right on phones, Discord and WhatsApp instead of grey and washed out. Set **HDR** to **Off** to always record normal colours.
+With **HDR** on **Auto** (the default), clips are recorded in HDR (10-bit, Rec.2100 PQ) whenever Windows HDR is on for your main screen and the video format is AV1 or HEVC; otherwise in normal colours. Capture Menu checks this when it starts, and sets recording up again when it changes. HDR clips keep their HDR when trimmed. Copies you share, thumbnails and previews are converted to normal colours, so they look right on phones, Discord and WhatsApp instead of grey and washed out. Set **HDR** to **Off** to always record normal colours.
 
 ## Performance
 
-The last minutes are kept on your drive, not in RAM: OBS records all the time into a hidden folder (`%LOCALAPPDATA%\CaptureMenu\Buffer`), a new file every minute, and Capture Menu deletes what's older than you keep. Saving joins the files it needs without re-encoding, so clips are the same quality and save in about a second. The space it takes is roughly bitrate × length, and never grows past it. At 1440p / 60 FPS:
+The last minutes are kept on your drive, not in RAM: Capture Menu records all the time into a hidden folder (`%LOCALAPPDATA%\CaptureMenu\Buffer`), a new file every minute, and Capture Menu deletes what's older than you keep. Saving joins the files it needs without re-encoding, so clips are the same quality and save in about a second. The space it takes is roughly bitrate × length, and never grows past it. At 1440p / 60 FPS:
 
 | Kept | AV1 8000 Kbps (default) | HEVC 12000 Kbps |
 |---|---|---|
@@ -239,11 +237,9 @@ The last minutes are kept on your drive, not in RAM: OBS records all the time in
 | 20 min | ~1.2 GB | ~1.8 GB |
 | 30 min | ~1.8 GB | ~2.7 GB |
 
-With your voice on its own track (the default), OBS records at constant quality, so busy scenes can use more, up to about 2.9 GB for 30 minutes at 1440p.
+Capture Menu records the whole time it runs. Once a minute it checks the recording and starts it again if it stopped writing (a graphics driver update or reset can do that). If Capture Menu itself crashes, Windows starts it again within about 5 minutes. **Quit** stops the recording.
 
-OBS records the whole time Capture Menu runs. Once a minute Capture Menu checks on it and restarts it if it was closed, crashed, or stopped writing (a driver update can do that). It never restarts its OBS while that OBS streams, and never touches your own OBS. If Capture Menu itself crashes, Windows starts it again within about 5 minutes. **Quit** stops the recording.
-
-Capture Menu itself uses about 75 MB while it waits. The video player loads only when you open a clip, and FFmpeg (thumbnails, trims, share copies) runs at below-normal priority so it never takes CPU from your game.
+Capture Menu, recording included, uses about 1% of the CPU, and around 1.2 GB of memory (most of it the graphics card's encoder). The video player loads only when you open a clip, and FFmpeg (thumbnails, trims, share copies) runs at below-normal priority so it never takes CPU from your game.
 
 Clips are AV1 on recent cards. VLC, Chrome and Discord play them; the Windows Photos app needs the free *AV1 Video Extension* from the Microsoft Store. Choose HEVC in Settings if you share to apps that don't accept AV1.
 
@@ -257,14 +253,3 @@ Clips are AV1 on recent cards. VLC, Chrome and Discord play them; the Windows Ph
 - **It froze.** If Capture Menu stops responding for more than 6 seconds, it writes where it was stuck to `crash.log`. Send that file with your report.
 - **Logs.** `capture_menu.log`, `crash.log` and `setup.log` are in `%LOCALAPPDATA%\Programs\CaptureMenu`.
 
-<details>
-<summary><b>Set up OBS by hand</b> (only if the automatic setup can't)</summary>
-
-Open Capture Menu's OBS from its icon next to the clock (not your own OBS), then:
-
-1. **Sources → + → Display Capture.**
-2. **Settings → Video:** Base and Output `2560x1440`, FPS `60`.
-3. **Settings → Output** (Simple): Video Encoder `Hardware (NVENC, AV1)`, Video Bitrate `8000`, Recording Quality `Same as stream`, Recording Format `MP4`. Leave the Replay Buffer off: Capture Menu starts OBS's recording itself.
-4. **Tools → WebSocket Server Settings:** enable it, and copy the password into `obs_password` in `config.json`.
-
-</details>
