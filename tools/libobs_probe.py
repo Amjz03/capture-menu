@@ -7,8 +7,14 @@ captures the screen and the sound, keeps a replay buffer for a few seconds and s
 It touches nothing of Capture Menu: it only reads the portable OBS that Setup already unpacked
 (%LOCALAPPDATA%\\CaptureMenu\\OBS) and writes its clip and log to a folder of its own.
 
-    py -3 tools\\libobs_probe.py                 record 15 s, save the last 10 s
+    py -3 tools\\libobs_probe.py                 record 15 s with your Settings, save the last 10 s
+    py -3 tools\\libobs_probe.py --resolution 1080p --fps 120 --quality max --codec av1
     py -3 tools\\libobs_probe.py --seconds 30 --keep 20 --encoder obs_x264
+
+Every choice in Settings is here: resolution (native, 1440p, 1080p, 720p), frame rate (30, 60, 120),
+quality (light, balanced, high, max), codec (auto, av1, hevc, h264) and the voice on its own track. By default
+each one is read from your Capture Menu settings, and the size, bitrate and encoder are worked out by the
+same code the app uses today (obs_client), so the clip can be compared with one the app saves.
     py -3 tools\\libobs_probe.py --obs "C:\\Program Files\\obs-studio"
 
 One OBS helper, obs-ffmpeg-mux.exe, writes the MP4 files, and libobs only looks for it beside the program
@@ -63,8 +69,23 @@ TASK_HANDLER = C.CFUNCTYPE(None, c_void_p, c_void_p, c_bool)           # obs_tas
 
 # Plugins the replay needs: screen (win-capture), sound (win-wasapi), encoders and the replay buffer itself.
 MODULES = ["win-capture", "win-wasapi", "obs-nvenc", "obs-ffmpeg", "obs-qsv11", "obs-x264"]
-# Hardware first (NVIDIA, AMD, Intel), the processor last.
-ENCODERS = ["obs_nvenc_h264_tex", "jim_nvenc", "h264_texture_amf", "obs_qsv11_v2", "obs_qsv11", "obs_x264"]
+# Capture Menu's encoder names (OBS Simple mode's) -> libobs encoder ids, newest first where OBS renamed them.
+ENCODER_IDS = {
+    "nvenc": ["obs_nvenc_h264_tex", "jim_nvenc"],
+    "nvenc_hevc": ["obs_nvenc_hevc_tex", "jim_hevc_nvenc"],
+    "nvenc_av1": ["obs_nvenc_av1_tex", "jim_av1_nvenc"],
+    "amd": ["h264_texture_amf"],
+    "amd_hevc": ["h265_texture_amf"],
+    "amd_av1": ["av1_texture_amf"],
+    "qsv": ["obs_qsv11_v2", "obs_qsv11"],
+    "qsv_hevc": ["obs_qsv11_hevc"],
+    "qsv_av1": ["obs_qsv11_av1"],
+    "x264": ["obs_x264"],
+}
+RESOLUTION_CHOICES = ["native", "1440p", "1080p", "720p"]
+FPS_CHOICES = [30, 60, 120]
+QUALITY_CHOICES = ["light", "balanced", "high", "max"]
+CODEC_CHOICES = ["auto", "av1", "hevc", "h264"]
 MUX = "obs-ffmpeg-mux.exe"
 
 
@@ -121,6 +142,7 @@ class Libobs:
             "obs_source_create": (c_void_p, [c_char_p, c_char_p, c_void_p, c_void_p]),
             "obs_source_release": (None, [c_void_p]),
             "obs_source_get_width": (c_uint32, [c_void_p]),
+            "obs_source_set_audio_mixers": (None, [c_void_p, c_uint32]),
             "obs_source_get_height": (c_uint32, [c_void_p]),
             "obs_set_output_source": (None, [c_uint32, c_void_p]),
             "obs_get_video": (c_void_p, []),
@@ -228,12 +250,24 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=Path.home() / "Videos" / "libobs-probe", help="where the clip and log go")
     ap.add_argument("--seconds", type=int, default=15, help="how long to record before saving")
     ap.add_argument("--keep", type=int, default=10, help="length of the replay buffer, in seconds")
-    ap.add_argument("--fps", type=int, default=60)
-    ap.add_argument("--height", type=int, default=0, help="output height, e.g. 1080 (default: the screen's)")
-    ap.add_argument("--bitrate", type=int, default=20000, help="video kbps")
-    ap.add_argument("--encoder", default="", help="an encoder id (default: the first of %s)" % ", ".join(ENCODERS))
+    ap.add_argument("--resolution", choices=RESOLUTION_CHOICES, help="default: your Settings")
+    ap.add_argument("--fps", type=int, choices=FPS_CHOICES, help="default: your Settings")
+    ap.add_argument("--quality", choices=QUALITY_CHOICES, help="default: your Settings")
+    ap.add_argument("--codec", choices=CODEC_CHOICES, help="default: your Settings")
+    ap.add_argument("--voice-track", choices=["on", "off"], help="your voice and the game on tracks of their own (default: Settings)")
+    ap.add_argument("--bitrate", type=int, default=0, help="video kbps (default: what the app would pick)")
+    ap.add_argument("--encoder", default="", help="a libobs encoder id, e.g. obs_x264 (default: what the app would pick)")
     ap.add_argument("--put-mux", action="store_true", help=f"copy {MUX} beside the running python.exe if missing")
     a = ap.parse_args()
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from capturemenu import obs_client, preferences  # the app's own choices, so the clip matches the app's
+    cfg = preferences.load_config()
+    for key, value in [("resolution", a.resolution), ("fps", a.fps), ("quality", a.quality), ("video_codec", a.codec)]:
+        if value is not None:
+            cfg[key] = value
+    if a.voice_track:
+        cfg["voice_track"] = a.voice_track == "on"
 
     if sys.platform != "win32" or C.sizeof(c_void_p) != 8:
         print("Needs 64-bit Python on Windows.")
@@ -277,16 +311,20 @@ def main() -> int:
         if not lib.obs_reset_audio(C.byref(AudioInfo(48000, SPEAKERS_STEREO))):
             log("FAIL obs_reset_audio")
             return 1
+        fps = int(cfg["fps"])
+        quality = cfg.get("quality", "balanced")
+        voice = bool(cfg.get("voice_track", True))
         sw, sh = screen_size()
-        oh = a.height or sh
-        ow = round(sw * oh / sh / 2) * 2
-        vi = VideoInfo(b"libobs-d3d11", a.fps, 1, sw, sh, ow, oh, VIDEO_FORMAT_NV12, 0, True,
+        ow, oh = obs_client.output_size(sw, sh, cfg.get("resolution", "native"))
+        vi = VideoInfo(b"libobs-d3d11", fps, 1, sw, sh, ow, oh, VIDEO_FORMAT_NV12, 0, True,
                        VIDEO_CS_709, VIDEO_RANGE_PARTIAL, SCALE_AREA if oh < sh else SCALE_BICUBIC)
         rc = lib.obs_reset_video(C.byref(vi))
         if rc != VIDEO_SUCCESS:
             log(f"FAIL obs_reset_video returned {rc}")
             return 1
-        log(f"video {sw}x{sh} -> {ow}x{oh} at {a.fps} fps")
+        log(f"settings: {cfg.get('resolution')} · {fps} FPS · {quality} quality · codec {cfg.get('video_codec')}"
+            f" · voice track {'on' if voice else 'off'}")
+        log(f"video {sw}x{sh} -> {ow}x{oh} at {fps} fps")
 
         for name in MODULES:
             dll = obs / "obs-plugins" / "64bit" / f"{name}.dll"
@@ -314,46 +352,64 @@ def main() -> int:
         sources.append(screen)
         lib.obs_set_output_source(0, screen)
 
-        # Sound: what the PC plays, and the default microphone.
-        for channel, kind, label in [(1, "wasapi_output_capture", "desktop sound"), (3, "wasapi_input_capture", "microphone")]:
+        # Sound: what the PC plays, and the default microphone. As in the app, with the voice track on the
+        # clip has 3 tracks: 1 everything, 2 the game, 3 the microphone (libobs mixers 0, 1, 2).
+        for channel, kind, label, mixers in [(1, "wasapi_output_capture", "desktop sound", 0b011),
+                                             (3, "wasapi_input_capture", "microphone", 0b101)]:
             d = lib.data(device_id="default")
             src = lib.obs_source_create(kind.encode(), f"probe {label}".encode(), d, None)
             lib.obs_data_release(d)
             if src:
                 sources.append(src)
+                lib.obs_source_set_audio_mixers(src, mixers if voice else 0b001)
                 lib.obs_set_output_source(channel, src)
                 log(f"{label}: default device")
 
         # Encoders.
         available = lib.encoder_types()
         log("encoders: " + ", ".join(available))
-        wanted = [a.encoder] if a.encoder else ENCODERS
+        if a.encoder:
+            plan = [(a.encoder, a.encoder)]
+        else:
+            # The app's pick: the best encoder of the PC's graphics cards, the codec chosen in Settings, then the
+            # same maker's H.264, then the processor.
+            gpus = obs_client.gpu_names()
+            log("graphics: " + ", ".join(gpus))
+            best = obs_client.pick_encoder(gpus)
+            first = obs_client.choose_encoder(best, cfg.get("video_codec", "auto"))
+            names = list(dict.fromkeys([first, *obs_client.fallback_encoders(first)]))
+            plan = [(n, eid) for n in names for eid in ENCODER_IDS.get(n, [])]
         video = None
-        for eid in wanted:
+        for name, eid in plan:
             if eid not in available:
                 continue
-            settings = dict(rate_control="CBR", bitrate=a.bitrate, keyint_sec=2)
+            kbps = a.bitrate or obs_client.pick_bitrate(name, ow, oh, fps, quality)
+            settings = dict(rate_control="CBR", bitrate=kbps, keyint_sec=2)
             if eid == "obs_x264":
                 settings["preset"] = "veryfast"
             d = lib.data(**settings)
             video = lib.obs_video_encoder_create(eid.encode(), b"probe video", d, None)
             lib.obs_data_release(d)
             if video:
-                log(f"video encoder: {eid}")
+                log(f"video encoder: {eid} ({name}) at {kbps} kbps")
                 break
         if not video:
-            log(f"FAIL no video encoder of {wanted} could be created")
+            log(f"FAIL no video encoder of {[e for _, e in plan]} could be created")
             return 1
         encoders.append(video)
         lib.obs_encoder_set_video(video, lib.obs_get_video())
-        d = lib.data(bitrate=160)
-        audio = lib.obs_audio_encoder_create(b"ffmpeg_aac", b"probe audio", d, 0, None)
-        lib.obs_data_release(d)
-        if not audio:
-            log("FAIL could not create the AAC encoder")
-            return 1
-        encoders.append(audio)
-        lib.obs_encoder_set_audio(audio, lib.obs_get_audio())
+        audios = []
+        for track in range(3 if voice else 1):
+            d = lib.data(bitrate=192 if quality in ("high", "max") else 160)
+            audio = lib.obs_audio_encoder_create(b"ffmpeg_aac", f"probe audio {track + 1}".encode(), d, track, None)
+            lib.obs_data_release(d)
+            if not audio:
+                log("FAIL could not create the AAC encoder")
+                return 1
+            encoders.append(audio)
+            audios.append(audio)
+            lib.obs_encoder_set_audio(audio, lib.obs_get_audio())
+        log(f"audio: {len(audios)} track(s)")
 
         # Replay buffer.
         d = lib.data(directory=str(a.out), format="probe %CCYY-%MM-%DD %hh-%mm-%ss", extension="mp4",
@@ -365,7 +421,8 @@ def main() -> int:
             return 1
         outputs.append(replay)
         lib.obs_output_set_video_encoder(replay, video)
-        lib.obs_output_set_audio_encoder(replay, audio, 0)
+        for track, audio in enumerate(audios):
+            lib.obs_output_set_audio_encoder(replay, audio, track)
         if not lib.obs_output_start(replay):
             err = lib.obs_output_get_last_error(replay)
             log(f"FAIL replay buffer did not start: {err.decode() if err else 'no reason given'}")
