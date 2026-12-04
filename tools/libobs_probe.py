@@ -87,6 +87,8 @@ FPS_CHOICES = [30, 60, 120]
 QUALITY_CHOICES = ["light", "balanced", "high", "max"]
 CODEC_CHOICES = ["auto", "av1", "hevc", "h264"]
 MUX = "obs-ffmpeg-mux.exe"
+# libobs looks for these beside the running program: the MP4 writer and the tests that tell it which GPU encoders work.
+HELPERS = [MUX, "obs-nvenc-test.exe", "obs-amf-test.exe", "obs-qsv-test.exe"]
 
 
 def default_obs() -> Path:
@@ -244,6 +246,21 @@ def run_ui_task(task, param, _wait):
 UI_TASKS = TASK_HANDLER(run_ui_task)
 
 
+def rerun_from_private_python(folder: Path, bin_dir: Path, log) -> int:
+    """Copy python.exe and its DLLs to `folder`, put the mux helper beside them, and run this script there."""
+    import subprocess
+    base = Path(sys.base_prefix)
+    folder.mkdir(parents=True, exist_ok=True)
+    for f in [base / "python.exe", *base.glob("python3*.dll"), *base.glob("vcruntime140*.dll"),
+              *(bin_dir / h for h in HELPERS)]:
+        if f.exists() and not (folder / f.name).exists():
+            shutil.copy2(f, folder / f.name)
+    log(f"{running_exe().parent} is not writable; running again from {folder / 'python.exe'}")
+    log.file.close()
+    env = dict(os.environ, PYTHONHOME=str(base))  # the copy still uses the real Python's library and packages
+    return subprocess.call([str(folder / "python.exe"), str(Path(__file__).resolve()), *sys.argv[1:]], env=env)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--obs", type=Path, default=default_obs(), help="an OBS Studio folder (default: Capture Menu's own)")
@@ -286,8 +303,13 @@ def main() -> int:
     mux_beside = running_exe().parent / MUX
     if not mux_beside.exists():
         if a.put_mux:
-            shutil.copy2(bin_dir / MUX, mux_beside)
-            log(f"copied {MUX} to {mux_beside}")
+            try:
+                shutil.copy2(bin_dir / MUX, mux_beside)
+                log(f"copied {MUX} to {mux_beside}")
+            except PermissionError:
+                # Python lives in a folder only an admin may write to (C:\Python314, Program Files): run this
+                # script again from a private copy of python.exe in the probe folder, with the helper beside it.
+                return rerun_from_private_python(a.out / "python", bin_dir, log)
         else:
             log(f"{MUX} is not beside {running_exe()}: libobs could record but not write the MP4.")
             log("Run again with --put-mux to copy it there (in the built app it simply ships beside CaptureMenu.exe).")
