@@ -87,8 +87,8 @@ def main():
     toast.hotkey = cfg["hotkey"].upper()
     toast.pad_button = cfg["controller_button"]
     def start_obs():           # "Can't reach OBS": start ours and its recording of the last minutes
-        if not obs_client.obs_running():
-            obs_client.start_obs()
+        if not ctl.obs_running():
+            ctl.start_obs()
         ctl.heal_buffer()
     toast.fixes = [("Can't reach OBS", "Start OBS", start_obs), ("OBS isn't running", "Start OBS", start_obs),
                    ("OBS can't start recording", "Restart OBS", ctl.restart_obs)]
@@ -143,6 +143,8 @@ def main():
             return                             # keep running: it goes on looking after the files
         def finish():
             runtime.ALIVE.unlink(missing_ok=True)     # closed on purpose: the watch task leaves it closed
+            if ctl.engine:
+                ctl.obs.shutdown()
             app.quit()
         # a clip being saved, trimmed or made ready to share is finished first: closing now would lose it
         ctl.when_idle(finish, language.tr("Finishing the clip that's being saved · Capture Menu closes right after"))

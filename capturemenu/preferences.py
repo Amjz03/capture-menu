@@ -37,6 +37,7 @@ DEFAULTS = {
     "mic_device": "default",    # default (Windows' microphone) / an OBS device id
     "obs_display_source": "",
     "obs_auto_setup": True,
+    "engine": "libobs",         # libobs: OBS's engine inside the app / obs: OBS Studio, driven over obs-websocket
     "double_press_seconds": 30,
     "sounds": True,
     "rumble": True,

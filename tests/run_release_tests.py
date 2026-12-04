@@ -28,6 +28,7 @@ MANUAL = {
     "test_performance.py": "FFmpeg and machine-dependent timing",
     "test_caching.py": "FFmpeg",
     "test_capture_flow.py": "FFmpeg capture pipeline",
+    "test_engine_live.py": "records the screen with OBS's engine for minutes",
     "test_gallery_select.py": "desktop media UI",
     "test_hdr.py": "FFmpeg HDR/GPU",
     "test_share_favorites.py": "FFmpeg media export",

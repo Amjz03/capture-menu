@@ -394,6 +394,16 @@ class Engine:
                 runtime.log.warning("libobs: %s", self.last_error)
                 return False
             hdr = self.profile.get("ColorFormat") == "P010"
+            if hdr and obs_client.codec_of(encoder) == "h264":
+                # H.264 has no 10-bit HDR (a fallback from HEVC / AV1): normal colours, as obs_plan does for it
+                runtime.log.info("libobs: %s can't record HDR; recording in normal colours", encoder)
+                self.profile.update(ColorFormat="NV12", ColorSpace="709")
+                self.plan = dict(self.plan, hdr=False, force_sdr=True, vivid=obs_client.COLOUR_BOOST.get(
+                    self.cfg.get("colours", "vivid")) if self.profile.get("SdrWhiteLevel") else None)
+                self._reset_video()
+                self.fit_to_canvas(SCREEN)
+                self.set_colours(True, self.plan["vivid"])
+                hdr = False
             settings = dict(rate_control="CBR", bitrate=int(self.profile.get("VBitrate") or 8000),
                             keyint_sec=KEYFRAME_SECONDS)
             if encoder == "x264":

@@ -13,7 +13,7 @@ import shutil
 import threading
 import time
 
-from . import catalog, language, media, obs_client, preferences, runtime, windows
+from . import catalog, engine, language, media, obs_client, preferences, runtime, windows
 
 
 # ---------------------------------------------------------------- logic
@@ -36,7 +36,10 @@ class Controller(QtCore.QObject):
     def __init__(self, cfg: dict):
         super().__init__()
         self.cfg = cfg
-        self.obs = obs_client.Obs(cfg)
+        # OBS's engine inside the app (engine.Engine); "obs" in config.json, or no engine files, keeps the
+        # OBS Studio Capture Menu starts and drives over obs-websocket (obs_client.Obs)
+        self.engine = cfg.get("engine", "libobs") == "libobs" and engine.available()
+        self.obs = engine.Engine(cfg) if self.engine else obs_client.Obs(cfg)
         self.best_encoder: str | None = None     # found during OBS setup; Settings uses it
         self.screen_px: tuple[int, int] | None = None
         # A folder Windows won't let us use (Controlled folder access, a missing drive) never stops the
@@ -598,8 +601,11 @@ class Controller(QtCore.QObject):
         state = preferences.load_state()
         # a new OBS has no Display Capture yet, though the setup is noted as done: 0.0.41 and older set up
         # the player's own OBS, and Setup may have unpacked our OBS again
-        if state.get("obs_setup") == done and self.obs.display_source():
-            self.obs.set_colours(plan["force_sdr"], plan["vivid"])   # live: keeps the colours up to date
+        if state.get("obs_setup") == done and (self.engine or self.obs.display_source()):
+            if self.engine:
+                self.obs.apply_plan(plan)      # the engine keeps nothing between runs: it takes the plan each start
+            else:
+                self.obs.set_colours(plan["force_sdr"], plan["vivid"])   # live: keeps the colours up to date
             return
         if self._recording():
             return   # never interrupt a recording; try again next start
@@ -619,7 +625,10 @@ class Controller(QtCore.QObject):
 
     def restart_obs(self) -> bool:
         """Closes OBS the polite way (like clicking ✕) and starts it again with the buffer on.
-        True once the buffer runs. If OBS won't close (an error box it's waiting on), it's ended."""
+        True once the buffer runs. If OBS won't close (an error box it's waiting on), it's ended.
+        The engine inside the app only stops and starts its recording."""
+        if self.engine:
+            return self.obs.restart()
         path = obs_client.find_obs_exe()
         if not path:
             return False
@@ -652,6 +661,33 @@ class Controller(QtCore.QObject):
             return self.obs.start_buffer()
         except obs_client.BufferDisabled:
             return False
+
+    def obs_running(self) -> bool:
+        return self.obs.started() if self.engine else obs_client.obs_running()
+
+    def start_obs(self) -> bool:
+        """Starts OBS (the engine, or our OBS Studio) and waits until it answers."""
+        if self.engine:
+            return self.obs.start()
+        return obs_client.start_obs() and self._wait_for_obs()
+
+    def _close_old_obs(self):
+        """The engine records now: the OBS Studio Capture Menu used before stops recording into the
+        Buffer folder and closes (the player's own OBS is never touched)."""
+        if not obs_client.obs_running():
+            return
+        try:
+            obs_client.Obs(self.cfg).stop_buffer()    # or OBS asks whether to stop recording before it closes
+        except Exception:
+            pass
+        obs_client.close_obs()
+        for _ in range(40):
+            time.sleep(0.25)
+            if not obs_client.obs_running():
+                break
+        else:
+            obs_client.close_obs(force=True)
+        runtime.log.info("closed the OBS Studio Capture Menu used before the engine")
 
     def _wait_for_obs(self) -> bool:
         """OBS takes a few seconds to answer once started (longer at sign-in)."""
@@ -747,9 +783,9 @@ class Controller(QtCore.QObject):
                 self._check_buffer_drive()
                 if time.monotonic() - self._heal_failed_at < self.HEAL_PAUSE:
                     return
-                if runtime.IS_WINDOWS and not obs_client.obs_running():
+                if runtime.IS_WINDOWS and not self.obs_running():
                     runtime.log.warning("OBS isn't running; starting it")
-                    if not obs_client.start_obs() or not self._wait_for_obs():
+                    if not self.start_obs():
                         return
                 if why := self._obs_stuck():
                     self._restart_stuck(why)
@@ -806,8 +842,9 @@ class Controller(QtCore.QObject):
     # driver reset under it (a driver crash or update), and records nothing until it restarts
     GPU_LOST = (b"0x887A0005", b"0x887A0006", b"0x887A0007")
 
-    @classmethod
-    def _obs_lost_gpu(cls) -> bool:
+    def _obs_lost_gpu(self) -> bool:
+        if self.engine:
+            return self.obs.gpu_lost       # the engine's own log says so as it happens
         logs = obs_client.OBS_CONFIG / "logs"
         try:
             log = max(logs.glob("*.txt"), key=lambda p: p.stat().st_mtime)
@@ -816,7 +853,7 @@ class Controller(QtCore.QObject):
                 tail = f.read()
         except (OSError, ValueError):
             return False
-        return any(code in tail for code in cls.GPU_LOST)
+        return any(code in tail for code in self.GPU_LOST)
 
     BUFFER_FREE_GB = 5        # OBS stops recording when the drive is full
 
@@ -1014,7 +1051,10 @@ class Controller(QtCore.QObject):
             runtime.touch_alive()
             if runtime.IS_WINDOWS:
                 obs_client.stop_old_buffer(int(self.cfg["obs_port"]))
-            if runtime.IS_WINDOWS and not obs_client.obs_running() and obs_client.start_obs():
+            if runtime.IS_WINDOWS and self.engine:
+                self._close_old_obs()
+                self.obs.start()
+            elif runtime.IS_WINDOWS and not obs_client.obs_running() and obs_client.start_obs():
                 self._wait_for_obs()
             self.check_storage()
             for p in self.recent[:8]:  # thumbnails and lengths for the Recent row
