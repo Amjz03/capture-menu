@@ -15,7 +15,7 @@ GATE = (
     "test_translations.py", "test_obs_launch.py", "test_obs_setup.py", "test_buffer_repair.py", "test_keep_recording.py", "test_welcome.py", "test_phone_link.py", "test_save_safety.py",
     "test_follow_screen.py", "test_controller.py", "test_settings.py",
     "test_devices.py", "test_folders_language.py", "test_blocked_folder.py", "test_startup.py",
-    "test_improvements.py", "test_save_recent.py",
+    "test_improvements.py", "test_save_recent.py", "test_engine.py",
 )
 # These need a desktop, real OS integration, FFmpeg/GPU, or performance baselines.
 # Keep them visible; a new test must be explicitly classified before a release can pass.
@@ -46,7 +46,7 @@ sys.path.insert(0, sys.argv[1])
 import obsws_python as obsws
 from capturemenu import catalog, engine, preferences, windows
 root = Path(sys.argv[1])
-engine.available = lambda: False      # no test records the screen: OBS's engine stays off like OBS itself
+engine.real_available, engine.available = engine.available, lambda: False   # no test records the screen
 preferences.DEFAULTS["clips_dir"] = str(root / "Clips")
 catalog.FALLBACK_CLIPS_DIR = root / "Fallback"
 def blocked(*args, **kwargs):
