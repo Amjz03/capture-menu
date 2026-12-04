@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
 
 PackageIdentifier: Amjz03.CaptureMenu
-PackageVersion: 0.0.49
+PackageVersion: 0.0.50
 InstallerType: inno
 Scope: user
 InstallModes:
@@ -9,15 +9,15 @@ InstallModes:
 - silent
 - silentWithProgress
 UpgradeBehavior: install
-# setup.ps1 installs FFmpeg with winget when it's missing (and downloads its own OBS); listing it lets winget do it first
+# setup.ps1 installs FFmpeg with winget when it's missing; listing it lets winget do it first
 Dependencies:
   PackageDependencies:
   - PackageIdentifier: Gyan.FFmpeg
 ProductCode: '{6E0C2D4B-7A51-4C8E-9B3F-CA9E3D1F2A60}_is1'
-ReleaseDate: 2026-11-27
+ReleaseDate: 2026-12-04
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/Amjz03/capture-menu/releases/download/v0.0.49/CaptureMenu-Setup.exe
-  InstallerSha256: 5FD75B233DACA134B12E4073B7478D199BBD2C022EDB0BA95F189E8CB2FA1753
+  InstallerUrl: https://github.com/Amjz03/capture-menu/releases/download/v0.0.50/CaptureMenu-Setup.exe
+  InstallerSha256: 284F2E4076DC7CBD41A6A6EE749686945A0FFAA1FEAA3B3F9C61C261BAB67055
 ManifestType: installer
 ManifestVersion: 1.12.0

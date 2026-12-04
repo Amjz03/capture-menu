@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
 
 PackageIdentifier: Amjz03.CaptureMenu
-PackageVersion: 0.0.49
+PackageVersion: 0.0.50
 PackageLocale: en-US
 Publisher: Amjz03
 PublisherUrl: https://github.com/Amjz03
 PublisherSupportUrl: https://github.com/Amjz03/capture-menu/issues
 PackageName: Capture Menu
 PackageUrl: https://github.com/Amjz03/capture-menu
-License: MIT
+License: GPL-2.0-or-later
 LicenseUrl: https://github.com/Amjz03/capture-menu/blob/main/LICENSE
 ShortDescription: A PS5-style Create button for Windows. Save the last minutes of gameplay, take screenshots and record with Alt + C or your controller.
 Description: |-
@@ -16,8 +16,8 @@ Description: |-
   PlayStation or Xbox controller, to open a bar over the game and save the last 15 seconds up to 30 minutes,
   take a screenshot or record. Press it twice to save the last 30 seconds without opening anything.
   Captures go into a folder per game, with a viewer, frame-exact trim, voice and game on their own tracks,
-  and one-step copies for phones and Discord. Built on its own copy of OBS Studio (your own OBS isn't touched)
-  and FFmpeg, set up for your PC. English and Arabic.
+  and one-step copies for phones and Discord. Its recording engine is built in, set up for your PC, with
+  FFmpeg for trims and copies. English and Arabic.
 Moniker: capture-menu
 Tags:
 - capture
@@ -26,10 +26,9 @@ Tags:
 - dualsense
 - game-capture
 - gaming
-- obs
 - recording
 - replay-buffer
 - screenshot
-ReleaseNotesUrl: https://github.com/Amjz03/capture-menu/releases/tag/v0.0.49
+ReleaseNotesUrl: https://github.com/Amjz03/capture-menu/releases/tag/v0.0.50
 ManifestType: defaultLocale
 ManifestVersion: 1.12.0

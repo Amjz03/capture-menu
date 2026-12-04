@@ -469,8 +469,8 @@ function makePages(ctx) {
     [t.general, "settings", [
       ["boot", "Start with Windows", () => tr("Capture Menu starts when you sign in"), "bool"],
       ["lang", "Language", () => tr("Capture Menu restarts in the new language when you save"), "choice", [["auto", tr("Default")], ["en", "English"], ["ar", "العربية"]]],
-      ["_upd", "Updates", () => st.upd ? tr("You have the newest version, {version}", { version: "0.0.49" }) : tr("Press Enter to look for a new version. Nothing is installed unless you say so"), "action",
-        () => st.upd ? tr("Up to date") : tr("Version {version}", { version: "0.0.49" })],
+      ["_upd", "Updates", () => st.upd ? tr("You have the newest version, {version}", { version: "0.0.50" }) : tr("Press Enter to look for a new version. Nothing is installed unless you say so"), "action",
+        () => st.upd ? tr("Up to date") : tr("Version {version}", { version: "0.0.50" })],
       ["_share", "Share Capture Menu", () => tr("Opens the website, to send its link to anyone"), "action", () => tr("Open the website")],
       ["_def", "Restore defaults", () => tr("Every setting back to how it came. Nothing changes until you save"), "action", () => tr("Restore")]]],
   ];
