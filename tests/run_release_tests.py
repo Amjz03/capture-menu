@@ -6,6 +6,7 @@ import site
 import subprocess
 import sys
 import tempfile
+import time
 
 REPO = Path(__file__).resolve().parents[1]
 GATE = (
@@ -43,8 +44,9 @@ import runpy, sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import obsws_python as obsws
-from capturemenu import catalog, preferences, windows
+from capturemenu import catalog, engine, preferences, windows
 root = Path(sys.argv[1])
+engine.available = lambda: False      # no test records the screen: OBS's engine stays off like OBS itself
 preferences.DEFAULTS["clips_dir"] = str(root / "Clips")
 catalog.FALLBACK_CLIPS_DIR = root / "Fallback"
 def blocked(*args, **kwargs):
@@ -80,7 +82,9 @@ def main():
         raise SystemExit("Only isolated gate tests can be selected")
     failures = []
     for name in selected:
-        with tempfile.TemporaryDirectory(prefix="CaptureMenu-tests-") as folder:
+        # a helper a test started (PowerShell asking for the graphics card) can still hold a file in the folder
+        # for a moment after the test ended: it's deleted below once let go, and named if it never is
+        with tempfile.TemporaryDirectory(prefix="CaptureMenu-tests-", ignore_cleanup_errors=True) as folder:
             root = Path(folder)
             for filename in ("capture_menu.py", "VERSION"):
                 shutil.copy2(REPO / filename, root / filename)
@@ -102,6 +106,14 @@ def main():
             except subprocess.TimeoutExpired:
                 failures.append(name)
                 print(f"FAIL {name}: timed out after 90 seconds", flush=True)
+        for _ in range(20):
+            if not Path(folder).exists():
+                break
+            time.sleep(0.5)
+            shutil.rmtree(folder, ignore_errors=True)
+        else:
+            left = [str(p.relative_to(folder)) for p in Path(folder).rglob("*")][:5]
+            print(f"NOTE {name}: its temporary folder is still in use: {left}", flush=True)
     print(f"{len(selected) - len(failures)}/{len(selected)} gate scripts passed; {len(MANUAL)} manual/integration scripts excluded.")
     for name, reason in MANUAL.items():
         print(f"NOT RUN {name}: {reason}")
