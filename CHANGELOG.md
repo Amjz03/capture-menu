@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.51 · 2026-12-05
+
+- **Updating with Setup works again when Capture Menu was running:** Setup could stop with "DeleteFile failed; code 5. Access is denied", and Try again kept failing, because Capture Menu started itself again in the middle of the update. Setup now makes sure it stays closed until the update is done.
+
 ## 0.0.50 · 2026-12-04
 
 - **No OBS Studio to install any more:** Capture Menu records with a recording engine built into it. Setup has nothing to download but FFmpeg, no second program runs beside it, and it uses about half the CPU it did. The OBS Studio earlier versions downloaded is closed on the first start; if you use OBS yourself, it's never touched.
