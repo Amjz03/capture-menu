@@ -256,9 +256,10 @@ def rerun_from_private_python(folder: Path, bin_dir: Path, log) -> int:
         if f.exists() and not (folder / f.name).exists():
             shutil.copy2(f, folder / f.name)
     log(f"{running_exe().parent} is not writable; running again from {folder / 'python.exe'}")
-    log.file.close()
+    if hasattr(log, "file"):
+        log.file.close()
     env = dict(os.environ, PYTHONHOME=str(base))  # the copy still uses the real Python's library and packages
-    return subprocess.call([str(folder / "python.exe"), str(Path(__file__).resolve()), *sys.argv[1:]], env=env)
+    return subprocess.call([str(folder / "python.exe"), str(Path(sys.argv[0]).resolve()), *sys.argv[1:]], env=env)
 
 
 def main() -> int:
