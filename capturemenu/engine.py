@@ -60,6 +60,8 @@ SPEAKERS_STEREO = 2
 BOUNDS_SCALE_INNER, ALIGN_TOP_LEFT = 2, 5
 LOG_LEVELS = {100: 40, 200: 30, 300: 20, 400: 10}  # libobs -> logging
 GPU_LOST = ("0x887A0005", "0x887A0006", "0x887A0007")
+# win-capture looks for game capture's hook and helpers at load; Capture Menu records the screen and ships none
+GAME_CAPTURE_NOISE = ("graphics-hook", "graphics-offsets", "CreateProcessW failed: 87")
 
 LOG_HANDLER = C.CFUNCTYPE(None, c_int, c_char_p, c_void_p, c_void_p)
 TASK = C.CFUNCTYPE(None, c_void_p)
@@ -94,7 +96,11 @@ def engine_root() -> Path | None:
 
 
 def available() -> bool:
-    return runtime.IS_WINDOWS and C.sizeof(c_void_p) == 8 and engine_root() is not None
+    """The engine's files are here and its helpers beside the program (installer\\stage_engine.ps1 puts both
+    beside CaptureMenu.exe). Without the helpers no GPU encoder would pass its test, so Capture Menu run
+    from source records with OBS Studio instead."""
+    return (runtime.IS_WINDOWS and C.sizeof(c_void_p) == 8 and engine_root() is not None
+            and all((app_dir() / h).exists() for h in HELPERS))
 
 
 SIGNATURES = {
@@ -207,6 +213,8 @@ class Engine:
         text = buf.value.decode("utf-8", "replace")
         if any(code in text for code in GPU_LOST):
             self.gpu_lost = True
+        if any(s in text for s in GAME_CAPTURE_NOISE):
+            level = 400      # game capture's own files don't ship (stage_engine.ps1): not an error worth reading
         if level <= 300:     # debug lines stay out of the app's log
             runtime.log.log(LOG_LEVELS.get(level, 20), "libobs: %s", text)
 

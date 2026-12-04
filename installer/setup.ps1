@@ -187,7 +187,14 @@ if ($frozen) {
     Install-Package "Python.Python.3.12" "Python 3.12"
 }
 Stop-CaptureMenu   # it would start our OBS again while it's being replaced
-Install-OurObs
+if ($frozen) {
+    # CaptureMenu.exe records with OBS's engine, which comes with it. An OBS Studio an older version
+    # downloaded stays for now (Capture Menu closes it): set "engine": "obs" in config.json to use it again.
+    Write-Host "   OBS Studio not needed (its engine comes with Capture Menu)"
+    Stop-OurObs
+} else {
+    Install-OurObs
+}
 if (Find-FFmpeg) { Write-Host "   FFmpeg already installed" } else { Install-Package "Gyan.FFmpeg" "FFmpeg" }
 Refresh-Path   # pick up the new PATH entries without reopening the window
 
@@ -206,6 +213,9 @@ if ($frozen) {
 
 # ---------------------------------------------------------------- 4. OBS websocket
 Step "Connecting Capture Menu's OBS"
+if ($frozen) {
+    Ok "Not needed: Capture Menu records with OBS's engine itself"
+} else {
 Stop-OurObs   # OBS rewrites its settings when it exits
 $wsDir = Join-Path $ObsConfig "plugin_config\obs-websocket"
 New-Item -ItemType Directory -Force $wsDir | Out-Null
@@ -258,6 +268,7 @@ $cfg.obs_password = $password
 $cfg.obs_port = $port
 [IO.File]::WriteAllText($cfgFile, ($cfg | ConvertTo-Json -Depth 5), $utf8)
 Ok "WebSocket on, password saved to config.json"
+}
 
 # ---------------------------------------------------------------- 5. shortcuts
 Step "Adding Capture Menu to the Start menu and Windows startup"
@@ -321,7 +332,10 @@ else {
     & $python -c "import sys; sys.path.insert(0, sys.argv[1]); import PySide6, obsws_python, sdl2, capturemenu.app" $InstallDir 2>$null
     if ($LASTEXITCODE -eq 0) { Ok "Python libraries" } else { Warn "Python libraries didn't load. Run Setup again."; $problems++ }
 }
-if (Test-Path $ObsExe) { Ok "OBS Studio (Capture Menu's own copy)" } else { Warn "Capture Menu's OBS didn't download. Check the internet connection and run Setup again."; $problems++ }
+if ($frozen) {
+    if (Test-Path (Join-Path $InstallDir "obs\bin\64bit\obs.dll")) { Ok "OBS's engine (comes with Capture Menu)" }
+    else { Warn "OBS's engine is missing from $InstallDir. Run Setup again."; $problems++ }
+} elseif (Test-Path $ObsExe) { Ok "OBS Studio (Capture Menu's own copy)" } else { Warn "Capture Menu's OBS didn't download. Check the internet connection and run Setup again."; $problems++ }
 if (Find-FFmpeg) { Ok "FFmpeg (saving, trimming and sharing clips)" } else { Warn "FFmpeg isn't installed, so clips can't be saved. Run Setup again."; $problems++ }
 $running = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
            Where-Object { $_.Name -eq "CaptureMenu.exe" -or ($_.Name -like "python*.exe" -and $_.CommandLine -like "*capture_menu.py*") }
@@ -331,7 +345,7 @@ else { Warn "Capture Menu didn't start. Look at capture_menu.log in $InstallDir"
 Write-Host ""
 if ($problems -eq 0) {
     Write-Host "  All set! Press Alt + C (or Create on your controller) while playing." -ForegroundColor Green
-    Write-Host "  The first time, Capture Menu sets up OBS for your PC and restarts it once."
+    if (-not $frozen) { Write-Host "  The first time, Capture Menu sets up OBS for your PC and restarts it once." }
 } else {
     Write-Host "  Almost there: fix the item(s) marked !! above, then run Setup again." -ForegroundColor Yellow
 }

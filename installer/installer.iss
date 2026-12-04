@@ -1,7 +1,7 @@
 ; CaptureMenu-Setup.exe: installs the built CaptureMenu.exe (dist\CaptureMenu from installer\build_exe.bat),
-; then runs setup.ps1 to download its own OBS, install FFmpeg, connect OBS, add the shortcuts and start it.
+; then runs setup.ps1 to install FFmpeg, add the shortcuts and start it. It records with OBS's engine (libobs),
 ; Build (from the repo root): iscc /DAppVersion=0.0.1 installer\installer.iss   ->   Output\CaptureMenu-Setup.exe
-; Test switch: CaptureMenu-Setup.exe /NOSETUP copies the files only (no OBS, shortcuts or start).
+; Test switch: CaptureMenu-Setup.exe /NOSETUP copies the files only (no FFmpeg, shortcuts or start).
 
 #ifndef AppVersion
   #define AppVersion "0.0.0"
@@ -30,7 +30,7 @@ SolidCompression=yes
 CloseApplications=no
 
 [Messages]
-WelcomeLabel2=This installs Capture Menu, a PS5-style Create button for Windows.%n%nIt also downloads its own copy of OBS Studio (your own OBS, if you have one, isn't touched) and installs FFmpeg if you don't have it. This takes a few minutes the first time.
+WelcomeLabel2=This installs Capture Menu, a PS5-style Create button for Windows.%n%nIt records with OBS's engine, which comes with it: no OBS Studio needed (your own OBS, if you have one, isn't touched). It installs FFmpeg if you don't have it.
 FinishedLabel=Capture Menu is installed and running (its icon is next to the clock).%n%nPress Alt + C in a game, or Create on your controller.
 
 [Files]
@@ -90,7 +90,7 @@ var
 begin
   if (CurStep <> ssPostInstall) or NoSetup then
     Exit;
-  WizardForm.StatusLabel.Caption := 'Downloading OBS Studio, installing FFmpeg and connecting OBS. This can take a few minutes...';
+  WizardForm.StatusLabel.Caption := 'Installing FFmpeg and starting Capture Menu. This can take a minute...';
   WizardForm.ProgressGauge.Style := npbstMarquee;
   try
     if not Exec('powershell.exe',
@@ -103,7 +103,7 @@ begin
   if Code <> 0 then
   begin
     Log := ExpandConstant('{app}\setup.log');
-    if MsgBox('Capture Menu is installed, but something still needs attention (for example OBS or FFmpeg didn''t install).' + #13#10#13#10 +
+    if MsgBox('Capture Menu is installed, but something still needs attention (for example FFmpeg didn''t install).' + #13#10#13#10 +
               'Open the setup log to see what to fix? Running CaptureMenu-Setup.exe again usually sorts it out.',
               mbConfirmation, MB_YESNO) = IDYES then
       ShellExec('', 'notepad.exe', '"' + Log + '"', '', SW_SHOWNORMAL, ewNoWait, Code);

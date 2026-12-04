@@ -86,6 +86,11 @@ jobs:
             --add-data "assets;assets" --collect-submodules capturemenu --collect-all sdl2dll --collect-all obsws_python capture_menu.py
           test -f dist/CaptureMenu/CaptureMenu.exe
 
+      - name: Put OBS's engine beside CaptureMenu.exe
+        if: steps.version.outputs.skip != 'true'
+        shell: pwsh
+        run: installer/stage_engine.ps1 -Dest dist/CaptureMenu
+
       - name: Upload CaptureMenu.exe for signing
         id: unsigned-app
         if: steps.version.outputs.skip != 'true' && env.SIGN == 'true'
