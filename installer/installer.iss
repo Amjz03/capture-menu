@@ -37,6 +37,10 @@ FinishedLabel=Capture Menu is installed and running (its icon is next to the clo
 Source: "dist\CaptureMenu\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "installer\setup.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "README.md"; DestDir: "{app}"; Flags: ignoreversion
+; the licenses that go with what it carries (THIRD-PARTY-NOTICES.md says which is whose)
+Source: "LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "licenses\GPL-3.0.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 ; keep a friend's settings (and the OBS password) when they update
 Source: "config.json"; DestDir: "{app}"; Flags: onlyifdoesntexist
 

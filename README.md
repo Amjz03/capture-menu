@@ -14,7 +14,7 @@
   <a href="https://github.com/Amjz03/capture-menu/releases/latest"><img src="https://img.shields.io/github/v/release/Amjz03/capture-menu?label=download&color=ff3b3b" alt="Latest release"></a>
   <a href="https://github.com/Amjz03/capture-menu/releases"><img src="https://img.shields.io/github/downloads/Amjz03/capture-menu/total?color=2ea043" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4" alt="Windows 10 and 11">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Amjz03/capture-menu?color=6e7681" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Amjz03/capture-menu?color=6e7681" alt="GPL license"></a>
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@
 - **Works with a controller:** DualSense, Xbox and most others, with on-screen hints that match.
 - **Follows your game** across monitors and TVs, or always records the screen you pick. The menu shows in your clips and screen shares, but never in its own screenshots.
 - **English and Arabic:** the whole interface, mirrored right to left in Arabic, like the PS5.
-- **One-click install:** Capture Menu gets its own copy of OBS Studio, and FFmpeg, set up for your PC automatically. If you use OBS yourself, your OBS isn't touched.
+- **One-click install:** Capture Menu records with OBS Studio's engine, built in and set up for your PC automatically: no OBS window and nothing else to install but FFmpeg. If you use OBS yourself, your OBS isn't touched.
 
 <p align="center">
   <img src="docs/poster.jpg" alt="Capture Menu over Call of Duty and Red Dead Redemption 2">
@@ -56,11 +56,11 @@
 ## Install
 
 1. Download **`CaptureMenu-Setup.exe`** from the [latest release](https://github.com/Amjz03/capture-menu/releases/latest).
-2. Double-click it and press **Install**. The first time takes a few minutes.
+2. Double-click it and press **Install**. The first time takes a minute or two.
 
 That's it: press **Alt + C** in a game. No admin rights and no Python needed.
 
-**Or with winget**, in a terminal (FFmpeg comes with it; Setup downloads Capture Menu's own OBS):
+**Or with winget**, in a terminal (FFmpeg comes with it):
 
 ```
 winget install Amjz03.CaptureMenu
@@ -70,7 +70,7 @@ winget install Amjz03.CaptureMenu
 
 **Update:** when a new version is out, a notice says so. Click it, or open Settings → General → **Updates**, and press Enter to install. Capture Menu restarts by itself and keeps your settings and captures. Nothing is downloaded until you press.
 
-**Remove:** Windows **Settings → Apps → Installed apps → Capture Menu → Uninstall**. Your captures, your own OBS and FFmpeg stay.
+**Remove:** Windows **Settings → Apps → Installed apps → Capture Menu → Uninstall**. Your captures, your own OBS (if you have one) and FFmpeg stay.
 
 ## Using it
 
@@ -84,7 +84,7 @@ The [guide](docs/guide.md) has every key and controller button, the Settings pag
 
 ## Development
 
-Python, [PySide6](https://doc.qt.io/qtforpython-6/), [OBS Studio](https://obsproject.com/) over its WebSocket, [SDL2](https://www.libsdl.org/) and [FFmpeg](https://ffmpeg.org/). Running from source, tests, building and releasing are in [docs/development.md](docs/development.md).
+Python, [PySide6](https://doc.qt.io/qtforpython-6/), [OBS Studio](https://obsproject.com/)'s engine (libobs, built in: `capturemenu/engine.py`; OBS Studio over its WebSocket stays as a fallback), [SDL2](https://www.libsdl.org/) and [FFmpeg](https://ffmpeg.org/). Running from source, tests, building and releasing are in [docs/development.md](docs/development.md).
 
 ## Code signing policy
 
@@ -107,11 +107,12 @@ The updater checks every download against the SHA-256 that GitHub lists for the 
 
 ## Privacy
 
-Capture Menu talks to OBS on your own PC. The only thing it sends out is a request to GitHub for the latest version number when it starts and once an hour, with nothing about you or your PC in it. Updates download only when you choose to install one. Your clips and screenshots stay on your PC (apart from what you send to your phone over your own Wi-Fi).
+Capture Menu records with OBS's engine inside the app, on your own PC. The only thing it sends out is a request to GitHub for the latest version number when it starts and once an hour, with nothing about you or your PC in it. Updates download only when you choose to install one. Your clips and screenshots stay on your PC (apart from what you send to your phone over your own Wi-Fi).
 
 ## Credits and license
 
 - Button prompts: [PromptFont](https://shinmera.com/promptfont) by Shinmera (Yukari Hafner), SIL Open Font License 1.1 (`assets/PROMPTFONT-LICENSE.txt`). PlayStation and Xbox are trademarks of their owners.
 - Interface icons: [Lucide](https://lucide.dev), ISC License (`assets/LUCIDE-LICENSE.txt`).
+- Recording: [OBS Studio](https://obsproject.com/)'s engine (GPL-2.0-or-later) and [FFmpeg](https://ffmpeg.org/) (as OBS builds it: GPL-3.0-or-later).
 
-Capture Menu is released under the [MIT License](LICENSE).
+Capture Menu is free software under the [GNU General Public License, version 2 or later](LICENSE). The release files also carry OBS Studio's engine, FFmpeg and other libraries, so as distributed they're under the GPL version 3 or later. Every third-party part, its license and where its source is: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
