@@ -552,5 +552,20 @@
   "Next": "التالي",
   "Step {n} of {total} · You can change any of it later in Settings": "الخطوة {n} من {total} · يمكنك تغيير أي منها لاحقًا من الإعدادات",
   "Save the last": "احفظ آخر",
-  "Any of them, any time, all from the same recording.": "أيّها شئت، في أي وقت، وكلها من التسجيل نفسه."
+  "Any of them, any time, all from the same recording.": "أيّها شئت، في أي وقت، وكلها من التسجيل نفسه.",
+  "No microphone to record · plug one in": "لا يوجد مايك للتسجيل · وصّل مايك",
+  "Recording isn't running · try again in a moment": "التسجيل متوقف · حاول مرة أخرى بعد لحظة",
+  "Setting up recording · {summary}": "جارٍ ضبط التسجيل · {summary}",
+  "Ready to record · {summary}": "جاهز للتسجيل · {summary}",
+  "Your graphics card couldn't record, so Capture Menu now uses {encoder}": "كرت الشاشة لم ينجح في التسجيل، فأصبح Capture Menu يستخدم {encoder}",
+  "Recording can't start · update your graphics driver, then try again": "التسجيل لم يبدأ · حدّث تعريف كرت الشاشة ثم حاول مرة أخرى",
+  "Recording stopped after a graphics driver reset, so I started it again": "توقف التسجيل بعد إعادة تشغيل تعريف كرت الشاشة، فأعدت تشغيله",
+  "Recording stopped, so I started it again": "توقف التسجيل، فأعدت تشغيله",
+  "Couldn't set up recording · restart Capture Menu to try again": "لم ينجح ضبط التسجيل · أعد تشغيل Capture Menu لتحاول مرة أخرى",
+  "Recording isn't running": "التسجيل متوقف",
+  "Capture Menu starts when you sign in": "يبدأ Capture Menu عند تسجيل الدخول إلى ويندوز",
+  "Looking for microphones…": "جارٍ البحث عن المايكات…",
+  "Recording isn't running, so microphones can't be listed": "التسجيل متوقف، لذلك لا نعرف المايكات",
+  "Start recording": "تشغيل التسجيل",
+  "Try again": "حاول مرة أخرى"
 }

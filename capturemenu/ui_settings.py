@@ -435,7 +435,8 @@ class Settings(QtWidgets.QWidget):
                   "No notice when the clips drive runs low", custom=lambda v: language.tr("{n} GB", n=v))
         self._section("GENERAL")
         self._row("start_with_windows", "Start with Windows", "bool",
-                  describe=lambda v: "Capture Menu and OBS start when you sign in")
+                  describe=lambda v: "Capture Menu starts when you sign in" if self.ctl.engine else
+                  "Capture Menu and OBS start when you sign in")
         self._row("language", "Language", "choice",
                   [("auto", "Default"), *language.LANGUAGES.items()],
                   lambda v: "Capture Menu restarts in the new language when you save")
@@ -484,12 +485,15 @@ class Settings(QtWidgets.QWidget):
         return "Always records this screen, wherever the game is"
 
     def _mic_text(self, v) -> str:
+        engine = self.ctl.engine
         if self.mics == "checking":
-            return "Asking OBS which microphones it can use…"
+            return "Looking for microphones…" if engine else "Asking OBS which microphones it can use…"
         if self.mics == "offline":
-            return "OBS isn't running, so its microphones can't be listed"
+            return ("Recording isn't running, so microphones can't be listed" if engine else
+                    "OBS isn't running, so its microphones can't be listed")
         if self.mics is None:
-            return "OBS has no microphone yet · add one in OBS under Settings → Audio"
+            return ("No microphone to record · plug one in" if engine else
+                    "OBS has no microphone yet · add one in OBS under Settings → Audio")
         if v == "default":
             return "The microphone Windows uses. Your voice goes on its own track"
         if v not in dict(self.mics[1]):
@@ -950,7 +954,8 @@ class Welcome(Settings):
                          lambda v: "The page switches to it right away.")
         lang.changed.connect(self._switch_language)
         self._row("start_with_windows", "Start with Windows?", "bool",
-                  describe=lambda v: "Capture Menu and OBS start when you sign in" if v else
+                  describe=lambda v: ("Capture Menu starts when you sign in" if self.ctl.engine else
+                                      "Capture Menu and OBS start when you sign in") if v else
                   "Start it yourself from the Start menu")
         self._row("mic_on", "Record your microphone?", "bool",
                   describe=lambda v: "Your voice goes into your clips." if v else "Clips have the game's sound only.")

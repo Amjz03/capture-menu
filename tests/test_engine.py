@@ -183,6 +183,12 @@ f.log.clear()
 assert ctl.heal_buffer() and f.profile["RecEncoder"] == "nvenc" and f.running, f.log
 assert preferences.load_state().get("failed_encoders") == ["nvenc_av1"]
 assert any("NVENC" in t for t in toasts), toasts
+f.stop_buffer()
+f.refuse = {"nvenc", "x264"}
+f.profile["RecEncoder"] = "nvenc"
+ctl._heal_failed_at = -1e9
+assert not ctl.heal_buffer()
+assert toasts[-1] == ctl._cant_record() and "OBS" not in " ".join(toasts), "no OBS to open: %s" % toasts
 print("encoder fallback PASS")
 
 # the OBS Studio Capture Menu used before stops recording and closes, once

@@ -90,8 +90,12 @@ def main():
         if not ctl.obs_running():
             ctl.start_obs()
         ctl.heal_buffer()
-    toast.fixes = [("Can't reach OBS", "Start OBS", start_obs), ("OBS isn't running", "Start OBS", start_obs),
-                   ("OBS can't start recording", "Restart OBS", ctl.restart_obs)]
+    # (a notice, word for word in English, the button that fixes it, what the button does)
+    toast.fixes = [("Can't reach OBS · make sure it's running, then try again", "Start OBS", start_obs),
+                   ("OBS isn't running. Start it to use Capture Menu", "Start OBS", start_obs),
+                   ("OBS can't start recording · open OBS to see why", "Restart OBS", ctl.restart_obs),
+                   ("Recording isn't running · try again in a moment", "Start recording", start_obs),
+                   ("Recording can't start · update your graphics driver, then try again", "Try again", ctl.restart_obs)]
     app.installEventFilter(input_devices.input_mode())   # any real key press switches the hints back to the keyboard
     app.installEventFilter(ui_theme.focus_watch())   # the focus highlight shows only after a key or the controller
     ctl.toast.connect(toast.show_message)

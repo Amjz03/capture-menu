@@ -377,7 +377,8 @@ class Toast(QtWidgets.QWidget):
             self.thumb.setPixmap(self._badge("warning", ui_theme.AMBER))
             self.thumb.show()
             self._frame(ui_theme.AMBER, 1.5)
-            fix = next(((label, fn) for words, label, fn in self.fixes if words.casefold() in text.casefold()), None)
+            fix = next(((label, fn) for words, label, fn in self.fixes   # the notice as shown, in any language
+                        if language.tr(words).casefold() in text.casefold()), None)
             if fix:
                 self.fix_btn.setText(language.tr(fix[0]))
                 self._fix = fix[1]

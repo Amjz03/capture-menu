@@ -473,7 +473,7 @@ class Menu(QtWidgets.QWidget):
     def _refresh_picker(self):
         b = self._buffer
         if b.get("offline"):
-            held = language.tr("OBS isn't running")
+            held = language.tr("Recording isn't running") if self.ctl.engine else language.tr("OBS isn't running")
         elif not b["active"]:
             held = language.tr("replay buffer is off")
         elif b["held_ms"] is None:
@@ -592,7 +592,7 @@ class Menu(QtWidgets.QWidget):
 
     def _on_status(self, st: dict):
         if not st.get("online"):
-            off = language.tr("OBS isn't running")
+            off = language.tr("Recording isn't running") if self.ctl.engine else language.tr("OBS isn't running")
             text = f'<span style="color:{ui_theme.AMBER}">{off}</span>'
         elif st["recording"]:
             text = (f'<span style="color:{ui_theme.RED}">●</span>&nbsp;&nbsp;<span style="color:{ui_theme.INK}">{language.tr("Recording")}'

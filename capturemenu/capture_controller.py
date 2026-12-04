@@ -312,7 +312,8 @@ class Controller(QtCore.QObject):
         def run():
             muted = self.obs.mic_muted()
             if muted is None:
-                self.toast.emit(language.tr("No microphone in OBS · add one under Settings → Audio"), "error")
+                self.toast.emit(language.tr("No microphone to record · plug one in") if self.engine else
+                                language.tr("No microphone in OBS · add one under Settings → Audio"), "error")
                 return
             self.obs.set_mic_muted(not muted)
             self.toast.emit(language.tr("Mic off · your voice won't be recorded") if not muted else
@@ -491,7 +492,8 @@ class Controller(QtCore.QObject):
             try:
                 fn(*args)
             except obs_client.ObsOffline:
-                self.toast.emit(language.tr("Can't reach OBS · make sure it's running, then try again"), "error")
+                self.toast.emit(language.tr("Recording isn't running · try again in a moment") if self.engine else
+                                language.tr("Can't reach OBS · make sure it's running, then try again"), "error")
             except Exception as e:
                 runtime.log.exception("action failed")
                 self.toast.emit(language.tr("Something went wrong: {error}", error=e), "error")
@@ -609,7 +611,8 @@ class Controller(QtCore.QObject):
             return
         if self._recording():
             return   # never interrupt a recording; try again next start
-        self.toast.emit(language.tr("Setting up OBS · {summary}", summary=plan["summary"]), "info")
+        self.toast.emit(language.tr("Setting up recording · {summary}", summary=plan["summary"]) if self.engine else
+                        language.tr("Setting up OBS · {summary}", summary=plan["summary"]), "info")
         self.obs.stop_ram_buffer()
         # OBS can't change the video size or FPS while it records: the last minutes stop until heal_buffer
         # below (the files already written stay), as OBS restarts for the new settings anyway
@@ -620,7 +623,8 @@ class Controller(QtCore.QObject):
         # heal_buffer gets the buffer running whatever went wrong (a restart that didn't happen, an
         # encoder this PC can't run) and says so itself when it can't
         if self.heal_buffer():
-            self.toast.emit(language.tr("OBS is ready · {summary}", summary=plan["summary"]), "ok")
+            self.toast.emit(language.tr("Ready to record · {summary}", summary=plan["summary"]) if self.engine else
+                            language.tr("OBS is ready · {summary}", summary=plan["summary"]), "ok")
         preferences.update_state(lambda s: s.update(obs_setup=done))   # keeps a failed encoder heal_buffer noted
 
     def restart_obs(self) -> bool:
@@ -745,8 +749,11 @@ class Controller(QtCore.QObject):
                 if self.restart_obs():
                     self.best_encoder = fallback
                     self._heal_failed_at = -1e9
-                    self.toast.emit(language.tr("Your graphics card couldn't record, so OBS now uses {encoder}",
-                                                encoder=fallback.replace("_", " ").upper()), "ok")
+                    name = fallback.replace("_", " ").upper()
+                    self.toast.emit(language.tr("Your graphics card couldn't record, so Capture Menu now uses {encoder}",
+                                                encoder=name) if self.engine else
+                                    language.tr("Your graphics card couldn't record, so OBS now uses {encoder}",
+                                                encoder=name), "ok")
                     return True
                 encoder = fallback
             return self._heal_failed()
@@ -755,9 +762,13 @@ class Controller(QtCore.QObject):
 
     def _heal_failed(self) -> bool:
         if self._heal_failed_at < 0:          # the first try that failed: say it once
-            self.toast.emit(language.tr("OBS can't start recording · open OBS to see why"), "error")
+            self.toast.emit(self._cant_record(), "error")
         self._heal_failed_at = time.monotonic()
         return False
+
+    def _cant_record(self) -> str:
+        return (language.tr("Recording can't start · update your graphics driver, then try again") if self.engine else
+                language.tr("OBS can't start recording · open OBS to see why"))
 
     def _note_failed_encoder(self, encoder: str):
         def change(state):
@@ -832,9 +843,13 @@ class Controller(QtCore.QObject):
             self._last_written = None
             runtime.log.warning("OBS records nothing (%s); restarting it", why)
             if self.restart_obs():
-                self.toast.emit(language.tr("OBS stopped recording after a graphics driver reset, so I restarted it")
-                                if why == "gpu" else
-                                language.tr("OBS stopped recording, so I restarted it"), "info")
+                if self.engine:
+                    self.toast.emit(language.tr("Recording stopped after a graphics driver reset, so I started it again")
+                                    if why == "gpu" else language.tr("Recording stopped, so I started it again"), "info")
+                else:
+                    self.toast.emit(language.tr("OBS stopped recording after a graphics driver reset, so I restarted it")
+                                    if why == "gpu" else
+                                    language.tr("OBS stopped recording, so I restarted it"), "info")
         finally:
             self._healing.release()
 
@@ -1076,17 +1091,20 @@ class Controller(QtCore.QObject):
                     pass
                 except Exception:
                     runtime.log.exception("OBS auto setup failed")
-                    self.toast.emit(language.tr("Couldn't set up OBS automatically · see README for the manual steps"),
+                    self.toast.emit(language.tr("Couldn't set up recording · restart Capture Menu to try again")
+                                    if self.engine else
+                                    language.tr("Couldn't set up OBS automatically · see README for the manual steps"),
                                     "error")
             try:
                 self._prune()
                 if not self.obs.buffer_active():
                     self.heal_buffer()      # started at every start: it says so only when it can't
             except obs_client.ObsOffline:
-                self.toast.emit(language.tr("OBS isn't running. Start it to use Capture Menu"), "error")
+                self.toast.emit(language.tr("Recording isn't running · try again in a moment") if self.engine else
+                                language.tr("OBS isn't running. Start it to use Capture Menu"), "error")
             except Exception:
                 runtime.log.exception("couldn't start the replay buffer")
-                self.toast.emit(language.tr("OBS can't start recording · open OBS to see why"), "error")
+                self.toast.emit(self._cant_record(), "error")
             self.refresh_status()   # e.g. a recording still running after a restart
             runtime.log.info("start-up done")
         threading.Thread(target=run, daemon=True).start()
