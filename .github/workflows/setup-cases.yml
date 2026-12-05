@@ -14,7 +14,7 @@ permissions:
 jobs:
   cases:
     runs-on: windows-latest
-    timeout-minutes: 150
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +30,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for v in 0.0.50 0.0.51; do gh release download v$v -R "$GITHUB_REPOSITORY" -p CaptureMenu-Setup.exe -D rel/$v; done
+      - name: Install FFmpeg (setup.ps1 skips its winget step then)
+        run: choco install ffmpeg -y --no-progress
       - name: Run the cases
+        timeout-minutes: 95
         shell: pwsh
         run: tools/setup_cases.ps1 -Old rel/0.0.50/CaptureMenu-Setup.exe -Rel rel/0.0.51/CaptureMenu-Setup.exe -Out out
       - uses: actions/upload-artifact@v4

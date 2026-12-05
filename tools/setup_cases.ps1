@@ -20,6 +20,19 @@ $OddDirs = @("C:\Test Space\Capture Menu", "C:\اختبار عربي\CaptureMenu
 $results = New-Object System.Collections.Generic.List[object]
 
 function Note($t) { Write-Host "    $t" }
+# What was running when something hung (Setup's own processes, setup.ps1, winget, the app)
+function Save-Processes($name) {
+    Get-CimInstance Win32_Process | Select-Object ProcessId, ParentProcessId, Name, CommandLine |
+        Format-Table -AutoSize -Wrap | Out-String -Width 400 | Set-Content (Join-Path $Out "$name.txt")
+    Note "processes saved to $name.txt"
+}
+# A command with a time limit; returns its exit code or "HANG"
+function Run-Timed($exe, [string[]]$arguments, $name, [int]$timeout = 600) {
+    $p = Start-Process -FilePath $exe -ArgumentList $arguments -PassThru -NoNewWindow `
+         -RedirectStandardOutput (Join-Path $Out "$name.out.txt") -RedirectStandardError (Join-Path $Out "$name.err.txt")
+    if ($p.WaitForExit($timeout * 1000)) { return $p.ExitCode }
+    Save-Processes "$name.hang"; Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue; "HANG"
+}
 function App-Dir { $d = (Get-ItemProperty $UninstKey -ErrorAction SilentlyContinue).InstallLocation
                    if ($d) { $d.TrimEnd('\') } else { $DefaultApp } }
 
@@ -42,13 +55,13 @@ function Reset-All {
 }
 
 # Runs Setup silently with a log; never waits forever. Returns @{ok; code; log; lines}
-function Run-Setup($exe, $name, [string[]]$extra = @(), [int]$timeout = 900) {
+function Run-Setup($exe, $name, [string[]]$extra = @(), [int]$timeout = 300) {
     $log = Join-Path $Out "$name.inno.log"
     $args = @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/LOG=`"$log`"") + $extra
     $t0 = Get-Date
     $p = Start-Process -FilePath $exe -ArgumentList $args -PassThru
     $code = if ($p.WaitForExit($timeout * 1000)) { $p.ExitCode } else { "HANG" }
-    if ($code -eq "HANG") { Stop-All }
+    if ($code -eq "HANG") { Save-Processes "$name.hang" ; Stop-All }
     $text = Get-Content -LiteralPath $log -Raw -ErrorAction SilentlyContinue
     $bad = @(Select-String -LiteralPath $log -Pattern "DeleteFile failed|code 5|Access is denied|Rolling back|Installation process failed|Exception|Fatal" -ErrorAction SilentlyContinue |
              ForEach-Object { $_.Line.Trim() } | Select-Object -First 6)
@@ -103,6 +116,13 @@ function Result($id, $title, [bool]$pass, [bool]$gate, $detail) {
     $s = if ($pass) { "PASS" } elseif ($gate) { "FAIL" } else { "INFO" }
     Write-Host ("==> {0} {1}: {2}  {3}" -f $id, $title, $s, $detail) -ForegroundColor $(if ($s -eq "FAIL") { "Red" } else { "Green" })
     $results.Add([pscustomobject]@{ id = $id; title = $title; status = $s; gate = $gate; detail = $detail })
+    Write-Results   # after every case, so a run that stops early still says how far it got
+}
+function Write-Results {
+    $md = @("| Case | What | Result | Detail |", "|---|---|---|---|")
+    $results | ForEach-Object { $md += "| $($_.id) | $($_.title) | $($_.status) | $($_.detail -replace '\|', '/') |" }
+    $md | Set-Content (Join-Path $Out "results.md") -Encoding UTF8
+    $md
 }
 function Want($id) { -not $Only -or ($Only -contains ($id -replace '[a-z]$', '')) -or ($Only -contains $id) }
 function Lines($r) { "exit=$($r.code) " + (($r.lines | Select-Object -First 2) -join " | ") }
@@ -211,7 +231,8 @@ if (Want 6) {
     $log = Join-Path $Out "c6-updater.inno.log"
     $p = Start-Process $New -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=`"$log`"" -PassThru
     Start-Sleep -Milliseconds 300; Get-Process CaptureMenu -ErrorAction SilentlyContinue | Stop-Process   # QApplication.quit()
-    $done = $p.WaitForExit(900000)
+    $done = $p.WaitForExit(300000)
+    if (-not $done) { Save-Processes "c6.hang"; Stop-All }
     $ok = $done -and $p.ExitCode -eq 0 -and ((Get-Content $log -Raw) -match "Installation process succeeded") -and -not (Select-String $log -Pattern "DeleteFile failed")
     $after = [bool](Get-Process CaptureMenu -ErrorAction SilentlyContinue)
     Result "6" "In-app updater handoff (same switches), app running" $ok $true "exit=$($p.ExitCode); app running again after: $after"
@@ -220,15 +241,15 @@ if (Want 7) {
     Write-Host "--- 7 winget"
     if (Get-Command winget -ErrorAction SilentlyContinue) {
         Reset-All
-        winget settings --enable LocalManifestFiles *> $null
+        $null = Run-Timed "winget" @("settings", "--enable", "LocalManifestFiles") "c7-winget-settings" 120
         $m50 = Join-Path $Out "winget-050"; New-Item -ItemType Directory -Force $m50 | Out-Null
         foreach ($f in "Amjz03.CaptureMenu.yaml", "Amjz03.CaptureMenu.installer.yaml", "Amjz03.CaptureMenu.locale.en-US.yaml") {
             git -C $Repo show "b97a834:installer/winget/$f" | Set-Content (Join-Path $m50 $f) -Encoding UTF8 }
-        $a = winget install --manifest $m50 --silent --accept-package-agreements --accept-source-agreements --disable-interactivity 2>&1 | Out-String
-        Note ("winget 0.0.50: exit $LASTEXITCODE"); $up = Start-App
-        $b = winget install --manifest (Join-Path $Repo "installer\winget") --silent --accept-package-agreements --accept-source-agreements --disable-interactivity 2>&1 | Out-String
-        $code = $LASTEXITCODE; Note ("winget 0.0.51: exit $code")
-        Set-Content (Join-Path $Out "c7-winget.txt") ($a + "`n----`n" + $b)
+        $wa = @("--silent", "--accept-package-agreements", "--accept-source-agreements", "--disable-interactivity")
+        $a = Run-Timed "winget" (@("install", "--manifest", "`"$m50`"") + $wa) "c7-winget-050"
+        Note ("winget 0.0.50: exit $a"); $up = Start-App
+        $code = Run-Timed "winget" (@("install", "--manifest", "`"$(Join-Path $Repo 'installer\winget')`"") + $wa) "c7-winget-051"
+        Note ("winget 0.0.51: exit $code")
         $ver = (Get-ItemProperty $UninstKey -ErrorAction SilentlyContinue).DisplayVersion
         Result "7" "winget 0.0.50 then 0.0.51 (release Setup), app running" (($code -eq 0) -and $ver -eq "0.0.51") $true "winget exit=$code; installed version $ver; app was running: $up"
     } else { Result "7" "winget" $false $false "winget isn't on this runner: see 5c for silent Setup on a locked file" }
@@ -287,9 +308,7 @@ if (Want 12) {
 }
 Reset-All
 
-$md = @("| Case | What | Result | Detail |", "|---|---|---|---|")
-$results | ForEach-Object { $md += "| $($_.id) | $($_.title) | $($_.status) | $($_.detail -replace '\|', '/') |" }
-$md | Set-Content (Join-Path $Out "results.md") -Encoding UTF8
+$md = Write-Results
 if ($env:GITHUB_STEP_SUMMARY) { $md | Add-Content $env:GITHUB_STEP_SUMMARY -Encoding UTF8 }
 $failed = @($results | Where-Object status -eq "FAIL")
 Write-Host ""; $md | ForEach-Object { Write-Host $_ }
