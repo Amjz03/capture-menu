@@ -77,6 +77,8 @@ function Start-App([string]$dir = (App-Dir)) {
     Start-Process -FilePath (Join-Path $dir "CaptureMenu.exe") -WorkingDirectory $dir | Out-Null
     Start-Sleep 12
     $p = Get-Process CaptureMenu -ErrorAction SilentlyContinue
+    # the running app touches its alive mark every minute; make it so now instead of waiting a minute
+    if ($p -and -not (Test-Path $Alive)) { New-Item -ItemType File -Force $Alive | Out-Null }
     Note ("app running: {0} alive mark: {1}" -f [bool]$p, (Test-Path $Alive))
     [bool]$p
 }
@@ -202,7 +204,7 @@ p = subprocess.Popen(sys.argv[2:], creationflags=0x08000000 | 0x00004000)   # me
 print(p.pid, flush=True); time.sleep(1800)
 '@
     $internal = Join-Path $dir "_internal"
-    $kids = @(@("powershell", "powershell.exe", "-NoProfile", "-Command", "Start-Sleep 1800"))
+    $kids = @(, @("powershell", "powershell.exe", "-NoProfile", "-Command", "Start-Sleep 1800"))
     if ($ff) { $kids += ,@("ffmpeg", $ff, "-v", "error", "-f", "lavfi", "-i", "sine=d=1800", "-f", "null", "-") }
     $held = @()
     foreach ($k in $kids) {
