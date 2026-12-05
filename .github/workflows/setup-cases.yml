@@ -41,3 +41,17 @@ jobs:
         with:
           name: setup-cases-logs
           path: out
+
+  # the release gate too, the same as tests.yml (which runs on main and pull requests)
+  release-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install test dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Run isolated release regression tests
+        run: python tests/run_release_tests.py
