@@ -253,7 +253,11 @@ if (Want 7) {
         $code = Run-Timed "winget" (@("install", "--manifest", "`"$(Join-Path $Repo 'installer\winget')`"") + $wa) "c7-winget-051"
         Note ("winget 0.0.51: exit $code")
         $ver = (Get-ItemProperty $UninstKey -ErrorAction SilentlyContinue).DisplayVersion
-        Result "7" "winget 0.0.50 then 0.0.51 (release Setup), app running" (($code -eq 0) -and $ver -eq "0.0.51") $true "winget exit=$code; installed version $ver; app was running: $up"
+        # control: does winget finish any installer that runs a program on this runner?
+        $ctl = Run-Timed "winget" (@("install", "-e", "--id", "JRSoftware.InnoSetup") + $wa) "c7-winget-control-innosetup" 600
+        Note ("winget control (Inno Setup's own installer): exit $ctl")
+        # winget on GitHub's runner can't be told apart from a real hang: report it, the PC checks it
+        Result "7" "winget 0.0.50 then 0.0.51 (release Setup), app running" (($code -eq 0) -and $ver -eq "0.0.51") $false "winget exit=$code; installed version $ver; app was running: $up; control (Inno Setup via winget) exit=$ctl"
     } else { Result "7" "winget" $false $false "winget isn't on this runner: see 5c for silent Setup on a locked file" }
 }
 if (Want 8) {
@@ -283,7 +287,7 @@ if (Want 9) {
 }
 if (Want 10) {
     Write-Host "--- 10 Capture Menu from source (python capture_menu.py) running during Setup"; Reset-All
-    $null = Run-Setup $New "c10-install"; $up = Start-App
+    $null = Run-Setup $New "c10-install"; Quit-App   # one copy at a time: the source copy runs instead
     $src = Start-Process python -ArgumentList "`"$(Join-Path $Repo 'capture_menu.py')`"" -WorkingDirectory $Repo -PassThru
     Start-Sleep 10; $srcUp = -not $src.HasExited
     $r = Run-Setup $New "c10-update"

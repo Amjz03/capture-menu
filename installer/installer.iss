@@ -73,14 +73,19 @@ end;
 procedure StopCaptureMenu;
 var
   Code: Integer;
+  App: String;
 begin
   // Capture Menu stops, and files are replaced once it's really gone. Its "alive" mark goes first, as
   // setup.ps1's does: with it left, the watch task starts Capture Menu again 3 minutes later and it
   // holds its files ("DeleteFile failed; code 5"), so every Try again fails. The engine's helpers
   // beside CaptureMenu.exe stop with it. The player's own OBS is never touched.
+  // A ' in the folder (a Windows user called O'Brien) would end PowerShell's '...' early, and then nothing
+  // at all is stopped: PowerShell doubles it inside '...'.
+  App := ExpandConstant('{app}');
+  StringChangeEx(App, '''', '''''', True);
   Exec('powershell.exe', '-NoProfile -Command "Remove-Item ($env:LOCALAPPDATA + ''\CaptureMenu\alive'') -Force -ErrorAction SilentlyContinue; ' +
        'Get-CimInstance Win32_Process | ? { $_.Name -eq ''CaptureMenu.exe'' -or ($_.Name -like ''python*.exe'' -and $_.CommandLine -like ''*capture_menu.py*'') -or ' +
-       '($_.Name -like ''obs-*.exe'' -and $_.ExecutablePath -like ''' + ExpandConstant('{app}') + '\*'') } | % { Stop-Process -Id $_.ProcessId -Force }; ' +
+       '($_.Name -like ''obs-*.exe'' -and $_.ExecutablePath -like ''' + App + '\*'') } | % { Stop-Process -Id $_.ProcessId -Force }; ' +
        'foreach ($i in 1..80) { if (-not (Get-Process CaptureMenu -ErrorAction SilentlyContinue)) { break }; Start-Sleep -Milliseconds 250 }"',
        '', SW_HIDE, ewWaitUntilTerminated, Code);
 end;
