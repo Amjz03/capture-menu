@@ -24,6 +24,9 @@ function Note($t) { Write-Host "    $t" }
 function Save-Processes($name) {
     Get-CimInstance Win32_Process | Select-Object ProcessId, ParentProcessId, Name, CommandLine |
         Format-Table -AutoSize -Wrap | Out-String -Width 400 | Set-Content (Join-Path $Out "$name.txt")
+    # a window nobody can see (a prompt) is a common reason for a silent install to wait
+    Get-Process | Where-Object MainWindowTitle | Select-Object Id, Name, MainWindowTitle | Format-Table -AutoSize |
+        Out-String -Width 300 | Add-Content (Join-Path $Out "$name.txt")
     Note "processes saved to $name.txt"
 }
 # A command with a time limit; returns its exit code or "HANG"
@@ -256,8 +259,11 @@ if (Want 7) {
         # control: does winget finish any installer that runs a program on this runner?
         $ctl = Run-Timed "winget" (@("install", "-e", "--id", "JRSoftware.InnoSetup") + $wa) "c7-winget-control-innosetup" 600
         Note ("winget control (Inno Setup's own installer): exit $ctl")
+        $diag = Get-ChildItem "$env:LOCALAPPDATA\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalState\DiagOutputDir" -ErrorAction SilentlyContinue
+        $diag | Copy-Item -Destination (New-Item -ItemType Directory -Force (Join-Path $Out "winget-diag")) -ErrorAction SilentlyContinue
+        $sig = (Get-AuthenticodeSignature $Old).Status; Note "0.0.50 Setup signature: $sig"
         # winget on GitHub's runner can't be told apart from a real hang: report it, the PC checks it
-        Result "7" "winget 0.0.50 then 0.0.51 (release Setup), app running" (($code -eq 0) -and $ver -eq "0.0.51") $false "winget exit=$code; installed version $ver; app was running: $up; control (Inno Setup via winget) exit=$ctl"
+        Result "7" "winget 0.0.50 then 0.0.51 (release Setup), app running" (($code -eq 0) -and $ver -eq "0.0.51") $false "winget exit=$code; installed version $ver; app was running: $up; control (Inno Setup via winget) exit=$ctl; our Setup's signature: $sig"
     } else { Result "7" "winget" $false $false "winget isn't on this runner: see 5c for silent Setup on a locked file" }
 }
 if (Want 8) {
