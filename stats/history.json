@@ -267,6 +267,10 @@
   "2026-12-08": {
    "count": 11,
    "uniques": 6
+  },
+  "2026-12-09": {
+   "count": 13,
+   "uniques": 5
   }
  },
  "downloads": {
@@ -1819,6 +1823,56 @@
    "total": 105
   },
   "2026-12-10": {
+   "by_release": {
+    "v0.0.41": {
+     "CaptureMenu-Setup.exe": 5,
+     "CaptureMenu.zip": 3
+    },
+    "v0.0.42": {
+     "CaptureMenu-Setup.exe": 5,
+     "CaptureMenu.zip": 2
+    },
+    "v0.0.43": {
+     "CaptureMenu-Setup.exe": 3,
+     "CaptureMenu.zip": 1
+    },
+    "v0.0.44": {
+     "CaptureMenu-Setup.exe": 3,
+     "CaptureMenu.zip": 1
+    },
+    "v0.0.45": {
+     "CaptureMenu-Setup.exe": 9,
+     "CaptureMenu.zip": 1
+    },
+    "v0.0.46": {
+     "CaptureMenu-Setup.exe": 3,
+     "CaptureMenu.zip": 1
+    },
+    "v0.0.47": {
+     "CaptureMenu-Setup.exe": 10,
+     "CaptureMenu.zip": 1
+    },
+    "v0.0.48": {
+     "CaptureMenu-Setup.exe": 1,
+     "CaptureMenu.zip": 1
+    },
+    "v0.0.49": {
+     "CaptureMenu-Setup.exe": 6,
+     "CaptureMenu.zip": 1
+    },
+    "v0.0.50": {
+     "CaptureMenu-Setup.exe": 22,
+     "CaptureMenu.zip": 1
+    },
+    "v0.0.51": {
+     "CaptureMenu-Setup.exe": 23,
+     "CaptureMenu.zip": 2
+    }
+   },
+   "setup_exe": 90,
+   "total": 105
+  },
+  "2026-12-11": {
    "by_release": {
     "v0.0.41": {
      "CaptureMenu-Setup.exe": 5,
@@ -4906,6 +4960,44 @@
     "title": "/security",
     "uniques": 1
    }
+  ],
+  "2026-12-11": [
+   {
+    "count": 9,
+    "path": "/Amjz03/capture-menu",
+    "title": "Overview",
+    "uniques": 2
+   },
+   {
+    "count": 1,
+    "path": "/Amjz03/capture-menu/blob/main/docs/screenshots/save-recent.jpg",
+    "title": "/blob/main/docs/screenshots/save-recent.jpg",
+    "uniques": 1
+   },
+   {
+    "count": 1,
+    "path": "/Amjz03/capture-menu/releases",
+    "title": "/releases",
+    "uniques": 1
+   },
+   {
+    "count": 1,
+    "path": "/Amjz03/capture-menu/releases/tag/v0.0.45",
+    "title": "/releases/tag/v0.0.45",
+    "uniques": 1
+   },
+   {
+    "count": 1,
+    "path": "/Amjz03/capture-menu/releases/tag/v0.0.47",
+    "title": "/releases/tag/v0.0.47",
+    "uniques": 1
+   },
+   {
+    "count": 1,
+    "path": "/Amjz03/capture-menu/releases/tag/v0.0.51",
+    "title": "/releases/tag/v0.0.51",
+    "uniques": 1
+   }
   ]
  },
  "referrers": {
@@ -5467,6 +5559,18 @@
     "referrer": "github.com",
     "uniques": 2
    }
+  ],
+  "2026-12-11": [
+   {
+    "count": 3,
+    "referrer": "amjz03.github.io",
+    "uniques": 2
+   },
+   {
+    "count": 3,
+    "referrer": "github.com",
+    "uniques": 2
+   }
   ]
  },
  "repo": {
@@ -5474,7 +5578,7 @@
   "stars": 2,
   "watchers": 0
  },
- "updated": "2026-12-10T18:25:32+00:00",
+ "updated": "2026-12-11T19:44:24+00:00",
  "views": {
   "2026-10-03": {
    "count": 0,
@@ -5741,6 +5845,10 @@
    "uniques": 0
   },
   "2026-12-08": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-09": {
    "count": 0,
    "uniques": 0
   }
