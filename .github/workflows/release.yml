@@ -192,7 +192,7 @@ jobs:
 
           If Windows shows "Windows protected your PC", choose **More info → Run anyway**.
 
-          To check this file was built here from this repository's code: `gh attestation verify ClipXP-Setup.exe --repo Amjz03/capture-menu`
+          To check this file was built here from this repository's code: `gh attestation verify ClipXP-Setup.exe --repo Amjz03/clipxp`
 
           Press **Alt + C** (or **Create** on the controller) to open the menu.
 

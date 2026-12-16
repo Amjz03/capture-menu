@@ -12,12 +12,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 path = Path(sys.argv[1])
-repo = sys.argv[2] if len(sys.argv) > 2 else "Amjz03/capture-menu"
+repo = sys.argv[2] if len(sys.argv) > 2 else "Amjz03/clipxp"
 today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
 def get(url: str, token: str | None):
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "capture-menu-stats"}
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "clipxp-stats"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     with urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/{url}", headers=headers), timeout=30) as r:

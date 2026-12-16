@@ -224,7 +224,7 @@ def end_card(p, w, h, alpha, vertical):
     for line in lines:
         p.drawText(QRectF(0, y, w, 50 * s), Qt.AlignCenter, line); y += 52 * s
     p.setPen(QtGui.QColor("#ffffff")); p.setFont(font(int(30 * s)))
-    p.drawText(QRectF(0, y + 30 * s, w, 50 * s), Qt.AlignCenter, "github.com/Amjz03/capture-menu")
+    p.drawText(QRectF(0, y + 30 * s, w, 50 * s), Qt.AlignCenter, "github.com/Amjz03/clipxp")
     p.restore()
 
 

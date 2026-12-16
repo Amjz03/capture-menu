@@ -7,9 +7,9 @@ const T = {
     install_h: "Install it in a minute",
     install_p: "Windows 10 or 11. No admin rights needed.",
     i_dl_h: "Download",
-    i_dl_p: "Get <a href=\"https://github.com/Amjz03/capture-menu/releases/latest/download/CaptureMenu-Setup.exe\">ClipXP Setup</a>, about 65 MB.",
+    i_dl_p: "Get <a href=\"https://github.com/Amjz03/clipxp/releases/latest/download/CaptureMenu-Setup.exe\">ClipXP Setup</a>, about 65 MB.",
     i_browser_h: "If your browser warns you",
-    i_browser_p: "ClipXP isn't code-signed yet, so browsers don't recognise it and may warn you. Keep the file only if it came from the <a href=\"https://github.com/Amjz03/capture-menu/releases/latest\">official release page</a>. <b>Chrome:</b> open Downloads and press <span class=\"ui\">Keep</span>. <b>Edge:</b> press <span class=\"ui\">···</span> next to the file, then <span class=\"ui\">Keep</span>, then <span class=\"ui\">Keep anyway</span>.",
+    i_browser_p: "ClipXP isn't code-signed yet, so browsers don't recognise it and may warn you. Keep the file only if it came from the <a href=\"https://github.com/Amjz03/clipxp/releases/latest\">official release page</a>. <b>Chrome:</b> open Downloads and press <span class=\"ui\">Keep</span>. <b>Edge:</b> press <span class=\"ui\">···</span> next to the file, then <span class=\"ui\">Keep</span>, then <span class=\"ui\">Keep anyway</span>.",
     i_smartscreen_h: "If Windows says “Windows protected your PC”",
     i_smartscreen_p: "Without a signature, Windows shows the publisher as unknown. If the file came from the official release, press <span class=\"ui\">More info</span>, then <span class=\"ui\">Run anyway</span>.",
     i_install_h: "Press Install",
@@ -77,9 +77,9 @@ const T = {
     install_h: "ثبّته في دقيقة",
     install_p: "ويندوز 10 أو 11، وبدون صلاحيات المسؤول.",
     i_dl_h: "نزّله",
-    i_dl_p: "نزّل <a href=\"https://github.com/Amjz03/capture-menu/releases/latest/download/CaptureMenu-Setup.exe\">ClipXP Setup</a>، وحجمه حوالي 65 ميجابايت.",
+    i_dl_p: "نزّل <a href=\"https://github.com/Amjz03/clipxp/releases/latest/download/CaptureMenu-Setup.exe\">ClipXP Setup</a>، وحجمه حوالي 65 ميجابايت.",
     i_browser_h: "إذا حذّرك المتصفح",
-    i_browser_p: "ClipXP ما زال بدون توقيع رقمي، لذلك قد لا تعرفه المتصفحات وتحذّرك منه. احتفظ بالملف فقط إذا نزّلته من <a href=\"https://github.com/Amjz03/capture-menu/releases/latest\">صفحة الإصدار الرسمية</a>. <b>كروم:</b> افتح التنزيلات واضغط <span class=\"ui\">الاحتفاظ</span>. <b>إيدج:</b> اضغط <span class=\"ui\">···</span> بجانب الملف، ثم <span class=\"ui\">الاحتفاظ</span>، ثم <span class=\"ui\">الاحتفاظ على أي حال</span>.",
+    i_browser_p: "ClipXP ما زال بدون توقيع رقمي، لذلك قد لا تعرفه المتصفحات وتحذّرك منه. احتفظ بالملف فقط إذا نزّلته من <a href=\"https://github.com/Amjz03/clipxp/releases/latest\">صفحة الإصدار الرسمية</a>. <b>كروم:</b> افتح التنزيلات واضغط <span class=\"ui\">الاحتفاظ</span>. <b>إيدج:</b> اضغط <span class=\"ui\">···</span> بجانب الملف، ثم <span class=\"ui\">الاحتفاظ</span>، ثم <span class=\"ui\">الاحتفاظ على أي حال</span>.",
     i_smartscreen_h: "إذا ظهرت رسالة «قام Windows بحماية الكمبيوتر»",
     i_smartscreen_p: "بدون توقيع، يعرض ويندوز الناشر على أنه غير معروف. إذا نزّلت الملف من صفحة الإصدار الرسمية، اضغط <span class=\"ui\">مزيد من المعلومات</span>، ثم <span class=\"ui\">تشغيل على أي حال</span>.",
     i_install_h: "اضغط تثبيت",
@@ -208,7 +208,7 @@ function renderRelease() {
   link.innerHTML = `${T[lang].released.replace("{v}", release.tag_name.replace(/^v/, "")).replace("{date}", date)} · <span>${T[lang].whats_new} <span class="arrow" aria-hidden="true">→</span></span>`;
   document.getElementById("release").hidden = false;
 }
-fetch("https://api.github.com/repos/Amjz03/capture-menu/releases/latest")
+fetch("https://api.github.com/repos/Amjz03/clipxp/releases/latest")
   .then((r) => (r.ok ? r.json() : null))
   .then((r) => { if (r && r.tag_name) { release = r; renderRelease(); } })
   .catch(() => {});   // offline or rate-limited: the line just stays hidden
@@ -387,7 +387,7 @@ document.addEventListener("click", (e) => {
 // ---------------------------------------------------------------- on a phone: the link, for the computer
 // The site's own address (never the .exe), in the visitor's language. Copy says so when it worked;
 // when it can't, the link shows in a field to copy by hand. Share only where the browser has it.
-const SITE = "https://amjz03.github.io/capture-menu/";
+const SITE = "https://amjz03.github.io/clipxp/";
 // A phone or tablet, and never Windows: a touch screen on a Windows PC (or a Surface in tablet mode)
 // can install ClipXP, so it gets the normal download. iPadOS says "Macintosh", so a Mac
 // with touch points counts as a tablet.

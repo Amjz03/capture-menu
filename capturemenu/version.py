@@ -14,5 +14,5 @@ APP_VERSION = "0.0.51"     # the release workflow stamps this from the version b
 APP_NAME = "ClipXP"
 
 
-REPO = "Amjz03/capture-menu"
-SITE = "https://amjz03.github.io/capture-menu/"   # the website, opened from Settings to share the app
+REPO = "Amjz03/clipxp"
+SITE = "https://amjz03.github.io/clipxp/"   # the website, opened from Settings to share the app

@@ -53,7 +53,7 @@ libvorbis and libtheora (BSD-3-Clause), and LAME (LGPL-2.0-or-later).
 
 ## Source code
 
-ClipXP's own source is at https://github.com/Amjz03/capture-menu; each release is tagged there. The
+ClipXP's own source is at https://github.com/Amjz03/clipxp; each release is tagged there. The
 source of everything above is at the links given. For three years after a release, the complete
 corresponding source of the third-party parts it carries is also available on request: open an issue at
-https://github.com/Amjz03/capture-menu/issues.
+https://github.com/Amjz03/clipxp/issues.

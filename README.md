@@ -11,15 +11,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Amjz03/capture-menu/releases/latest"><img src="https://img.shields.io/github/v/release/Amjz03/capture-menu?label=download&color=ff3b3b" alt="Latest release"></a>
-  <a href="https://github.com/Amjz03/capture-menu/releases"><img src="https://img.shields.io/github/downloads/Amjz03/capture-menu/total?color=2ea043" alt="Downloads"></a>
+  <a href="https://github.com/Amjz03/clipxp/releases/latest"><img src="https://img.shields.io/github/v/release/Amjz03/clipxp?label=download&color=ff3b3b" alt="Latest release"></a>
+  <a href="https://github.com/Amjz03/clipxp/releases"><img src="https://img.shields.io/github/downloads/Amjz03/clipxp/total?color=2ea043" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4" alt="Windows 10 and 11">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Amjz03/capture-menu?color=6e7681" alt="GPL license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Amjz03/clipxp?color=6e7681" alt="GPL license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Amjz03/capture-menu/releases/latest"><b>Download</b></a> ·
-  <a href="https://amjz03.github.io/capture-menu/">Website</a> ·
+  <a href="https://github.com/Amjz03/clipxp/releases/latest"><b>Download</b></a> ·
+  <a href="https://amjz03.github.io/clipxp/">Website</a> ·
   <a href="#install">Install</a> ·
   <a href="#using-it">Using it</a> ·
   <a href="docs/guide.md">Guide</a> ·
@@ -55,7 +55,7 @@
 
 ## Install
 
-1. Download **`ClipXP-Setup.exe`** (`CaptureMenu-Setup.exe` up to 0.0.51) from the [latest release](https://github.com/Amjz03/capture-menu/releases/latest).
+1. Download **`ClipXP-Setup.exe`** (`CaptureMenu-Setup.exe` up to 0.0.51) from the [latest release](https://github.com/Amjz03/clipxp/releases/latest).
 2. Double-click it and press **Install**. The first time takes a minute or two.
 
 That's it: press **Alt + C** in a game. No admin rights and no Python needed.
@@ -95,7 +95,7 @@ Release files are built only by that workflow on GitHub Actions, from the code i
 Every release file carries a signed [build attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) that records which commit and workflow run built it. To check a download yourself, with the [GitHub CLI](https://cli.github.com/):
 
 ```powershell
-gh attestation verify ClipXP-Setup.exe --repo Amjz03/capture-menu
+gh attestation verify ClipXP-Setup.exe --repo Amjz03/clipxp
 ```
 
 It fails if the file was changed after GitHub Actions built it, or was built anywhere else.
