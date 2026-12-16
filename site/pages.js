@@ -354,7 +354,7 @@ function makePages(ctx) {
       if (on) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
     }
     return `<div class="sh-scrim"></div><div class="qr-card"><b>${t.qr_title}</b>
-      <svg class="qr" viewBox="-2 -2 33 33"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><g fill="#090a10">${cells}</g></svg>
+      <svg class="qr" viewBox="-2 -2 33 33"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><g fill="#0d1120">${cells}</g></svg>
       <p>${svg("phone", 18)}<span>${t.qr1}</span></p><p>${svg("info", 18)}<span>${t.qr2}</span></p><p>${svg("file-video", 18)}<span>${t.qr3}</span></p>
       <small>${t.qr_demo}</small><button class="pg-btn main" data-a="qr-done">${t.qr_done}</button></div>`;
   }

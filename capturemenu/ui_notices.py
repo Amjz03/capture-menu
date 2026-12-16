@@ -85,13 +85,13 @@ class RecIndicator(QtWidgets.QWidget):
         p.setRenderHint(QtGui.QPainter.Antialiasing)
         r = QtCore.QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
         p.setPen(Qt.NoPen)
-        p.setBrush(QtGui.QColor(15, 17, 26, 204))     # surface/glass-strong
+        p.setBrush(QtGui.QColor(16, 20, 31, 204))     # surface/glass-strong
         p.drawRoundedRect(r, 20, 20)
         dot = QtGui.QColor(ui_theme.RED)
         dot.setAlpha(255 if self.blink else 110)   # a slow pulse, so it reads as live
         p.setPen(Qt.NoPen)
         if self.blink:     # a soft red halo while the dot is lit
-            p.setBrush(QtGui.QColor(255, 57, 57, 60))
+            p.setBrush(QtGui.QColor(255, 69, 58, 60))
             p.drawEllipse(QtCore.QPointF(20, r.center().y()), 10, 10)
         p.setBrush(dot)
         p.drawEllipse(QtCore.QPointF(20, r.center().y()), 6, 6)
@@ -163,7 +163,7 @@ class Toast(QtWidgets.QWidget):
         self.title.setTextFormat(Qt.RichText)
         self.sub = QtWidgets.QLabel()
         self.sub.setFont(ui_theme.font(15))
-        self.sub.setStyleSheet("color: rgba(255,255,255,0.84);")
+        self.sub.setStyleSheet("color: rgba(236,240,250,0.84);")
         self.hint = QtWidgets.QLabel()
         self.hint.setTextFormat(Qt.RichText)
         self.hint.setFont(ui_theme.font(14))
@@ -222,7 +222,7 @@ class Toast(QtWidgets.QWidget):
     def _frame(self, border: str = "rgba(255,255,255,36)", width: float = 1):
         """The notice's card; an error has an amber edge."""
         self.box.setStyleSheet(
-            f"#toastBox {{ background: rgba(15,17,26,204); border-radius: 22px; border: {width}px solid {border}; }}"
+            f"#toastBox {{ background: rgba(16,20,31,204); border-radius: 22px; border: {width}px solid {border}; }}"
             f"QLabel {{ background: transparent; border: none; }}")
 
     def _badge(self, icon: str | None, color: str, spin: bool = False) -> QtGui.QPixmap:

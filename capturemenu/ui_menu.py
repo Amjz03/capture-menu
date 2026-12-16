@@ -613,7 +613,7 @@ class Menu(QtWidgets.QWidget):
             self.save_card.update()
             if st["recording"]:
                 self.rec_card.set_state("stop", language.tr("Stop  {time}", time=language.clock(st["record_ms"])), ui_theme.RED,
-                                        QtGui.QColor(255, 57, 57, 40))
+                                        QtGui.QColor(255, 69, 58, 40))
             else:
                 self.rec_card.set_state("record", "Record")
             muted = st.get("mic_muted")
@@ -631,10 +631,10 @@ class Menu(QtWidgets.QWidget):
     def paintEvent(self, _):
         p = QtGui.QPainter(self)
         if self.picking:     # the game dims behind the picture of the clip (overlay/scrim), the panel is glass
-            p.fillRect(self.rect(), QtGui.QColor(3, 4, 6, 158))
+            p.fillRect(self.rect(), QtGui.QColor(4, 6, 12, 158))
             p.setRenderHint(QtGui.QPainter.Antialiasing)
             p.setPen(QtGui.QPen(QtGui.QColor(255, 255, 255, 36), 1))
-            p.setBrush(QtGui.QColor(9, 10, 16, 140))
+            p.setBrush(QtGui.QColor(10, 13, 24, 140))
             p.drawRoundedRect(QtCore.QRectF(48.5, self.bar.y() + 0.5, self.width() - 97, self.PICK_H - 33), 32, 32)
             return
         top = max(0, self.bar.y() - self.HEADROOM)

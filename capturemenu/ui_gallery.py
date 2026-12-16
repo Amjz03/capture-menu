@@ -71,7 +71,7 @@ class TileDelegate(QtWidgets.QStyledItemDelegate):
         p.setFont(ui_theme.font(21, QtGui.QFont.DemiBold, display=True))
         w = p.fontMetrics().horizontalAdvance(title)
         p.drawText(box, language.lead() | Qt.AlignVCenter, title)
-        p.setPen(QtGui.QColor(255, 255, 255, 168))
+        p.setPen(QtGui.QColor(236, 240, 250, 168))
         p.setFont(ui_theme.font(14))
         rest = box.adjusted(0, 4, -(w + 14), 0) if language.is_rtl() else box.adjusted(w + 14, 4, 0, 0)
         p.drawText(rest, language.lead() | Qt.AlignVCenter, sub)
@@ -103,7 +103,7 @@ class TileDelegate(QtWidgets.QStyledItemDelegate):
         p.setFont(ui_theme.font(17, QtGui.QFont.DemiBold) if selected else ui_theme.font(16))
         p.drawText(text, language.lead() | Qt.AlignVCenter,
                    p.fontMetrics().elidedText(title, Qt.ElideRight, int(rest.width())))
-        p.setPen(QtGui.QColor(255, 255, 255, 214))
+        p.setPen(QtGui.QColor(236, 240, 250, 214))
         p.setFont(ui_theme.font(14))
         p.drawText(QtCore.QRectF(text.left(), text.bottom() + 2, text.width(), 20), language.lead() | Qt.AlignVCenter, sub)
         if selected and not self.g.selecting:     # what the current capture can do, right under it
@@ -176,7 +176,7 @@ class CategoryDelegate(QtWidgets.QStyledItemDelegate):
                 p.drawRoundedRect(pill.adjusted(1.25, 1.25, -1.25, -1.25), 13, 13)
         right = f"{count}"
         p.setFont(ui_theme.font(15))
-        p.setPen(QtGui.QColor(255, 255, 255, 214))
+        p.setPen(QtGui.QColor(236, 240, 250, 214))
         rw = p.fontMetrics().horizontalAdvance(right)
         rtl = language.is_rtl()    # the count sits at the far end of the line from the name
         p.drawText(r, ((Qt.AlignLeft | Qt.AlignAbsolute) if rtl else Qt.AlignRight) | Qt.AlignVCenter, right)
@@ -925,7 +925,7 @@ class StorageMeter(QtWidgets.QWidget):
             fill.moveRight(bar.right())
         p.setBrush(QtGui.QColor(ui_theme.AMBER) if over else QtGui.QColor(255, 255, 255, 102))
         p.drawRoundedRect(fill, 4, 4)
-        p.setPen(QtGui.QColor(255, 255, 255, 214))
+        p.setPen(QtGui.QColor(236, 240, 250, 214))
         p.setFont(ui_theme.font(14))
         text = (language.tr("{n} GB over your limit. Delete old clips or raise the limit in Settings.", n=f"{used - limit:.0f}")
                 if over else language.tr("{n} GB left before the limit", n=f"{limit - used:.0f}"))

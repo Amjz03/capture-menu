@@ -37,7 +37,7 @@ class HintBar(QtWidgets.QWidget):
             if glyph and not rtl:
                 x += ui_theme.draw_glyph(p, x, cy, glyph, self.mode) + self.GAP
             p.setFont(ui_theme.font(17))
-            p.setPen(QtGui.QColor(255, 255, 255, 214))
+            p.setPen(QtGui.QColor(236, 240, 250, 214))
             w = p.fontMetrics().horizontalAdvance(label)
             p.drawText(QtCore.QRectF(x, 0, w + 2, self.height()), Qt.AlignVCenter | Qt.AlignLeft, label)
             x += w
@@ -226,14 +226,14 @@ class ActionCard(Card):
                 break
         p.drawText(text_r, Qt.AlignHCenter | Qt.AlignVCenter, p.fontMetrics().elidedText(name, Qt.ElideRight, self.width()))
         if self.hint:
-            color = ui_theme.RED if self.badge else self.hint_color
-            p.setPen(QtGui.QColor(color) if color else QtGui.QColor(255, 255, 255, 214))
+            color = ui_theme.BLUE if self.badge else self.hint_color
+            p.setPen(QtGui.QColor(color) if color else QtGui.QColor(236, 240, 250, 214))
             p.setFont(ui_theme.font(15))
             p.drawText(QtCore.QRectF(0, text_r.bottom() + 2, self.width(), 20), Qt.AlignHCenter | Qt.AlignVCenter,
                        language.tr(self.hint))
         if self.badge:
             p.setPen(QtGui.QPen(QtGui.QColor(ui_theme.DARK), 2))
-            p.setBrush(QtGui.QColor(ui_theme.RED))
+            p.setBrush(QtGui.QColor(ui_theme.BLUE))
             p.drawEllipse(QtCore.QPointF(r.right() - 12, r.top() + 12), 7, 7)
 
 
@@ -319,7 +319,7 @@ class ThumbCard(Card):
             p.setFont(ui_theme.font(18, QtGui.QFont.DemiBold) if focused else ui_theme.font(18))
             p.drawText(text, language.lead() | Qt.AlignVCenter,
                        p.fontMetrics().elidedText(self.caption, Qt.ElideRight, int(text.width())))
-            p.setPen(QtGui.QColor(255, 255, 255, 214))
+            p.setPen(QtGui.QColor(236, 240, 250, 214))
             p.setFont(ui_theme.font(15))
             p.drawText(QtCore.QRectF(text.left(), text.bottom() + 2, text.width(), 20), language.lead() | Qt.AlignVCenter, self.when)
 
@@ -415,7 +415,7 @@ class BufferStrip(QtWidgets.QWidget):
                 p.drawLine(QtCore.QPointF(x, track.bottom()), QtCore.QPointF(x + track.height(), track.top()))
             p.restore()
             if empty.width() > 160:
-                p.setPen(QtGui.QColor(255, 255, 255, 168))     # text/tertiary, Caption 15
+                p.setPen(QtGui.QColor(236, 240, 250, 168))     # text/tertiary, Caption 15
                 p.setFont(ui_theme.font(15))
                 p.drawText(empty, Qt.AlignCenter, language.tr("Not recorded yet"))
         # the recorded part: one picture per file, cropped to fill its stretch
@@ -462,7 +462,7 @@ class BufferStrip(QtWidgets.QWidget):
         # how long ago, under the strip
         a, b = self.span
         p.setFont(ui_theme.font(15))
-        p.setPen(QtGui.QColor(255, 255, 255, 168))
+        p.setPen(QtGui.QColor(236, 240, 250, 168))
         y = track.bottom() + self.TICK_GAP
         marks = [(a + (b - a) * f, f) for f in (0, 1 / 3, 2 / 3, 1)]
         for t, f in marks:
@@ -510,7 +510,7 @@ class ClipPreview(QtWidgets.QWidget):
             p.drawPixmap(r, pm, QtCore.QRectF((pm.width() - sw) / 2, (pm.height() - sh) / 2, sw, sh))
             p.restore()
         elif self.empty_text:
-            p.setPen(QtGui.QColor(255, 255, 255, 165))
+            p.setPen(QtGui.QColor(236, 240, 250, 165))
             p.setFont(ui_theme.font(18))
             p.drawText(r, Qt.AlignCenter | Qt.TextWordWrap, self.empty_text)
         p.setPen(QtGui.QPen(QtGui.QColor(255, 255, 255, 40), 1))
@@ -589,16 +589,16 @@ class Chip(Grow, HoverFocus, QtWidgets.QAbstractButton):
         radius = r.height() / 2
         focused = ui_theme.focus_shown(self)
         ui_theme.paint_focus(p, r, radius, g, ring=False)
-        p.setPen(QtGui.QPen(QtGui.QColor(255, 57, 57, 150) if self.danger else QtGui.QColor(255, 255, 255, 36), 1))
+        p.setPen(QtGui.QPen(QtGui.QColor(255, 105, 97, 150) if self.danger else QtGui.QColor(255, 255, 255, 36), 1))
         p.setBrush(QtGui.QColor(255, 255, 255, 40 if self.underMouse() else 26))
         p.drawRoundedRect(r.adjusted(0.5, 0.5, -0.5, -0.5), radius, radius)
         if g > 0.01:
-            fill = QtGui.QColor("#ff3939" if self.danger else ui_theme.INK)
+            fill = QtGui.QColor("#ff6961" if self.danger else ui_theme.INK)
             fill.setAlphaF(g)
             p.setPen(Qt.NoPen)
             p.setBrush(fill)
             p.drawRoundedRect(r, radius, radius)
-        text = QtGui.QColor(ui_theme.DARK) if focused else QtGui.QColor("#ff8585" if self.danger else ui_theme.INK)
+        text = QtGui.QColor(ui_theme.DARK) if focused else QtGui.QColor("#ff8a82" if self.danger else ui_theme.INK)
         if self.dimmed and not focused:
             text.setAlpha(110)
         p.setPen(text)
@@ -675,13 +675,13 @@ class ActionButton(QtWidgets.QAbstractButton):
                 p.drawRoundedRect(r.adjusted(4.5, 4.5, -4.5, -4.5), 16, 16)
         elif self.danger:
             p.setPen(QtGui.QPen(QtGui.QColor(ui_theme.INK), 2) if ui_theme.focus_shown(self) else
-                     QtGui.QPen(QtGui.QColor(255, 57, 57, 150), 1))
-            p.setBrush(QtGui.QColor(255, 57, 57, 46))
+                     QtGui.QPen(QtGui.QColor(255, 105, 97, 150), 1))
+            p.setBrush(QtGui.QColor(255, 69, 58, 46))
             p.drawRoundedRect(r.adjusted(.5, .5, -.5, -.5), 20, 20)
-            ink = QtGui.QColor("#ff8585")
+            ink = QtGui.QColor("#ff8a82")
         else:
             ui_theme.paint_card(p, r, ui_theme.focus_shown(self), hover, 20)
-            ink = QtGui.QColor("#ff8585" if self.quiet_danger else ui_theme.INK)
+            ink = QtGui.QColor("#ff8a82" if self.quiet_danger else ui_theme.INK)
         p.setFont(self.font())
         if self.tile:        # the icon, its name under it; the keys are in the hints along the bottom
             p.drawPixmap(QtCore.QRectF(self.width() / 2 - 13, 16, 26, 26).toRect(),
@@ -811,8 +811,8 @@ class LevelRow(QtWidgets.QWidget):
         self.amount.setText(f"‎{v}%")   # LRM keeps "150%" in order in Arabic
         muted = v == 0
         self.amount.setStyleSheet(
-            f"color: {'#ff8585' if muted else ui_theme.INK}; border-radius: 10px;"
-            f"border: 1px solid {'rgba(255,57,57,110)' if muted else 'rgba(255,255,255,40)'};")
+            f"color: {'#ff8a82' if muted else ui_theme.INK}; border-radius: 10px;"
+            f"border: 1px solid {'rgba(255,105,97,110)' if muted else 'rgba(255,255,255,40)'};")
         self.mute.setChecked(muted)
         self.changed.emit()
 
@@ -865,11 +865,11 @@ class DestCard(QtWidgets.QAbstractButton):
                 p.setBrush(Qt.NoBrush)
                 p.drawRoundedRect(r.adjusted(5, 5, -5, -5), 20, 20)
             ink = QtGui.QColor(ui_theme.DARK)
-            soft, foot = QtGui.QColor(9, 10, 16, 204), QtGui.QColor(9, 10, 16, 166)
+            soft, foot = QtGui.QColor(13, 17, 32, 204), QtGui.QColor(13, 17, 32, 166)
         else:
             ui_theme.paint_card(p, r, focused, self.underMouse(), 24)
             ink = QtGui.QColor(ui_theme.INK)
-            soft, foot = QtGui.QColor(255, 255, 255, 214), QtGui.QColor(255, 255, 255, 168)
+            soft, foot = QtGui.QColor(236, 240, 250, 214), QtGui.QColor(236, 240, 250, 168)
         x, w = r.left() + 22, r.width() - 44
         icon = ui_theme.mirror(self, QtCore.QRectF(x, r.top() + 20, 28, 28))
         p.drawPixmap(icon.toRect(), ui_theme.icon_pixmap(self.icon_name, 28, ink.name()))
@@ -969,7 +969,7 @@ class OptionCard(QtWidgets.QAbstractButton):
         p.setFont(ui_theme.font(16, QtGui.QFont.DemiBold))
         flags = Qt.AlignLeft | Qt.AlignVCenter    # Qt turns this to the right in Arabic by itself
         p.drawText(ui_theme.mirror(self, QtCore.QRectF(74, 18, self.width() - 94, 24)), flags, self.title)
-        p.setPen(QtGui.QColor(255, 255, 255, 200))
+        p.setPen(QtGui.QColor(236, 240, 250, 200))
         p.setFont(ui_theme.font(14))
         sub = self.note or (self.describe(self.value) if callable(self.describe) else self.describe)
         p.drawText(ui_theme.mirror(self, QtCore.QRectF(74, 42, self.width() - 94, 22)), flags,
@@ -986,7 +986,7 @@ class OptionCard(QtWidgets.QAbstractButton):
                 p.setBrush(QtGui.QColor(ui_theme.INK) if ui_theme.focus_shown(self) else QtGui.QColor(255, 255, 255, 44))
                 p.drawRoundedRect(seg, 7, 7)
             p.setPen(QtGui.QColor(ui_theme.DARK) if chosen and ui_theme.focus_shown(self)
-                     else QtGui.QColor(ui_theme.INK) if chosen else QtGui.QColor(255, 255, 255, 185))
+                     else QtGui.QColor(ui_theme.INK) if chosen else QtGui.QColor(236, 240, 250, 185))
             p.drawText(seg, Qt.AlignCenter, p.fontMetrics().elidedText(self.choices[i][1], Qt.ElideRight,
                                                                          int(seg.width()) - 12))
 
@@ -1006,7 +1006,7 @@ class OptionCard(QtWidgets.QAbstractButton):
         p.setFont(ui_theme.font(17, QtGui.QFont.DemiBold))
         flags = Qt.AlignLeft | Qt.AlignVCenter
         p.drawText(ui_theme.mirror(self, QtCore.QRectF(66, 12, room, 26)), flags, self.title)
-        p.setPen(QtGui.QColor(255, 255, 255, 214))
+        p.setPen(QtGui.QColor(236, 240, 250, 214))
         p.setFont(ui_theme.font(15))
         sub = self.note or (self.describe(self.value) if callable(self.describe) else self.describe)
         p.drawText(ui_theme.mirror(self, QtCore.QRectF(66, 38, room, 22)), flags,
@@ -1038,7 +1038,7 @@ class OptionCard(QtWidgets.QAbstractButton):
                 p.setPen(QtGui.QColor(ui_theme.DARK))
                 p.setFont(ui_theme.font(17, QtGui.QFont.DemiBold))
             else:
-                p.setPen(QtGui.QColor(255, 255, 255, 214))
+                p.setPen(QtGui.QColor(236, 240, 250, 214))
                 p.setFont(ui_theme.font(17))
             p.drawText(seg, Qt.AlignCenter, self.choices[i][1])
         if self.divider_below:     # a 1 px line between the rows
@@ -1372,7 +1372,7 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
         doc.setDocumentMargin(0)
         doc.setTextWidth(max(100, self.width() - 58))
         esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")
-        doc.setHtml(f'<div style="color: rgba(255,255,255,214)">{esc(lead)} <b style="color: {ui_theme.INK}">'
+        doc.setHtml(f'<div style="color: rgba(236,240,250,214)">{esc(lead)} <b style="color: {ui_theme.INK}">'
                     f'{esc(bold)}</b><br>{esc(line)}</div>')
         return doc
 
@@ -1447,7 +1447,7 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
             p.setBrush(QtGui.QColor(255, 255, 255, 14))
             p.drawRoundedRect(r, 16, 16)
         ink = QtGui.QColor(ui_theme.DARK) if focused else QtGui.QColor(ui_theme.INK)
-        soft = QtGui.QColor(9, 10, 16, 165) if focused else QtGui.QColor(255, 255, 255, 185)
+        soft = QtGui.QColor(13, 17, 32, 165) if focused else QtGui.QColor(236, 240, 250, 185)
         desc = self.describe(self.value)
         room = self.width() - (self._value_rect().width() + 56)
         pad = 29 if self.stacked else 18
@@ -1457,7 +1457,7 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
         p.setFont(ui_theme.font(18 if big else 16, QtGui.QFont.DemiBold if focused or big else QtGui.QFont.Normal))
         if desc:
             p.drawText(left.adjusted(0, 14 if big else 13, 0, 0), language.lead() | Qt.AlignTop, self.label)
-            p.setPen(QtGui.QColor(255, 255, 255, 214) if big else soft)
+            p.setPen(QtGui.QColor(236, 240, 250, 214) if big else soft)
             p.setFont(ui_theme.font(15 if big else 14))
             top = 42 if big else 39
             if self.height() > (76 if big else self.H):      # fit() made room: the whole explanation, on two lines
@@ -1472,14 +1472,14 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
             track = QtCore.QRectF(v.left() if language.is_rtl() else v.right() - 46, v.center().y() - 13, 46, 26)
             on = bool(self.value) != language.is_rtl()   # the knob sits toward the line's end when on
             p.setPen(Qt.NoPen)
-            p.setBrush(QtGui.QColor(ui_theme.RED) if self.value else (QtGui.QColor(9, 10, 16, 60) if focused
+            p.setBrush(QtGui.QColor(ui_theme.BLUE) if self.value else (QtGui.QColor(13, 17, 32, 60) if focused
                                                         else QtGui.QColor(255, 255, 255, 50)))
             p.drawRoundedRect(track, 13, 13)
             p.setBrush(QtGui.QColor("white"))
             p.drawEllipse(QtCore.QPointF(track.right() - 13 if on else track.left() + 13, track.center().y()), 10, 10)
             return
         p.setFont(ui_theme.font(15, QtGui.QFont.DemiBold if focused else QtGui.QFont.Normal))
-        p.setPen(ink if focused or self.listening else QtGui.QColor(255, 255, 255, 220))
+        p.setPen(ink if focused or self.listening else QtGui.QColor(236, 240, 250, 220))
         segs = self._segments()
         if segs:    # a few short choices: all of them at once, the chosen one filled
             values = [c[0] for c in self.choices]
@@ -1487,7 +1487,7 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
             box = QtCore.QRectF(v.left(), v.center().y() - 19, v.width(), 38)
             p.save()
             p.setPen(Qt.NoPen)
-            p.setBrush(QtGui.QColor(9, 10, 16, 22) if focused else QtGui.QColor(255, 255, 255, 16))
+            p.setBrush(QtGui.QColor(13, 17, 32, 22) if focused else QtGui.QColor(255, 255, 255, 16))
             p.drawRoundedRect(box, 19, 19)
             p.setFont(ui_theme.font(14, QtGui.QFont.DemiBold))
             for j, (seg, (_, label)) in enumerate(zip(segs, self.choices)):
@@ -1497,7 +1497,7 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
                     p.drawRoundedRect(seg, 15, 15)
                     p.setPen(QtGui.QColor(ui_theme.INK) if focused else QtGui.QColor(ui_theme.DARK))
                 else:
-                    p.setPen(QtGui.QColor(9, 10, 16, 170) if focused else QtGui.QColor(255, 255, 255, 190))
+                    p.setPen(QtGui.QColor(13, 17, 32, 170) if focused else QtGui.QColor(236, 240, 250, 190))
                 p.drawText(seg, Qt.AlignCenter, label)
             p.restore()
         elif self.kind == "choice":   # a pill with ‹ › on every row, so it's clear the value can change
@@ -1506,7 +1506,7 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
             pill = QtCore.QRectF(v.left(), v.center().y() - 19, v.width(), 38)
             p.save()
             p.setPen(Qt.NoPen)
-            p.setBrush(QtGui.QColor(9, 10, 16, 22) if focused else QtGui.QColor(255, 255, 255, 16))
+            p.setBrush(QtGui.QColor(13, 17, 32, 22) if focused else QtGui.QColor(255, 255, 255, 16))
             p.drawRoundedRect(pill, 19, 19)
             p.restore()
             arrow = ui_theme.DARK if focused else ui_theme.INK
@@ -1538,7 +1538,7 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
         p.drawText(QtCore.QRectF(29, 13, self.width() - 58, 26), language.lead() | Qt.AlignVCenter, self.label)
         d = self._desc_rect()
         if d.height():
-            p.setPen(QtGui.QColor(255, 255, 255, 214))           # text/secondary
+            p.setPen(QtGui.QColor(236, 240, 250, 214))           # text/secondary
             p.setFont(ui_theme.font(15))
             p.drawText(d, language.lead() | Qt.AlignTop | Qt.TextWordWrap, self.describe(self.value))
         values = [c[0] for c in self.choices]
@@ -1554,7 +1554,7 @@ class SettingRow(HoverFocus, QtWidgets.QWidget):
                 p.setPen(QtGui.QColor(ui_theme.DARK))
                 p.setFont(ui_theme.font(17, QtGui.QFont.DemiBold))
             else:
-                p.setPen(QtGui.QColor(255, 255, 255, 214))
+                p.setPen(QtGui.QColor(236, 240, 250, 214))
                 p.setFont(ui_theme.font(17))
             p.drawText(seg, Qt.AlignCenter, label)
         doc = self._foot_doc()
@@ -1619,7 +1619,7 @@ class SettingsCard(QtWidgets.QWidget):
         p = QtGui.QPainter(self)
         p.setRenderHint(QtGui.QPainter.Antialiasing)
         p.setPen(QtGui.QPen(QtGui.QColor(255, 255, 255, 20), 1))
-        p.setBrush(QtGui.QColor(22, 24, 36, 175))
+        p.setBrush(QtGui.QColor(24, 29, 44, 175))
         p.drawRoundedRect(QtCore.QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5), 22, 22)
         rows = [self.rows.itemAt(i).widget() for i in range(self.rows.count())]
         p.setPen(QtGui.QPen(QtGui.QColor(255, 255, 255, 16), 1))
