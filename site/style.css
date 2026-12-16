@@ -730,7 +730,7 @@ html[dir="rtl"] .hero-e h1 { font-size: clamp(40px, 4.6vw, 70px); line-height: 1
 .keep button { height: 46px; padding: 0 20px; border-radius: 23px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.06); color: var(--ink); font: 500 18px var(--sans); cursor: pointer; transition: background .25s, color .25s; }
 .keep button:hover { background: rgba(255, 255, 255, 0.14); }
 .keep button.on { background: var(--ink); color: #090a10; border-color: var(--ink); }
-.tl { position: absolute; bottom: 64px; inset-inline-start: max(24px, calc((100% - var(--max)) / 2)); width: min(1240px, calc(100% - 48px)); color: var(--ink); transform: rotate(-3deg); transform-origin: 0 100%; }
+.tl { position: absolute; bottom: 110px; inset-inline-start: max(24px, calc((100% - var(--max)) / 2)); width: min(1240px, calc(100% - 48px)); color: var(--ink); transform: rotate(-3deg); transform-origin: 0 100%; }
 html[dir="rtl"] .tl { transform: rotate(3deg); transform-origin: 100% 100%; }
 .tl-ends, .tl-notes { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--muted); font-size: 15px; }
 .tl-strip { position: relative; display: grid; grid-template-columns: repeat(24, 1fr); height: 96px; margin: 10px 0 12px; border-radius: 16px; overflow: hidden; }
