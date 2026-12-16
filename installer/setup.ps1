@@ -333,6 +333,16 @@ Remove-Item (Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Captu
 Remove-ItemProperty -Path $run -Name "Capture Menu" -ErrorAction SilentlyContinue
 Unregister-ScheduledTask -TaskName "Capture Menu ($env:USERNAME)" -Confirm:$false -ErrorAction SilentlyContinue
 Unregister-ScheduledTask -TaskName "Capture Menu watch ($env:USERNAME)" -Confirm:$false -ErrorAction SilentlyContinue
+# and the rest 0.0.51 left behind: its folder if Setup couldn't rename it (the settings were copied),
+# its temp files, and Windows' tray-icon entries for its programs
+if ((Test-Path $oldInstall) -and ([IO.Path]::GetFullPath($InstallDir).TrimEnd('\') -ine $oldInstall)) {
+    Remove-Item $oldInstall -Recurse -Force -ErrorAction SilentlyContinue
+}
+Remove-Item (Join-Path $env:TEMP "capture-menu*"), (Join-Path $env:TEMP "CaptureMenu-*") -Recurse -Force -ErrorAction SilentlyContinue
+Get-ChildItem "HKCU:\Control Panel\NotifyIconSettings" -ErrorAction SilentlyContinue |
+    Where-Object { $p = (Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).ExecutablePath
+                   $p -like "$oldInstall\*" -or $p -like "$oldData\*" } |
+    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 # Windows keeps a per-app "allowed to start" switch (Task Manager > Startup apps); make sure it's on
 foreach ($approved in @("HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run",
                         "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder")) {

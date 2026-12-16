@@ -6,7 +6,7 @@ from __future__ import annotations
 
 # ---------------------------------------------------------------- updates (only when asked)
 
-APP_VERSION = "0.0.53"     # the release workflow stamps this from the version being released
+APP_VERSION = "0.0.54"     # the release workflow stamps this from the version being released
 
 
 # The name people see. Persistent identifiers (ClipXP.exe, %LOCALAPPDATA%\ClipXP, the Run entry,

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.54 · 2026-12-16
+
+- **Nothing of Capture Menu is left after updating:** Setup also clears its temp files and its old tray-icon entries, and its old folder if that couldn't be renamed.
+
 ## 0.0.53 · 2026-12-16
 
 - **ClipXP starts even when Windows blocks it from Videos:** with Controlled folder access on, 0.0.52 closed at start while moving Videos\Capture Menu Clips. Now it starts, saves to the fallback folder and says so; the clips move once ClipXP is allowed.
