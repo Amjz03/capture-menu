@@ -40,11 +40,10 @@ const T = {
     lede: "ClipXP records in the background. Press Alt + C once to pick what to save, or twice to save the last 30 seconds.",
     download: "Download for Windows", github: "Source on GitHub",
     fine: "About 65 MB. No account, no ads. Setup gets FFmpeg for you.",
-    ago: "30 min ago", now: "now", more_pads: "and most other controllers",
+    more_pads: "and most other controllers",
     try_h: "Try the menu",
     try_p: "Press Alt + C once to open it, then move with the arrows or the mouse and pick with Enter. Press twice to save the last 30 seconds. A controller plugged into this computer works too.",
     page_hint: "Click or press Esc to go back",
-    buf_q: "How much do you want to keep?",
     try_hint: "Press Alt + C, or click here",
     press_once: "Press once", press_twice: "Press twice",
     try_full: "Try it full screen", try_exit: "Close",
@@ -59,7 +58,6 @@ const T = {
     phone_manual: "Copy this link:", phone_failed: "Couldn't copy it. Select the link below and copy it.", phone_share_failed: "Couldn't share it. Select the link below and copy it.",
     alt_picker: "Save recent gameplay over Call of Duty: where the clip starts, and a strip of the last 30 minutes", alt_library: "The Captures page: games on the side, clips and screenshots grouped by Today, This week and earlier", alt_settings: "The Settings page: sections on the side, the recording settings, and what they add up to", alt_rec: "Red Dead Redemption 2 with a small REC 12:34 timer and a green mic in the corner", alt_game: "Call of Duty on a snowy rooftop, the game the menu opens over",
     whats_new: "What's new", released: "Version {v} · {date}",
-    rec_note: "Keeping the last 30 min", anywhere: "Press it anywhere on this page",
     privacy: "Your clips and settings stay on your PC. This site counts visits with GoatCounter, without cookies.",
     f_h: "Features",
     t1_h: "Pick how much to keep", t1_p: "The last 15 seconds to 30 minutes, or everything. See them as pictures, move the clip earlier or later, then save.",
@@ -112,11 +110,10 @@ const T = {
     lede: "ClipXP يسجّل في الخلفية. اضغط Alt + C مرة واختر ما تحفظه، أو مرتين ويحفظ آخر 30 ثانية.",
     download: "نزّله لويندوز", github: "الكود على GitHub",
     fine: "حوالي 65 ميجابايت، بدون حساب أو إعلانات. ملف التثبيت يجهّز لك FFmpeg.",
-    ago: "قبل 30 دقيقة", now: "الآن", more_pads: "ومعظم الكنترولرات الأخرى",
+    more_pads: "ومعظم الكنترولرات الأخرى",
     try_h: "جرّب القائمة",
     try_p: "اضغط Alt + C مرة لتفتحها، وتنقّل بالأسهم أو بالماوس، واختر بـ Enter. اضغط مرتين ويحفظ آخر 30 ثانية. والكنترولر الموصّل بالكمبيوتر يعمل أيضًا.",
     page_hint: "اضغط هنا أو Esc للرجوع",
-    buf_q: "كم تريد أن تحفظ؟",
     try_hint: "اضغط Alt + C، أو اضغط هنا",
     press_once: "اضغط مرة", press_twice: "اضغط مرتين",
     try_full: "جرّبه بالشاشة كاملة", try_exit: "إغلاق",
@@ -131,7 +128,6 @@ const T = {
     phone_manual: "انسخ هذا الرابط:", phone_failed: "لم ينجح النسخ. حدّد الرابط في الأسفل وانسخه.", phone_share_failed: "لم تنجح المشاركة. حدّد الرابط في الأسفل وانسخه.",
     alt_picker: "حفظ اللعب الأخير فوق Call of Duty: بداية المقطع وشريط صور آخر 30 دقيقة", alt_library: "صفحة المعرض: الألعاب على الجانب، والمقاطع ولقطات الشاشة مقسومة: اليوم، هذا الأسبوع، وكل اللقطات السابقة", alt_settings: "صفحة الإعدادات: الأقسام على الجانب، وإعدادات التسجيل، والنتيجة", alt_rec: "Red Dead Redemption 2، وفي الزاوية مؤقت REC 12:34 صغير ومايك أخضر", alt_game: "Call of Duty فوق سطح عليه ثلج، وهي اللعبة التي تفتح القائمة فوقها",
     whats_new: "ما الجديد", released: "الإصدار {v} · {date}",
-    rec_note: "يحتفظ بآخر 30 دقيقة", anywhere: "اضغطه في أي مكان من الصفحة",
     privacy: "مقاطعك وإعداداتك تبقى على جهازك. الموقع يعدّ الزيارات بـ GoatCounter بدون كوكيز.",
     f_h: "المميزات",
     t1_h: "اختر كم تحفظ", t1_p: "من آخر 15 ثانية إلى 30 دقيقة، أو كل شيء. تشوفها كصور، تحرّك المقطع أبكر أو أحدث، ثم تحفظ.",
@@ -179,7 +175,6 @@ function applyLang() {
   // the app's own screens, in the same language
   document.querySelectorAll("img[data-src-lang]").forEach((img) => { img.src = img.src.replace(/-(en|ar)\.jpg$/, `-${lang}.jpg`); });
   DEMO.setLang(lang);
-  renderBuffer();
   // the app's own screens, in motion, in the same language
   document.querySelectorAll("video[data-lang-video]").forEach((video) => {
     video.poster = video.getAttribute("poster").replace(/-(en|ar)\.jpg$/, `-${lang}.jpg`);
@@ -217,34 +212,6 @@ fetch("https://api.github.com/repos/Amjz03/capture-menu/releases/latest")
   .then((r) => (r.ok ? r.json() : null))
   .then((r) => { if (r && r.tag_name) { release = r; renderRelease(); } })
   .catch(() => {});   // offline or rate-limited: the line just stays hidden
-
-// ---------------------------------------------------------------- hero: pick how much of the 30 minutes to keep
-// The red slice is what gets saved, measured against the whole 30 minutes. It walks through the
-// choices on its own until the visitor picks one (a chip, or a click / drag on the bar).
-const BUF = [15, 30, 60, 180, 300, 900, 1800];
-let bufPick = 180, bufAuto = null;
-const bufChip = (s) => lang === "ar" ? (s < 60 ? `${s} ث` : `${s / 60} د`) : (s < 60 ? `${s}s` : `${s / 60}m`);
-function bufWords(s) {
-  if (lang === "ar") return s < 60 ? `آخر ${s} ثانية` : s === 60 ? "آخر دقيقة" : s <= 600 ? `آخر ${s / 60} دقائق` : `آخر ${s / 60} دقيقة`;
-  return s < 60 ? `Last ${s} seconds` : s === 60 ? "Last minute" : `Last ${s / 60} minutes`;
-}
-function renderBuffer() {
-  document.getElementById("buf-slice").style.width = `${2.2 + (bufPick / 1800) * 97.8}%`;   // to scale; the 2.2 % keeps 15 seconds visible
-  document.getElementById("buf-pick").textContent = bufWords(bufPick);
-  document.getElementById("buf-chips").innerHTML = BUF.map((s) =>
-    `<button type="button" data-s="${s}" class="${s === bufPick ? "on" : ""}" aria-pressed="${s === bufPick}">${bufChip(s)}</button>`).join("");
-}
-function pickBuffer(s) { clearInterval(bufAuto); bufAuto = null; bufPick = s; renderBuffer(); }
-document.getElementById("buf-chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pickBuffer(+b.dataset.s); });
-const track = document.getElementById("buf-track");
-function fromTrack(e) {   // the track runs left to right, now on the right, in both languages
-  const r = track.getBoundingClientRect();
-  const secs = Math.max(0, ((r.right - e.clientX) / r.width * 100 - 2.2) / 97.8) * 1800;   // the same scale
-  pickBuffer(BUF.reduce((a, b) => (Math.abs(b - secs) < Math.abs(a - secs) ? b : a)));
-}
-track.addEventListener("pointerdown", (e) => { track.setPointerCapture(e.pointerId); fromTrack(e); });
-track.addEventListener("pointermove", (e) => { if (track.hasPointerCapture(e.pointerId)) fromTrack(e); });
-bufAuto = setInterval(() => { bufPick = BUF[(BUF.indexOf(bufPick) + 1) % BUF.length]; renderBuffer(); }, 1800);
 
 // ---------------------------------------------------------------- try it (demo.js): once opens, twice saves
 // The same rule as the app's PressSequencer: a second press within 350 ms is a double press.
@@ -465,13 +432,6 @@ document.querySelectorAll(".features img").forEach((img) => {
   img.complete && img.naturalWidth ? done() : img.addEventListener("load", done, { once: true });
 });
 
-// ---------------------------------------------------------------- the hero: REC counts
-// The clock is how long this page has been open: the time ClipXP would already be keeping.
-const recClock = document.getElementById("rec-clock"), opened = Date.now();
-setInterval(() => {
-  const sec = Math.floor((Date.now() - opened) / 1000);
-  recClock.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
-}, 1000);
 // the menu loop plays only while it's on screen
 const lazyVideos = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
   if (isIntersecting) { v.dataset.playing = "1"; v.play().catch(() => {}); } else { delete v.dataset.playing; v.pause(); }
