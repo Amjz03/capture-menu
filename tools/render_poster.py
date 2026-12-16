@@ -69,7 +69,7 @@ for i, (game, pal, seed, fx, fy, zoom) in enumerate(PANELS):
     y = min(max(shot.height() * fy - H / 2, 0), shot.height() - H)
     path = QtGui.QPainterPath(); path.addPolygon(slice_)
     p.save(); p.setClipPath(path); p.drawImage(box, shot, QRectF(x, y, box.width(), H)); p.restore()
-    # the game's name, like a PS5 tile
+    # the game's name, on a pill
     p.setFont(ui_theme.font(26, QtGui.QFont.DemiBold, display=True))
     name = game_name(game); tw = p.fontMetrics().horizontalAdvance(name)
     cx = (a + b) / 2 - SKEW * 0.12; pill = QRectF(cx - tw / 2 - 22, H - BH - 74, tw + 44, 50)
@@ -82,7 +82,7 @@ p.fillRect(img.rect(), shade)
 from PySide6 import QtSvg   # the ClipXP wordmark as drawn, never retyped
 QtSvg.QSvgRenderer(str(Path(sys.argv[1]) / "assets" / "brand" / "ClipXP.svg")).render(p, QRectF(WM_X, WM_Y, WM_H * 2180 / 510, WM_H))
 p.setPen(QtGui.QColor(255, 255, 255, 200)); p.setFont(ui_theme.font(30, QtGui.QFont.Normal, display=True))
-p.drawText(QRectF(TAG_X, WM_Y + WM_H, 1200, 44), Qt.AlignLeft | Qt.AlignVCenter, "The PS5 Create button, on your PC")
+p.drawText(QRectF(TAG_X, WM_Y + WM_H, 1200, 44), Qt.AlignLeft | Qt.AlignVCenter, "Save the last 30 minutes of any game")
 p.drawPixmap(W - toast.width() - 48, 52, toast)
 p.drawPixmap(0, H - BH, bar)
 p.end()
