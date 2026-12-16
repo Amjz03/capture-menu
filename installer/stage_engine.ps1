@@ -1,7 +1,7 @@
 # Puts OBS's engine (libobs) beside ClipXP.exe: only the files ClipXP records with, taken from the
 # official OBS Studio zip (checked against its published SHA-256), and only files OBS Project signed.
 #   pwsh installer\stage_engine.ps1 -Dest dist\ClipXP [-Zip OBS-Studio-32.2.2-Windows-x64.zip]
-# Layout: <Dest>\obs\ keeps OBS's own (bin\64bit, data, obs-plugins), where capturemenu/engine.py looks;
+# Layout: <Dest>\obs\ keeps OBS's own (bin\64bit, data, obs-plugins), where clipxp/engine.py looks;
 # the helpers libobs only looks for beside the running program go beside ClipXP.exe.
 param([Parameter(Mandatory)][string]$Dest, [string]$Zip = "")
 
@@ -10,7 +10,7 @@ $ErrorActionPreference = "Stop"
 $ObsVersion = "32.2.2"
 $ObsSha256 = "4d6e40e3ab155f56b30de517380566a206d74b63cdf5ad49aa596924768f97e1"
 
-# What the engine loads (capturemenu/engine.py MODULES), and everything they load in turn, read from
+# What the engine loads (clipxp/engine.py MODULES), and everything they load in turn, read from
 # their import tables: nothing of OBS's own window (Qt, the browser, scripting) comes along.
 $Plugins = "win-capture", "win-wasapi", "obs-outputs", "obs-filters", "obs-nvenc", "obs-ffmpeg", "obs-qsv11", "obs-x264"
 $Bin = "obs.dll", "libobs-d3d11.dll", "libobs-winrt.dll", "w32-pthreads.dll", "zlib.dll", "libcurl.dll",

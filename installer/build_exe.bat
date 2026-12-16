@@ -3,7 +3,7 @@ rem Builds dist\ClipXP\ClipXP.exe (no Python needed to run it), then
 rem Output\ClipXP-Setup.exe if Inno Setup 6 is installed. Releases do this on GitHub.
 cd /d "%~dp0.."
 py -3 -m pip install --disable-pip-version-check -q -r requirements.txt pyinstaller
-py -3 -m PyInstaller --noconfirm --windowed --name ClipXP --icon assets\icon.ico --add-data "assets;assets" --collect-submodules capturemenu --collect-all sdl2dll --collect-all obsws_python capture_menu.py
+py -3 -m PyInstaller --noconfirm --windowed --name ClipXP --icon assets\icon.ico --add-data "assets;assets" --collect-submodules clipxp --collect-all sdl2dll --collect-all obsws_python run_clipxp.py
 if errorlevel 1 goto :end
 rem OBS's engine (libobs) beside ClipXP.exe: ClipXP records with it, no OBS Studio needed
 powershell -NoProfile -ExecutionPolicy Bypass -File installer\stage_engine.ps1 -Dest dist\ClipXP

@@ -10,7 +10,7 @@ from pathlib import Path
 repo, src = sys.argv[1:3]
 rounds = int(sys.argv[3]) if len(sys.argv) > 3 else 40
 sys.path.insert(0, repo)
-from capturemenu import capture_controller, input_devices, preferences, ui_viewer
+from clipxp import capture_controller, input_devices, preferences, ui_viewer
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import Qt
 app = QtWidgets.QApplication([])

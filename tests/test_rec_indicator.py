@@ -1,7 +1,7 @@
 import sys, time
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, preferences, ui_notices, ui_settings, windows
+from clipxp import capture_controller, preferences, ui_notices, ui_settings, windows
 from PySide6 import QtWidgets, QtGui, QtCore
 app = QtWidgets.QApplication([])
 g = windows.game_screen().geometry()

@@ -48,7 +48,7 @@ def configure_logging():
 # Library verbosity is set only when the app starts.
 
 
-log = logging.getLogger("capture_menu")
+log = logging.getLogger("clipxp")
 
 
 def safe_emit(signal, *args):

@@ -4,7 +4,7 @@ $programs = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs"
 $shortcuts = @((Join-Path $programs "ClipXP.lnk"), (Join-Path $programs "Capture Menu.lnk"), (Join-Path $programs "Startup\Capture Menu.lnk"))
 
 function Is-AppFolder($dir) {
-    $dir -and ((Test-Path (Join-Path $dir "capture_menu.py")) -or (Test-Path (Join-Path $dir "ClipXP.exe")) -or (Test-Path (Join-Path $dir "CaptureMenu.exe")))
+    $dir -and ((Test-Path (Join-Path $dir "run_clipxp.py")) -or (Test-Path (Join-Path $dir "ClipXP.exe")) -or (Test-Path (Join-Path $dir "CaptureMenu.exe")))
 }
 
 # The install folder is wherever the Start menu shortcut points; fall back to this script's folder
@@ -28,7 +28,7 @@ if ($answer -notmatch '^[yY]') { Write-Host "  Nothing was removed."; exit 0 }
 Remove-Item "$env:LOCALAPPDATA\ClipXP\alive", "$env:LOCALAPPDATA\CaptureMenu\alive" -Force -ErrorAction SilentlyContinue
 Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -in "ClipXP.exe", "CaptureMenu.exe" -or
-                   ($_.Name -like "python*.exe" -and $_.CommandLine -like "*capture_menu.py*") } |
+                   ($_.Name -like "python*.exe" -and $_.CommandLine -like "*run_clipxp.py*") } |
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 foreach ($lnk in $shortcuts) { Remove-Item $lnk -Force -ErrorAction SilentlyContinue }
 Remove-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "ClipXP", "Capture Menu" -ErrorAction SilentlyContinue

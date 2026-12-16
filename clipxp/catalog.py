@@ -61,7 +61,7 @@ def usable_folder(path: Path) -> bool:
     blocked folder with "file not found" or "access denied", so any OSError counts as blocked."""
     try:
         path.mkdir(parents=True, exist_ok=True)
-        probe = path / f".capture-menu-{os.getpid()}.tmp"
+        probe = path / f".clipxp-{os.getpid()}.tmp"
         probe.write_bytes(b"")
         probe.unlink()
         return True

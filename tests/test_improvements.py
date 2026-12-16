@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, sys.argv[1])
 from PySide6 import QtCore, QtWidgets
-from capturemenu import capture_controller, input_devices, preferences
+from clipxp import capture_controller, input_devices, preferences
 
 app = QtWidgets.QApplication([])
 tmp = Path(tempfile.mkdtemp())
@@ -151,7 +151,7 @@ print("a long recording reminds PASS")
 # ---- 7) shortcuts go by the key, not by what the keyboard layout types with it
 from PySide6 import QtGui
 from PySide6.QtCore import Qt
-from capturemenu import ui_gallery, ui_menu, ui_settings, ui_viewer
+from clipxp import ui_gallery, ui_menu, ui_settings, ui_viewer
 
 
 def press(key, vk=0, mods=Qt.NoModifier):
@@ -264,7 +264,7 @@ gallery.search.setText("boss"); gallery.close_gallery(); assert gallery.search.t
 print("gallery search and Show PASS")
 
 # ---- 11) notices: an error isn't covered by a smaller notice, and the bar says it again once
-from capturemenu import ui_notices
+from clipxp import ui_notices
 toast = ui_notices.Toast()
 toast.ERROR_MS = 400
 toast.show_message("OBS can't start recording · open OBS to see why", "error")
@@ -296,7 +296,7 @@ with patch("shutil.disk_usage", return_value=type("U", (), {"free": 3 * 1024 ** 
 print("low-space warning PASS")
 
 # ---- 13) a long explanation gets a second line instead of being cut
-from capturemenu import ui_widgets
+from clipxp import ui_widgets
 row = ui_widgets.SettingRow("x", "Name", "bool", describe=lambda v: "short" if v else "a very long explanation " * 8)
 row.resize(700, row.H); row.set_value(True); assert row.height() == row.H
 row.set_value(False); assert row.height() > row.H
@@ -304,7 +304,7 @@ print("two-line explanations PASS")
 
 # ---- 14) no focus highlight a page puts there by itself: only a key or the controller shows it
 from PySide6 import QtGui
-from capturemenu import ui_theme, ui_widgets
+from clipxp import ui_theme, ui_widgets
 watch = ui_theme.focus_watch(); app.installEventFilter(watch); ui_theme.MOTION_MS = 0   # no growing in between
 activate = lambda w: watch.eventFilter(w, QtCore.QEvent(QtCore.QEvent.WindowActivate))   # what Windows sends when it comes forward
 key = lambda k: (QtWidgets.QApplication.sendEvent(QtWidgets.QApplication.focusWidget(),
@@ -330,7 +330,7 @@ app.removeEventFilter(watch)
 print("no focus highlight until a key PASS")
 
 # the bar: every prompt has a glyph you can see (PromptFont's PlayStation D-pad advances by nothing)
-from capturemenu import ui_theme
+from clipxp import ui_theme
 for token in ("DPAD", "DPAD_LR", "DPAD_UD", "A", "L1R1"):
     for pad in ("playstation", "xbox"):
         assert ui_theme.glyph_width(token, pad) >= 14, (token, pad, ui_theme.glyph_width(token, pad))
@@ -346,7 +346,7 @@ menu.hide_menu()
 print("bar glyphs and mic state PASS")
 
 # notices: an error has a warning sign and, when there is one, its fix; captures close together are counted
-from capturemenu import ui_notices
+from clipxp import ui_notices
 from PySide6 import QtGui
 n = ui_notices.Toast(); n.thumbs_dir = tmp
 fixed = threading.Event()

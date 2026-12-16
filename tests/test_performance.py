@@ -3,7 +3,7 @@ from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 from PySide6 import QtWidgets, QtCore
 app = QtWidgets.QApplication([])
-from capturemenu import (
+from clipxp import (
     capture_controller,
     input_devices,
     media,

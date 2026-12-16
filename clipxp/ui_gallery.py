@@ -249,7 +249,7 @@ class Gallery(ui_widgets.Grow, QtWidgets.QWidget):
 
     def __init__(self, ctl: capture_controller.Controller, viewer: "Viewer"):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
-        self.setProperty("captureMenuPage", "gallery")
+        self.setProperty("clipxpPage", "gallery")
         self.ctl, self.viewer = ctl, viewer
         self.setObjectName("viewer")
         self.setAttribute(Qt.WA_StyledBackground)

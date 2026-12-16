@@ -2,11 +2,11 @@
 
 Back to the [README](../README.md).
 
-ClipXP is a Python package built on [PySide6](https://doc.qt.io/qtforpython-6/), [OBS Studio](https://obsproject.com/)'s recording engine (libobs, loaded with ctypes: `capturemenu/engine.py`; OBS Studio through its WebSocket is the fallback), [SDL2](https://www.libsdl.org/) for controllers and [FFmpeg](https://ffmpeg.org/) for thumbnails, trims and share copies.
+ClipXP is a Python package built on [PySide6](https://doc.qt.io/qtforpython-6/), [OBS Studio](https://obsproject.com/)'s recording engine (libobs, loaded with ctypes: `clipxp/engine.py`; OBS Studio through its WebSocket is the fallback), [SDL2](https://www.libsdl.org/) for controllers and [FFmpeg](https://ffmpeg.org/) for thumbnails, trims and share copies.
 
 ```
-capture_menu.py      thin launcher (source and PyInstaller entry point)
-capturemenu/          application package
+run_clipxp.py      thin launcher (source and PyInstaller entry point)
+clipxp/          application package
   app.py              startup
   runtime.py          paths (source or built exe) and logging
   preferences.py      defaults, config.json and state.json
@@ -32,14 +32,14 @@ tools/               screenshot renders for the docs, benchmarks
 docs/                images for this README
 ```
 
-**Run from source:** double-click `installer\Setup.cmd`. It installs Python 3.12, the libraries, OBS Studio (run from source, ClipXP records with it: the built-in engine needs its helpers beside the program, which only `ClipXP.exe` has) and FFmpeg, and installs the app from this folder (run it again after changes). `installer\build_exe.bat` builds `ClipXP.exe` with the engine beside it (`installer\stage_engine.ps1`). Or run `py -3 capture_menu.py` directly with the libraries from `requirements.txt`.
+**Run from source:** double-click `installer\Setup.cmd`. It installs Python 3.12, the libraries, OBS Studio (run from source, ClipXP records with it: the built-in engine needs its helpers beside the program, which only `ClipXP.exe` has) and FFmpeg, and installs the app from this folder (run it again after changes). `installer\build_exe.bat` builds `ClipXP.exe` with the engine beside it (`installer\stage_engine.ps1`). Or run `py -3 run_clipxp.py` directly with the libraries from `requirements.txt`.
 
-**Tests** are plain scripts that print `PASS` lines: `py -3 tests\test_trim.py <repo folder> <scratch folder>`. Set `QT_QPA_PLATFORM=offscreen` to keep their windows off your screen. `py -3 tests\run_release_tests.py` runs the set the release workflow requires. Importing `capturemenu.app` has no side effects; only `app.main()` starts the app.
+**Tests** are plain scripts that print `PASS` lines: `py -3 tests\test_trim.py <repo folder> <scratch folder>`. Set `QT_QPA_PLATFORM=offscreen` to keep their windows off your screen. `py -3 tests\run_release_tests.py` runs the set the release workflow requires. Importing `clipxp.app` has no side effects; only `app.main()` starts the app.
 
 **Build:** `installer\build_exe.bat` makes `dist\ClipXP\ClipXP.exe`, and `Output\ClipXP-Setup.exe` when [Inno Setup 6](https://jrsoftware.org/isinfo.php) is installed.
 
-**Release:** change `VERSION` (e.g. to `v0.0.2`) and `APP_VERSION` in `capturemenu/version.py` to match on `main`, and push (the release tests check they agree). GitHub Actions builds `ClipXP-Setup.exe` and the Python `ClipXP.zip` on Windows and publishes them. Changes are listed in [CHANGELOG.md](../CHANGELOG.md).
+**Release:** change `VERSION` (e.g. to `v0.0.2`) and `APP_VERSION` in `clipxp/version.py` to match on `main`, and push (the release tests check they agree). GitHub Actions builds `ClipXP-Setup.exe` and the Python `ClipXP.zip` on Windows and publishes them. Changes are listed in [CHANGELOG.md](../CHANGELOG.md).
 
-**winget:** `installer\winget` holds the manifests for `Amjz03.CaptureMenu`. For a new release, set the version, the installer URL and its SHA-256 (shown on the release's asset), run `winget validate --manifest installer\winget`, and submit them to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) (for example with `wingetcreate update Amjz03.CaptureMenu`).
+**winget:** `installer\winget` holds the manifests for `Amjz03.ClipXP`. For a new release, set the version, the installer URL and its SHA-256 (shown on the release's asset), run `winget validate --manifest installer\winget`, and submit them to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) (for example with `wingetcreate update Amjz03.ClipXP`).
 
 **Promo video:** `tools\render_promo.py` renders a 16:9 and a 9:16 video from the app's real screens.

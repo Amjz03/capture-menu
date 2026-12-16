@@ -7,7 +7,7 @@ const T = {
     install_h: "Install it in a minute",
     install_p: "Windows 10 or 11. No admin rights needed.",
     i_dl_h: "Download",
-    i_dl_p: "Get <a href=\"https://github.com/Amjz03/clipxp/releases/latest/download/CaptureMenu-Setup.exe\">ClipXP Setup</a>, about 65 MB.",
+    i_dl_p: "Get <a href=\"https://github.com/Amjz03/clipxp/releases/latest/download/ClipXP-Setup.exe\">ClipXP Setup</a>, about 65 MB.",
     i_browser_h: "If your browser warns you",
     i_browser_p: "ClipXP isn't code-signed yet, so browsers don't recognise it and may warn you. Keep the file only if it came from the <a href=\"https://github.com/Amjz03/clipxp/releases/latest\">official release page</a>. <b>Chrome:</b> open Downloads and press <span class=\"ui\">Keep</span>. <b>Edge:</b> press <span class=\"ui\">···</span> next to the file, then <span class=\"ui\">Keep</span>, then <span class=\"ui\">Keep anyway</span>.",
     i_smartscreen_h: "If Windows says “Windows protected your PC”",
@@ -77,7 +77,7 @@ const T = {
     install_h: "ثبّته في دقيقة",
     install_p: "ويندوز 10 أو 11، وبدون صلاحيات المسؤول.",
     i_dl_h: "نزّله",
-    i_dl_p: "نزّل <a href=\"https://github.com/Amjz03/clipxp/releases/latest/download/CaptureMenu-Setup.exe\">ClipXP Setup</a>، وحجمه حوالي 65 ميجابايت.",
+    i_dl_p: "نزّل <a href=\"https://github.com/Amjz03/clipxp/releases/latest/download/ClipXP-Setup.exe\">ClipXP Setup</a>، وحجمه حوالي 65 ميجابايت.",
     i_browser_h: "إذا حذّرك المتصفح",
     i_browser_p: "ClipXP ما زال بدون توقيع رقمي، لذلك قد لا تعرفه المتصفحات وتحذّرك منه. احتفظ بالملف فقط إذا نزّلته من <a href=\"https://github.com/Amjz03/clipxp/releases/latest\">صفحة الإصدار الرسمية</a>. <b>كروم:</b> افتح التنزيلات واضغط <span class=\"ui\">الاحتفاظ</span>. <b>إيدج:</b> اضغط <span class=\"ui\">···</span> بجانب الملف، ثم <span class=\"ui\">الاحتفاظ</span>، ثم <span class=\"ui\">الاحتفاظ على أي حال</span>.",
     i_smartscreen_h: "إذا ظهرت رسالة «قام Windows بحماية الكمبيوتر»",
@@ -369,8 +369,6 @@ if (!store.get("seen")) {
   if (store.get("seen")) count("new-device", "New device");   // only where it's remembered: private windows that forget it aren't counted every time
 }
 document.addEventListener("click", (e) => {
-  // releases carry the same Setup as ClipXP-Setup.exe and CaptureMenu-Setup.exe; the links use the old name,
-  // which 0.0.51 (the latest until the next release) has too
   const dl = e.target.closest('a[href$="-Setup.exe"]');
   if (!dl) return;
   count("download", "Download Setup.exe");

@@ -3,7 +3,7 @@
 import sys, tempfile, json
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, obs_client, preferences
+from clipxp import capture_controller, obs_client, preferences
 from obsws_python.error import OBSSDKRequestError
 from PySide6 import QtWidgets
 

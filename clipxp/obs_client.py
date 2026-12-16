@@ -187,7 +187,8 @@ class Obs:
         self.set_colours(plan.get("force_sdr", False), plan.get("vivid"))
         return changed
 
-    VIVID = "Capture Menu colour"   # an OBS filter name saved in OBS's scenes: renaming it would leave the old one behind
+    VIVID = "ClipXP colour"   # an OBS filter name, saved in OBS's scenes
+    OLD_VIVID = "Capture Menu colour"   # its name up to 0.0.51: removed, so it never applies twice
 
     def set_colours(self, force_sdr: bool, boost: dict | None):
         """force_sdr: Windows turns an HDR screen into normal colours, as its own screenshots do
@@ -200,6 +201,8 @@ class Obs:
         if self.raw("GetInputSettings", {"inputName": source}).get("inputSettings", {}).get("force_sdr", False) != force_sdr:
             self.raw("SetInputSettings", {"inputName": source, "inputSettings": {"force_sdr": force_sdr}, "overlay": True})
         filters = [f["filterName"] for f in self.raw("GetSourceFilterList", {"sourceName": source}).get("filters", [])]
+        if self.OLD_VIVID in filters:
+            self.raw("RemoveSourceFilter", {"sourceName": source, "filterName": self.OLD_VIVID})
         if boost and self.VIVID in filters:
             self.raw("SetSourceFilterSettings", {"sourceName": source, "filterName": self.VIVID,
                                                  "filterSettings": boost})

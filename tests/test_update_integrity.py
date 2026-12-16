@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, sys.argv[1])
 from PySide6 import QtWidgets
-from capturemenu import updates, version, windows
+from clipxp import updates, version, windows
 
 DATA = b"disposable installer fixture, not an executable"
 DIGEST = "sha256:" + hashlib.sha256(DATA).hexdigest()

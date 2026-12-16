@@ -1,6 +1,6 @@
 import sys, time, tempfile
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, obs_client, preferences, windows
+from clipxp import capture_controller, obs_client, preferences, windows
 from PySide6 import QtCore
 
 MON = {"itemName": "LG ULTRAGEAR: 2560x1440 @ 0,0 (Primary Monitor)", "itemValue": "\\\\?\\DISPLAY#GSM5BBF#1", "itemEnabled": True}

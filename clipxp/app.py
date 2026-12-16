@@ -34,7 +34,7 @@ def main():
     runtime.log.info("starting: %s %s", sys.executable, " ".join(sys.argv))
     cfg = preferences.load_config()
     if Path(cfg["clips_dir"]) == Path(preferences.DEFAULTS["clips_dir"]):
-        preferences.move_old_clips(Path(cfg["clips_dir"]))   # 0.0.41: Videos\Clips became Capture Menu Clips
+        preferences.move_old_clips(Path(cfg["clips_dir"]))   # 0.0.41: Videos\Clips moved to the default folder
         preferences.move_old_clips(Path(cfg["clips_dir"]), preferences.RENAMED_CLIPS_DIR)   # 0.0.52: ClipXP Clips
     language.set_language(cfg.get("language", "auto"))
     app = QtWidgets.QApplication(sys.argv)
@@ -46,7 +46,7 @@ def main():
     restarted = "--restarted" in sys.argv
 
     # one copy at a time: starting it again (or Windows starting it twice) quietly does nothing
-    lock = QtCore.QLockFile(str(Path(QtCore.QDir.tempPath()) / "capture-menu.lock"))
+    lock = QtCore.QLockFile(str(Path(QtCore.QDir.tempPath()) / "clipxp.lock"))
     lock.setStaleLockTime(0)   # never by age; a lock left by a crashed copy is still taken over
     if not lock.tryLock(8000 if restarted else 0):   # after Save, wait for the old copy to quit
         runtime.log.info("already running, exiting")

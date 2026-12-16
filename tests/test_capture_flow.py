@@ -1,7 +1,7 @@
 import sys, time, shutil, subprocess, tempfile
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, catalog, media, obs_client, preferences, runtime, windows
+from clipxp import capture_controller, catalog, media, obs_client, preferences, runtime, windows
 
 # folder names
 for raw, want in [("Cyberpunk 2077™", "Cyberpunk 2077"), ('Half-Life: Alyx', "Half-Life Alyx"),

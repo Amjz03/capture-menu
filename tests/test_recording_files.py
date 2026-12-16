@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0, sys.argv[1])
 from PySide6 import QtCore
-from capturemenu import capture_controller, media, obs_client, preferences
+from clipxp import capture_controller, media, obs_client, preferences
 
 app = QtCore.QCoreApplication([])
 tmp = Path(tempfile.mkdtemp())

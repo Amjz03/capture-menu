@@ -1,4 +1,4 @@
-"""Capture menu and recent-capture navigation."""
+"""The menu and recent-capture navigation."""
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -24,7 +24,7 @@ class Menu(QtWidgets.QWidget):
 
     def __init__(self, ctl: capture_controller.Controller, viewer: "Viewer"):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
-        self.setProperty("captureMenuPage", "menu")
+        self.setProperty("clipxpPage", "menu")
         self.ctl = ctl
         self.viewer = viewer
         self.gallery = None          # set by main(); "All captures" opens it

@@ -1,8 +1,8 @@
 """Launch ClipXP from source or the packaged Windows executable."""
-from capturemenu import runtime
+from clipxp import runtime
 
 
 if __name__ == "__main__":
     runtime.leave_if_not_needed()      # the scheduled --watch check, before Qt loads (see runtime.ALIVE)
-    from capturemenu.app import main
+    from clipxp.app import main
     main()

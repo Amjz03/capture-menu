@@ -4,7 +4,7 @@ import sys, tempfile, time, hashlib
 from unittest.mock import patch
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, preferences, runtime, ui_settings, updates, version
+from clipxp import capture_controller, preferences, runtime, ui_settings, updates, version
 from PySide6 import QtWidgets
 app = QtWidgets.QApplication([])
 repo = Path(sys.argv[1])

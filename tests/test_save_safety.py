@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0, sys.argv[1])
 from PySide6 import QtCore
-from capturemenu import capture_controller, media, obs_client, preferences
+from clipxp import capture_controller, media, obs_client, preferences
 
 app = QtCore.QCoreApplication([])
 tmp = Path(tempfile.mkdtemp())
@@ -63,7 +63,7 @@ p2 = ctl._new_path(tmp, "Clip_2026-10-27_10-00-00_trim", ".mp4")
 s1 = ctl._new_path(tmp, "Screenshot_2026-10-27_10-00-00", ".png")    # not written yet...
 s2 = ctl._new_path(tmp, "Screenshot_2026-10-27_10-00-00", ".png")    # ...still a different name
 assert p2 != p1 and p2.name == "Clip_2026-10-27_10-00-00_trim_2.mp4" and s1 != s2, (p1, p2, s1, s2)
-from capturemenu import catalog
+from clipxp import catalog
 assert catalog.capture_kind(p2) == "Trimmed clip" and catalog.capture_kind(s2) == "Screenshot"
 print("unique names PASS")
 
@@ -183,7 +183,7 @@ def raw(req, data=None):
     return {"sceneName": "S", "sceneItemId": 1}
 o_current = ["m0"]
 o.raw = raw
-from capturemenu import windows as win
+from clipxp import windows as win
 real_pick, win.pick_monitor_item = win.pick_monitor_item, lambda items, rect: items[0]
 assert o.capture_monitor((0, 0, 1920, 1080)) and "Display Capture" in o.unfitted
 o.capture_monitor((0, 0, 1920, 1080))
@@ -192,7 +192,7 @@ win.pick_monitor_item = real_pick
 print("failed fit tried again PASS")
 
 # ---- QA14-001: with an L3+R3 combo, L3 alone still does what L3 does (on release); the combo isn't a press
-from capturemenu import input_devices
+from clipxp import input_devices
 st = input_devices.PadState(frozenset({7, 8}), 0)
 assert st.step({7}, 0.0) == (False, []) and st.step(set(), 0.1) == (False, [7]), "L3 alone"
 assert st.step({7}, 1.0) == (False, []) and st.step({7, 8}, 1.05)[0] and st.step(set(), 1.2) == (False, []), "the combo"
@@ -263,7 +263,7 @@ with patch.object(preferences, "CONFIG_PATH", written_cfg), patch.object(prefere
 preferences.move_old_clips(new, renamed)
 assert not renamed.exists() and (new / "Game" / "Clip_c.mp4").read_bytes() == b"c"
 # the data folder: the old one until Setup renames it, then the new one
-from capturemenu import runtime
+from clipxp import runtime
 with patch.dict(os.environ, LOCALAPPDATA=str(tmp / "lad")):
     (tmp / "lad" / "CaptureMenu").mkdir(parents=True); assert runtime.data_dir() == tmp / "lad" / "CaptureMenu"
     (tmp / "lad" / "CaptureMenu").rename(tmp / "lad" / "ClipXP"); assert runtime.data_dir() == tmp / "lad" / "ClipXP"

@@ -2,7 +2,7 @@ import sys, time, tempfile, json
 from types import SimpleNamespace
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, input_devices, obs_client, preferences
+from clipxp import capture_controller, input_devices, obs_client, preferences
 from PySide6 import QtCore, QtWidgets
 
 # encoder + bitrate choice

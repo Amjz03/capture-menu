@@ -1,12 +1,12 @@
 import sys, os, tempfile, subprocess
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import runtime, windows
+from clipxp import runtime, windows
 if not runtime.IS_WINDOWS:
     print("start with Windows SKIP (not Windows)"); sys.exit(0)
 import winreg
 # a throwaway key, task and APPDATA, so the real Run list, tasks and Startup folder are never touched
-windows.RUN_KEY = r"Software\CaptureMenuTest\Run"
+windows.RUN_KEY = r"Software\ClipXPTest\Run"
 runtime.FROZEN = True    # act like the installed ClipXP.exe (a source copy leaves Windows alone)
 windows.logon_task_name = lambda: "ClipXP test (delete me)"
 os.environ["APPDATA"] = tempfile.mkdtemp()
@@ -32,7 +32,7 @@ try:
     xml = task_xml()
     assert xml and "<LogonTrigger>" in xml and "<ExecutionTimeLimit>PT0S</ExecutionTimeLimit>" in xml, xml
     assert "<Priority>5</Priority>" in xml and "<DisallowStartIfOnBatteries>false" in xml, xml
-    assert ("capture_menu.py" in xml) != runtime.FROZEN and str(runtime.APP_DIR) in xml
+    assert ("run_clipxp.py" in xml) != runtime.FROZEN and str(runtime.APP_DIR) in xml
 
     # another copy that still exists (the installed one) keeps the entry; a deleted one doesn't
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, windows.RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
@@ -53,5 +53,5 @@ try:
     print("start with Windows PASS")
 finally:
     subprocess.run(["schtasks", "/Delete", "/TN", windows.logon_task_name(), "/F"], capture_output=True)
-    winreg.DeleteKey(winreg.HKEY_CURRENT_USER, r"Software\CaptureMenuTest\Run")
-    winreg.DeleteKey(winreg.HKEY_CURRENT_USER, r"Software\CaptureMenuTest")
+    winreg.DeleteKey(winreg.HKEY_CURRENT_USER, r"Software\ClipXPTest\Run")
+    winreg.DeleteKey(winreg.HKEY_CURRENT_USER, r"Software\ClipXPTest")

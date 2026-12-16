@@ -3,7 +3,7 @@
 import sys, os, time, tempfile, subprocess
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, language, preferences, ui_viewer
+from clipxp import capture_controller, language, preferences, ui_viewer
 from PySide6 import QtWidgets
 from PySide6.QtCore import Qt, QPoint
 from PySide6.QtTest import QTest
@@ -73,7 +73,7 @@ print("delete once PASS")
 
 # ---- results belong to the request that asked (QA07-002, QA17-001, QA09-001, QA09-002, QA17-002, QA06-01/02)
 import threading
-from capturemenu import media
+from clipxp import media
 on_clip = lambda v, p: v.stage.currentWidget() is v.video and Path(v.player.source().toLocalFile()) == p
 v = ui_viewer.Viewer(ctl)
 v.resize(1600, 900); v.show()
@@ -156,7 +156,7 @@ v.close_viewer(); app.processEvents()
 print("preview error answered PASS")
 
 # ---- QA05-01: a Recent card opens the capture it shows, even after one before it was deleted outside
-from capturemenu import ui_menu
+from clipxp import ui_menu
 shots = root.parent / "Shots"; shots.mkdir(exist_ok=True)
 ctl2 = capture_controller.Controller(dict(preferences.DEFAULTS, clips_dir=str(shots)))
 ctl2.refresh_status = lambda: None

@@ -6,7 +6,7 @@ from unittest.mock import patch
 sys.path.insert(0, sys.argv[1])
 from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import Qt
-from capturemenu import capture_controller, input_devices, media, obs_client, preferences, ui_menu, ui_theme, ui_viewer
+from clipxp import capture_controller, input_devices, media, obs_client, preferences, ui_menu, ui_theme, ui_viewer
 
 app = QtWidgets.QApplication([])
 tmp = Path(tempfile.mkdtemp())

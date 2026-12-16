@@ -3,7 +3,7 @@
 import sys, tempfile, time, urllib.request, urllib.error
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, language, phone_link, preferences, ui_viewer
+from clipxp import capture_controller, language, phone_link, preferences, ui_viewer
 from PySide6 import QtGui, QtWidgets
 from PySide6.QtCore import Qt
 
@@ -102,7 +102,7 @@ print("no network PASS")
 
 # HEVC as OBS writes it (hev1) is retagged hvc1 for iPhone, the same frames copied; anything else goes as it is
 import subprocess
-from capturemenu import media
+from clipxp import media
 ff, fp = media.find_tool("ffmpeg"), media.find_tool("ffprobe")
 if ff and media.has_encoder("libx265"):
     hevc = tmp / "hevc.mp4"
@@ -186,7 +186,7 @@ print("QR coming PASS")
 
 # the code gets ready after its panel was put away (back in the game): a notice says so, and a click shows it
 import threading
-from capturemenu import ui_notices
+from clipxp import ui_notices
 class Making(Slow):
     def __init__(self): self.ready, self.server = threading.Event(), object()
     qr_png = lambda self, scale=10: phone_link.PhoneLink.qr_png(self, scale)

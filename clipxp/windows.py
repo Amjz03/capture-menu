@@ -447,7 +447,7 @@ def _create_task(name: str, description: str, trigger: str, arguments: str = "")
     from xml.sax.saxutils import escape
     user = escape(f"{os.environ.get('USERDOMAIN', '')}\\{os.environ.get('USERNAME', '')}".lstrip("\\"))
     exe, args = ((sys.executable, "") if runtime.FROZEN else
-                 (str(Path(sys.executable).with_name("pythonw.exe")), f'"{runtime.APP_DIR / "capture_menu.py"}"'))
+                 (str(Path(sys.executable).with_name("pythonw.exe")), f'"{runtime.APP_DIR / "run_clipxp.py"}"'))
     args = f"{args} {arguments}".strip()
     # no time limit (the default stops a task after 3 days), runs on battery, normal priority (not 7)
     xml = f"""<?xml version="1.0" encoding="UTF-16"?>
@@ -462,7 +462,7 @@ def _create_task(name: str, description: str, trigger: str, arguments: str = "")
   <Actions Context="Author"><Exec><Command>{escape(exe)}</Command><Arguments>{escape(args)}</Arguments>
     <WorkingDirectory>{escape(str(runtime.APP_DIR))}</WorkingDirectory></Exec></Actions>
 </Task>"""
-    file = Path(tempfile.gettempdir()) / f"capture-menu-task-{os.getpid()}.xml"
+    file = Path(tempfile.gettempdir()) / f"clipxp-task-{os.getpid()}.xml"
     try:
         file.write_text(xml, encoding="utf-16")
         done = subprocess.run(["schtasks", "/Create", "/TN", name, "/XML", str(file), "/F"],
@@ -482,7 +482,7 @@ def startup_shortcut() -> Path:
 def start_command() -> str:
     if runtime.FROZEN:
         return f'"{sys.executable}"'
-    return f'"{Path(sys.executable).with_name("pythonw.exe")}" "{runtime.APP_DIR / "capture_menu.py"}"'
+    return f'"{Path(sys.executable).with_name("pythonw.exe")}" "{runtime.APP_DIR / "run_clipxp.py"}"'
 
 
 def starts_with_windows() -> bool:
@@ -547,7 +547,7 @@ def registered_command() -> str:
 def restart_app() -> bool:
     """Starts a fresh copy (it picks up config.json) and quits this one. False (and this one goes on) if the
     new copy didn't start."""
-    args = sys.argv[1:] if runtime.FROZEN else [str(runtime.APP_DIR / "capture_menu.py"), *sys.argv[1:]]
+    args = sys.argv[1:] if runtime.FROZEN else [str(runtime.APP_DIR / "run_clipxp.py"), *sys.argv[1:]]
     args = [a for a in args if a != "--restarted"] + ["--restarted"]
     started = QtCore.QProcess.startDetached(sys.executable, args, str(runtime.APP_DIR))
     if not (started[0] if isinstance(started, tuple) else started):

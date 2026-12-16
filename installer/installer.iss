@@ -49,7 +49,7 @@ Source: "licenses\GPL-3.0.txt"; DestDir: "{app}\licenses"; Flags: ignoreversion
 Source: "config.json"; DestDir: "{app}"; Flags: onlyifdoesntexist
 
 [UninstallRun]
-Filename: "powershell.exe"; Parameters: "-NoProfile -Command ""Get-CimInstance Win32_Process | ? {{ $_.Name -in 'ClipXP.exe', 'CaptureMenu.exe' -or ($_.Name -like 'python*.exe' -and $_.CommandLine -like '*capture_menu.py*') } | % {{ Stop-Process -Id $_.ProcessId -Force }"""; Flags: runhidden; RunOnceId: "StopClipXP"
+Filename: "powershell.exe"; Parameters: "-NoProfile -Command ""Get-CimInstance Win32_Process | ? {{ $_.Name -in 'ClipXP.exe', 'CaptureMenu.exe' -or ($_.Name -like 'python*.exe' -and ($_.CommandLine -like '*run_clipxp.py*' -or $_.CommandLine -like '*capture_menu.py*')) } | % {{ Stop-Process -Id $_.ProcessId -Force }"""; Flags: runhidden; RunOnceId: "StopClipXP"
 ; setup.ps1 adds a sign-in task and a Run entry so ClipXP starts with Windows
 Filename: "reg.exe"; Parameters: "delete ""HKCU\Software\Microsoft\Windows\CurrentVersion\Run"" /v ""ClipXP"" /f"; Flags: runhidden; RunOnceId: "RemoveStartWithWindowsClipXP"
 Filename: "schtasks.exe"; Parameters: "/Delete /TN ""ClipXP ({username})"" /F"; Flags: runhidden; RunOnceId: "RemoveSignInTaskClipXP"
@@ -91,7 +91,7 @@ begin
   // holds its files ("DeleteFile failed; code 5"), so every Try again fails. The engine's helpers
   // beside ClipXP.exe stop with it. The player's own OBS is never touched.
   Exec('powershell.exe', '-NoProfile -Command "Remove-Item ($env:LOCALAPPDATA + ''\ClipXP\alive''), ($env:LOCALAPPDATA + ''\CaptureMenu\alive'') -Force -ErrorAction SilentlyContinue; ' +
-       'Get-CimInstance Win32_Process | ? { $_.Name -in ''ClipXP.exe'', ''CaptureMenu.exe'' -or ($_.Name -like ''python*.exe'' -and $_.CommandLine -like ''*capture_menu.py*'') -or ' +
+       'Get-CimInstance Win32_Process | ? { $_.Name -in ''ClipXP.exe'', ''CaptureMenu.exe'' -or ($_.Name -like ''python*.exe'' -and ($_.CommandLine -like ''*run_clipxp.py*'' -or $_.CommandLine -like ''*capture_menu.py*'')) -or ' +
        '($_.Name -like ''obs-*.exe'' -and $_.ExecutablePath -like ''' + ExpandConstant('{app}') + '\*'') } | % { Stop-Process -Id $_.ProcessId -Force }; ' +
        'foreach ($i in 1..80) { if (-not (Get-Process ClipXP, CaptureMenu -ErrorAction SilentlyContinue)) { break }; Start-Sleep -Milliseconds 250 }"',
        '', SW_HIDE, ewWaitUntilTerminated, Code);

@@ -7,8 +7,8 @@ $ErrorActionPreference = "Continue"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 # The release zip has everything side by side; in the repo this script sits in installer\
 $appSource = $here
-if (-not (Test-Path (Join-Path $here "capture_menu.py")) -and -not (Test-Path (Join-Path $here "ClipXP.exe")) -and
-    (Test-Path (Join-Path $here "..\capture_menu.py"))) {
+if (-not (Test-Path (Join-Path $here "run_clipxp.py")) -and -not (Test-Path (Join-Path $here "ClipXP.exe")) -and
+    (Test-Path (Join-Path $here "..\run_clipxp.py"))) {
     $appSource = (Resolve-Path (Join-Path $here "..")).Path
 }
 $utf8 = New-Object System.Text.UTF8Encoding $false   # JSON without a BOM
@@ -138,7 +138,7 @@ function Stop-ClipXP {
     Remove-Item "$env:LOCALAPPDATA\ClipXP\alive", "$env:LOCALAPPDATA\CaptureMenu\alive" -Force -ErrorAction SilentlyContinue
     Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
         Where-Object { $_.Name -in "ClipXP.exe", "CaptureMenu.exe" -or
-                       ($_.Name -like "python*.exe" -and $_.CommandLine -like "*capture_menu.py*") } |
+                       ($_.Name -like "python*.exe" -and ($_.CommandLine -like "*run_clipxp.py*" -or $_.CommandLine -like "*capture_menu.py*")) } |
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 }
 
@@ -298,7 +298,7 @@ if ($frozen) {
     $target = $exe; $arguments = ""
 } else {
     $target = Join-Path (Split-Path -Parent $python) "pythonw.exe"
-    $arguments = "`"$(Join-Path $InstallDir 'capture_menu.py')`""
+    $arguments = "`"$(Join-Path $InstallDir 'run_clipxp.py')`""
 }
 if (-not (Test-Path $target)) { Fail "Couldn't find $target" }
 $shell = New-Object -ComObject WScript.Shell
@@ -354,7 +354,7 @@ Step "Checking everything"
 $problems = 0
 if ($frozen) { Ok "ClipXP (standalone .exe)" }
 else {
-    & $python -c "import sys; sys.path.insert(0, sys.argv[1]); import PySide6, obsws_python, sdl2, capturemenu.app" $InstallDir 2>$null
+    & $python -c "import sys; sys.path.insert(0, sys.argv[1]); import PySide6, obsws_python, sdl2, clipxp.app" $InstallDir 2>$null
     if ($LASTEXITCODE -eq 0) { Ok "Python libraries" } else { Warn "Python libraries didn't load. Run Setup again."; $problems++ }
 }
 if ($frozen) {
@@ -363,7 +363,7 @@ if ($frozen) {
 } elseif (Test-Path $ObsExe) { Ok "OBS Studio (ClipXP's own copy)" } else { Warn "ClipXP's OBS didn't download. Check the internet connection and run Setup again."; $problems++ }
 if (Find-FFmpeg) { Ok "FFmpeg (saving, trimming and sharing clips)" } else { Warn "FFmpeg isn't installed, so clips can't be saved. Run Setup again."; $problems++ }
 $running = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
-           Where-Object { $_.Name -eq "ClipXP.exe" -or ($_.Name -like "python*.exe" -and $_.CommandLine -like "*capture_menu.py*") }
+           Where-Object { $_.Name -eq "ClipXP.exe" -or ($_.Name -like "python*.exe" -and $_.CommandLine -like "*run_clipxp.py*") }
 if ($running) { Ok "ClipXP is running (icon next to the clock)" }
 else { Warn "ClipXP didn't start. Look at clipxp.log in $InstallDir"; $problems++ }
 

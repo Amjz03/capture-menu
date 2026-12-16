@@ -279,7 +279,7 @@ def main() -> int:
     a = ap.parse_args()
 
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from capturemenu import obs_client, preferences  # the app's own choices, so the clip matches the app's
+    from clipxp import obs_client, preferences  # the app's own choices, so the clip matches the app's
     cfg = preferences.load_config()
     for key, value in [("resolution", a.resolution), ("fps", a.fps), ("quality", a.quality), ("video_codec", a.codec)]:
         if value is not None:

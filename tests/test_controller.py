@@ -1,7 +1,7 @@
 import sys, time, tempfile
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, input_devices, preferences, ui_menu, ui_viewer
+from clipxp import capture_controller, input_devices, preferences, ui_menu, ui_viewer
 from PySide6 import QtWidgets
 from PySide6.QtCore import Qt
 

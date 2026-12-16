@@ -36,7 +36,7 @@ class Viewer(QtWidgets.QWidget):
 
     def __init__(self, ctl: capture_controller.Controller):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
-        self.setProperty("captureMenuPage", "viewer")
+        self.setProperty("clipxpPage", "viewer")
         self.ctl = ctl
         self._phone_watch: set = set()   # phone links still being made, for their notice
         self.items: list[Path] = []
@@ -1560,7 +1560,7 @@ class PhonePanel(QtWidgets.QWidget):
         if self._blur is None:
             import segno, io
             raw = io.BytesIO()
-            segno.make("capture-menu-waiting", error="h").save(raw, kind="png", scale=4, border=2, light="white")
+            segno.make("clipxp-waiting", error="h").save(raw, kind="png", scale=4, border=2, light="white")
             small = QtGui.QPixmap()
             small.loadFromData(raw.getvalue())
             small = small.scaled(30, 30, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)   # down, then up: blurred

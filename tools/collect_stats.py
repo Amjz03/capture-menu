@@ -40,7 +40,7 @@ while True:
 by_release = {r["tag_name"]: {a["name"]: a["download_count"] for a in r.get("assets", [])} for r in releases}
 history["downloads"][today] = {
     "total": sum(sum(files.values()) for files in by_release.values()),
-    "setup_exe": sum(files.get("ClipXP-Setup.exe", 0) + files.get("CaptureMenu-Setup.exe", 0) for files in by_release.values()),
+    "setup_exe": sum(files.get("ClipXP-Setup.exe", 0) for files in by_release.values()),
     "by_release": by_release,
 }
 

@@ -1,7 +1,7 @@
 import sys, time, tempfile, subprocess, json, re
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, media, obs_client, preferences
+from clipxp import capture_controller, media, obs_client, preferences
 from PySide6 import QtWidgets, QtCore, QtGui
 from PySide6.QtCore import Qt
 app = QtWidgets.QApplication([])

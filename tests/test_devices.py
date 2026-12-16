@@ -1,7 +1,7 @@
 import sys, json, time, tempfile, threading
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, obs_client, preferences, ui_settings, windows
+from clipxp import capture_controller, obs_client, preferences, ui_settings, windows
 from PySide6 import QtWidgets, QtGui
 app = QtWidgets.QApplication([])
 tmp = Path(tempfile.mkdtemp())

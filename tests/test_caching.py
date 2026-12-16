@@ -1,7 +1,7 @@
 import sys, tempfile, subprocess, time, os
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, media, preferences, windows
+from clipxp import capture_controller, media, preferences, windows
 from PySide6 import QtCore
 app = QtCore.QCoreApplication([])
 preferences.STATE_PATH = Path(tempfile.mkdtemp()) / "state.json"

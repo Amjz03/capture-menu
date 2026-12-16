@@ -1,7 +1,7 @@
 import sys, os, tempfile
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import obs_client, runtime, windows
+from clipxp import obs_client, runtime, windows
 # OBS 32 asks "Run in Safe Mode?" when a run file is left in .sentinel; starting OBS clears them first
 obs_client.OBS_CONFIG = Path(tempfile.mkdtemp())
 sentinel = obs_client.OBS_CONFIG / ".sentinel"; sentinel.mkdir(parents=True)

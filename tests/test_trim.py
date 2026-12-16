@@ -1,7 +1,7 @@
 import sys, time, subprocess, tempfile, os
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, catalog, media, preferences, ui_viewer
+from clipxp import capture_controller, catalog, media, preferences, ui_viewer
 from PySide6 import QtWidgets, QtCore
 app = QtWidgets.QApplication([])
 root = Path(tempfile.mkdtemp()); g = root / "Elden Ring"; g.mkdir()

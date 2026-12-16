@@ -1,7 +1,7 @@
 import sys, os, time, tempfile, subprocess, shutil
 from pathlib import Path
 sys.path.insert(0, sys.argv[1]); out = Path(sys.argv[2]); out.mkdir(exist_ok=True)
-from capturemenu import (
+from clipxp import (
     capture_controller,
     input_devices,
     media,

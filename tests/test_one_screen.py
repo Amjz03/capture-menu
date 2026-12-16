@@ -11,7 +11,7 @@ work = Path(tempfile.mkdtemp())
     {"name": "TV", "x": 2560, "y": 0, "width": 1920, "height": 1080, "logicalDpi": 96, "logicalBaseDpi": 96, "dpr": 1}]}))
 os.chdir(work)   # a relative path: the ":" in "C:" would split the platform setting
 os.environ["QT_QPA_PLATFORM"] = "offscreen:configfile=screens.json"
-from capturemenu import (
+from clipxp import (
     capture_controller,
     preferences,
     ui_gallery,

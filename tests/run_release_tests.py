@@ -44,7 +44,7 @@ import runpy, sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import obsws_python as obsws
-from capturemenu import catalog, engine, preferences, windows
+from clipxp import catalog, engine, preferences, windows
 root = Path(sys.argv[1])
 engine.real_available, engine.available = engine.available, lambda: False   # no test records the screen
 preferences.DEFAULTS["clips_dir"] = str(root / "Clips")
@@ -86,9 +86,9 @@ def main():
         # for a moment after the test ended: it's deleted below once let go, and named if it never is
         with tempfile.TemporaryDirectory(prefix="ClipXP-tests-", ignore_cleanup_errors=True) as folder:
             root = Path(folder)
-            for filename in ("capture_menu.py", "VERSION"):
+            for filename in ("run_clipxp.py", "VERSION"):
                 shutil.copy2(REPO / filename, root / filename)
-            shutil.copytree(REPO / "capturemenu", root / "capturemenu", ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(REPO / "clipxp", root / "clipxp", ignore=shutil.ignore_patterns("__pycache__"))
             shutil.copytree(REPO / "assets", root / "assets")
             env = dict(os.environ, QT_QPA_PLATFORM="offscreen", PYTHONUTF8="1", PYTHONIOENCODING="utf-8",
                        TEMP=folder, TMP=folder, APPDATA=folder, LOCALAPPDATA=folder)

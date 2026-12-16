@@ -1,7 +1,7 @@
 import sys, tempfile
 from pathlib import Path
 sys.path.insert(0, sys.argv[1]); out = Path(sys.argv[2]); out.mkdir(exist_ok=True)
-from capturemenu import capture_controller, input_devices, preferences, ui_settings, ui_theme
+from clipxp import capture_controller, input_devices, preferences, ui_settings, ui_theme
 ui_theme.MOTION_MS = 0     # stills: the focus has already grown into place
 from PySide6 import QtWidgets, QtGui, QtCore
 from PySide6.QtCore import Qt

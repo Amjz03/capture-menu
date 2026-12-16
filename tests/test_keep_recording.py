@@ -5,7 +5,7 @@ import sys, tempfile, time
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, obs_client, preferences, runtime, windows
+from clipxp import capture_controller, obs_client, preferences, runtime, windows
 from PySide6 import QtWidgets
 
 app = QtWidgets.QApplication([])
@@ -22,7 +22,7 @@ import os
 os.utime(runtime.ALIVE, (now - 30, now - 30)); assert not runtime.came_back_needed(now, boot), "running"
 os.utime(runtime.ALIVE, (now - 400, now - 400)); assert runtime.came_back_needed(now, boot), "went silent: crashed"
 os.utime(runtime.ALIVE, (boot - 60, boot - 60)); assert not runtime.came_back_needed(now, boot), "Windows restarted since"
-sys.argv = ["capture_menu.py", "--watch"]
+sys.argv = ["run_clipxp.py", "--watch"]
 with patch.object(runtime, "came_back_needed", lambda: False):
     try:
         runtime.leave_if_not_needed(); raise AssertionError("should have left")
@@ -30,7 +30,7 @@ with patch.object(runtime, "came_back_needed", lambda: False):
         pass
 with patch.object(runtime, "came_back_needed", lambda: True):
     runtime.leave_if_not_needed()
-assert sys.argv == ["capture_menu.py"], sys.argv
+assert sys.argv == ["run_clipxp.py"], sys.argv
 seen = {}
 def schtasks(cmd, **kw):
     if "/Delete" in cmd:                      # 0.0.51's tasks, under the old name

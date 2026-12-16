@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The artifact configuration for the capture-menu project on SignPath: each release
+<!-- The artifact configuration for the clipxp project on SignPath: each release
      uploads one .exe (ClipXP.exe, then ClipXP-Setup.exe) and it is Authenticode-signed. -->
 <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
   <zip-file>

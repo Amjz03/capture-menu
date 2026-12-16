@@ -8,7 +8,7 @@ from unittest.mock import patch
 sys.path.insert(0, sys.argv[1])
 from PySide6 import QtCore
 import hashlib
-from capturemenu import capture_controller, media, preferences, runtime, ui_gallery, ui_viewer
+from clipxp import capture_controller, media, preferences, runtime, ui_gallery, ui_viewer
 from PySide6 import QtWidgets
 
 app = QtWidgets.QApplication([])

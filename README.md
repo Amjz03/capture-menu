@@ -55,7 +55,7 @@
 
 ## Install
 
-1. Download **`ClipXP-Setup.exe`** (`CaptureMenu-Setup.exe` up to 0.0.51) from the [latest release](https://github.com/Amjz03/clipxp/releases/latest).
+1. Download **`ClipXP-Setup.exe`** from the [latest release](https://github.com/Amjz03/clipxp/releases/latest).
 2. Double-click it and press **Install**. The first time takes a minute or two.
 
 That's it: press **Alt + C** in a game. No admin rights and no Python needed.
@@ -63,7 +63,7 @@ That's it: press **Alt + C** in a game. No admin rights and no Python needed.
 **Or with winget**, in a terminal (FFmpeg comes with it):
 
 ```
-winget install Amjz03.CaptureMenu
+winget install Amjz03.ClipXP
 ```
 
 > **"Windows protected your PC"?** Click **More info → Run anyway**. Windows shows this for any app that isn't from the Store.
@@ -84,7 +84,7 @@ The [guide](docs/guide.md) has every key and controller button, the Settings pag
 
 ## Development
 
-Python, [PySide6](https://doc.qt.io/qtforpython-6/), [OBS Studio](https://obsproject.com/)'s engine (libobs, built in: `capturemenu/engine.py`; OBS Studio over its WebSocket stays as a fallback), [SDL2](https://www.libsdl.org/) and [FFmpeg](https://ffmpeg.org/). Running from source, tests, building and releasing are in [docs/development.md](docs/development.md).
+Python, [PySide6](https://doc.qt.io/qtforpython-6/), [OBS Studio](https://obsproject.com/)'s engine (libobs, built in: `clipxp/engine.py`; OBS Studio over its WebSocket stays as a fallback), [SDL2](https://www.libsdl.org/) and [FFmpeg](https://ffmpeg.org/). Running from source, tests, building and releasing are in [docs/development.md](docs/development.md).
 
 ## Code signing policy
 

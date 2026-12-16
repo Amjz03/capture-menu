@@ -1,10 +1,10 @@
-"""OBS's engine inside the app (capturemenu/engine.py) on a stand-in libobs: what it asks libobs for, how it
+"""OBS's engine inside the app (clipxp/engine.py) on a stand-in libobs: what it asks libobs for, how it
 reads the plan, and how the controller uses it. tests/test_engine_live.py records for real."""
 import ctypes, re, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 from PySide6 import QtWidgets
-from capturemenu import capture_controller, engine, obs_client, preferences, windows
+from clipxp import capture_controller, engine, obs_client, preferences, windows
 
 app = QtWidgets.QApplication([])
 tmp = Path(tempfile.mkdtemp())

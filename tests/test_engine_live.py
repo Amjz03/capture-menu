@@ -11,7 +11,7 @@ import ctypes, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 from PySide6 import QtWidgets
-from capturemenu import capture_controller, engine, media, obs_client, preferences, windows
+from clipxp import capture_controller, engine, media, obs_client, preferences, windows
 
 LEAD = int(sys.argv[2]) if len(sys.argv) > 2 else 130
 app = QtWidgets.QApplication([])

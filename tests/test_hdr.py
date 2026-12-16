@@ -4,7 +4,7 @@
 import statistics, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, media, obs_client, preferences, windows
+from clipxp import capture_controller, media, obs_client, preferences, windows
 from PySide6 import QtGui, QtWidgets
 app = QtWidgets.QApplication([])
 ffmpeg, ffprobe = media.find_tool("ffmpeg"), media.find_tool("ffprobe")

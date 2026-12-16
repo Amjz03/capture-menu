@@ -13,7 +13,7 @@ from pathlib import Path
 repo, out = Path(sys.argv[1]), Path(sys.argv[2]); out.mkdir(exist_ok=True)
 LANG = sys.argv[3] if len(sys.argv) > 3 else "en"
 sys.path.insert(0, str(repo))
-from capturemenu import language
+from clipxp import language
 language.set_language(LANG)
 from PySide6 import QtWidgets, QtGui, QtCore
 from PySide6.QtCore import Qt, QRectF, QPointF
@@ -22,7 +22,7 @@ for f in ("SegUIVar.ttf", "segoeui.ttf", "seguisb.ttf", "segoeuib.ttf"):     # o
     QtGui.QFontDatabase.addApplicationFont(str(Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts" / f))
 if LANG == "ar":
     app.setLayoutDirection(Qt.RightToLeft)
-from capturemenu import capture_controller, input_devices, media, preferences, ui_menu, ui_notices, ui_theme, ui_viewer
+from clipxp import capture_controller, input_devices, media, preferences, ui_menu, ui_notices, ui_theme, ui_viewer
 ui_theme.MOTION_MS = 0
 preferences.STATE_PATH = Path(tempfile.mkdtemp()) / "state.json"
 W, H, FPS = 1920, 1080, 30

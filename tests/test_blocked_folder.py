@@ -4,7 +4,7 @@
 import json, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import capture_controller, catalog, preferences, ui_settings
+from clipxp import capture_controller, catalog, preferences, ui_settings
 from PySide6 import QtWidgets
 app = QtWidgets.QApplication([])
 

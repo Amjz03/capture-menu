@@ -409,11 +409,11 @@ class Toast(QtWidgets.QWidget):
             lay.activate()
         self.resize(self.sizeHint())
         page_open = any(w.isVisible() for w in QtWidgets.QApplication.topLevelWidgets()
-                        if w.property("captureMenuPage"))
+                        if w.property("clipxpPage"))
         g = (windows.ui_screen() if page_open else windows.game_screen()).geometry()   # beside the page in use
         x, y = g.right() - self.width() - 28, g.top() + 28
         side = next((w.geometry() for w in QtWidgets.QApplication.topLevelWidgets() if w.isVisible()
-                     and w.property("captureMenuPage") in ("settings", "welcome")), None)
+                     and w.property("clipxpPage") in ("settings", "welcome")), None)
         if side is not None and side.intersects(QtCore.QRect(x, y, self.width(), self.height())):
             x = side.left() - self.width() - 28      # beside the Settings panel, not over its buttons
         self._fade.stop()

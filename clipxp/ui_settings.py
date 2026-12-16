@@ -39,7 +39,7 @@ class Settings(QtWidgets.QWidget):
 
     def __init__(self, ctl: capture_controller.Controller):
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool)
-        self.setProperty("captureMenuPage", "settings")
+        self.setProperty("clipxpPage", "settings")
         self.ctl = ctl
         self.restart = windows.restart_app          # tests swap this out
         self.encoder: str | None = None
@@ -942,7 +942,7 @@ class Welcome(Settings):
     def __init__(self, ctl: capture_controller.Controller, done):
         self.done = done
         super().__init__(ctl)
-        self.setProperty("captureMenuPage", "welcome")
+        self.setProperty("clipxpPage", "welcome")
         self.page_title.setText(language.tr("Welcome"))
         for b in (self.defaults_btn, self.cancel_btn):
             b.hide()

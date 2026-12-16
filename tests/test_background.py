@@ -4,7 +4,7 @@ app_dir = Path(sys.argv[1]); py = sys.executable
 env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
 probe = r'''
 import sys, runpy
-sys.argv = ["capture_menu.py"] + sys.argv[1:]
+sys.argv = ["run_clipxp.py"] + sys.argv[1:]
 from PySide6 import QtWidgets, QtCore
 orig = QtWidgets.QApplication.exec
 def exec_(*a):
@@ -18,13 +18,13 @@ def exec_(*a):
     QtCore.QTimer.singleShot(1500, report)
     return orig()
 QtWidgets.QApplication.exec = exec_
-runpy.run_path(sys.argv[0] if False else "capture_menu.py", run_name="__main__")
+runpy.run_path(sys.argv[0] if False else "run_clipxp.py", run_name="__main__")
 '''
 import tempfile
 log = open(Path(tempfile.mkdtemp()) / "a.log", "w+")
 a = subprocess.Popen([py, "-c", probe], cwd=app_dir, env=env, stdout=log, stderr=subprocess.STDOUT, text=True)
 time.sleep(float(sys.argv[2]) if len(sys.argv) > 2 else 4)
-t = time.time(); b = subprocess.run([py, "capture_menu.py"], cwd=app_dir, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+t = time.time(); b = subprocess.run([py, "run_clipxp.py"], cwd=app_dir, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
 print("second copy exited", b.returncode, "in", round(time.time() - t, 1), "s")
 a.kill(); a.wait(); log.seek(0); out = log.read(); print("\n".join(l for l in out.splitlines() if l.startswith(("VISIBLE", "TOAST", "TASKBAR"))))
 assert b.returncode == 0 and time.time() - t < 15
@@ -38,7 +38,7 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 sys.path.insert(0, str(app_dir))
 from PySide6 import QtWidgets
 qa = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
-from capturemenu import ui_notices
+from clipxp import ui_notices
 t = ui_notices.Toast(); t.show_running("ClipXP is running", "Press Alt + C or Create to open")
 assert t.isVisible() and t.thumb.isVisible() and t.title.text() == "ClipXP is running" and t.path is None
 print("running notice PASS")

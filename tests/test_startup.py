@@ -2,7 +2,7 @@ import sys, threading, time
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import logging
-from capturemenu import diagnostics, obs_client, runtime
+from clipxp import diagnostics, obs_client, runtime
 runtime.configure_logging()
 log_file = runtime.APP_DIR / "clipxp.log"
 before = log_file.read_text() if log_file.exists() else ""

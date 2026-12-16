@@ -75,15 +75,15 @@ jobs:
         env:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
-          sed -i "s/^APP_VERSION = \"[^\"]*\"/APP_VERSION = \"${TAG#v}\"/" capturemenu/version.py
-          grep -n "^APP_VERSION" capturemenu/version.py
+          sed -i "s/^APP_VERSION = \"[^\"]*\"/APP_VERSION = \"${TAG#v}\"/" clipxp/version.py
+          grep -n "^APP_VERSION" clipxp/version.py
 
       - name: Build ClipXP.exe
         if: steps.version.outputs.skip != 'true'
         run: |
           python -m pip install --disable-pip-version-check -q -r requirements.txt pyinstaller
           python -m PyInstaller --noconfirm --windowed --name ClipXP --icon assets/icon.ico \
-            --add-data "assets;assets" --collect-submodules capturemenu --collect-all sdl2dll --collect-all obsws_python capture_menu.py
+            --add-data "assets;assets" --collect-submodules clipxp --collect-all sdl2dll --collect-all obsws_python run_clipxp.py
           test -f dist/ClipXP/ClipXP.exe
 
       - name: Put OBS's engine beside ClipXP.exe
@@ -105,7 +105,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: capture-menu
+          project-slug: clipxp
           signing-policy-slug: release-signing
           github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
           wait-for-completion-timeout-in-seconds: 3600
@@ -143,7 +143,7 @@ jobs:
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: capture-menu
+          project-slug: clipxp
           signing-policy-slug: release-signing
           github-artifact-id: ${{ steps.unsigned-setup.outputs.artifact-id }}
           wait-for-completion-timeout-in-seconds: 3600
@@ -161,14 +161,9 @@ jobs:
         if: steps.version.outputs.skip != 'true'
         run: |
           mkdir -p out/ClipXP
-          cp -r assets capturemenu capture_menu.py config.json requirements.txt README.md LICENSE THIRD-PARTY-NOTICES.md licenses \
+          cp -r assets clipxp run_clipxp.py config.json requirements.txt README.md LICENSE THIRD-PARTY-NOTICES.md licenses \
                 installer/Setup.cmd installer/setup.ps1 installer/Uninstall.cmd installer/uninstall.ps1 out/ClipXP/
           cd out && 7z a -bso0 ../ClipXP.zip ClipXP
-
-      - name: Same Setup under the old name, for 0.0.51 and older
-        if: steps.version.outputs.skip != 'true'
-        # their update check looks for CaptureMenu-Setup.exe in the latest release
-        run: cp Output/ClipXP-Setup.exe Output/CaptureMenu-Setup.exe
 
       - name: Attest where the release files came from
         if: steps.version.outputs.skip != 'true'
@@ -176,7 +171,6 @@ jobs:
         with:
           subject-path: |
             Output/ClipXP-Setup.exe
-            Output/CaptureMenu-Setup.exe
             ClipXP.zip
 
       - name: Publish the release
@@ -198,5 +192,5 @@ jobs:
 
           <sub>`ClipXP.zip` is the Python version for tinkering: extract it and run `Setup.cmd`.</sub>
           NOTES
-          gh release create "$TAG" Output/ClipXP-Setup.exe Output/CaptureMenu-Setup.exe ClipXP.zip --target "$GITHUB_SHA" \
+          gh release create "$TAG" Output/ClipXP-Setup.exe ClipXP.zip --target "$GITHUB_SHA" \
             --title "ClipXP $TAG" --notes-file notes.md

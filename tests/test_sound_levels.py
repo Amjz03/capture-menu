@@ -4,7 +4,7 @@ import re, subprocess, sys, tempfile, time
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import math
-from capturemenu import capture_controller, media, preferences, ui_gallery, ui_settings, ui_viewer
+from clipxp import capture_controller, media, preferences, ui_gallery, ui_settings, ui_viewer
 from PySide6 import QtCore, QtWidgets
 from PySide6.QtCore import Qt
 app = QtWidgets.QApplication([])

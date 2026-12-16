@@ -1,7 +1,7 @@
 import sys, time, tempfile, subprocess, os
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
-from capturemenu import (
+from clipxp import (
     capture_controller,
     catalog,
     input_devices,

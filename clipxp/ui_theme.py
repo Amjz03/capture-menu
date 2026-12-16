@@ -85,7 +85,7 @@ def make_room_above():
     """Another app opens over ClipXP (File Explorer on a capture): the open pages stay where they
     are but stop being always on top until they're used again, so that window isn't stuck behind them."""
     for w in QtWidgets.QApplication.topLevelWidgets():
-        if w.property("captureMenuPage") in ("viewer", "gallery", "settings") and w.isVisible():
+        if w.property("clipxpPage") in ("viewer", "gallery", "settings") and w.isVisible():
             set_on_top(w, False)
 
 

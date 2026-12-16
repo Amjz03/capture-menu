@@ -2,7 +2,7 @@ import sys, time, tempfile, subprocess, os, shutil, resource, hashlib, statistic
 from pathlib import Path
 T0 = time.perf_counter()
 sys.path.insert(0, sys.argv[1]); N = int(sys.argv[2])
-from capturemenu import capture_controller, catalog, preferences, ui_gallery, ui_menu, ui_notices, ui_viewer
+from clipxp import capture_controller, catalog, preferences, ui_gallery, ui_menu, ui_notices, ui_viewer
 from PySide6 import QtWidgets, QtCore, QtGui
 from PySide6.QtCore import Qt
 t_import = time.perf_counter() - T0

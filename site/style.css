@@ -169,7 +169,7 @@ html[dir="rtl"] .release .arrow { display: inline-block; transform: scaleX(-1); 
 .try-stage:has(.paging) .page-hint { opacity: 1; }
 
 /* The app's screen: 1920 × 1080, scaled to the stage. Sizes and colours are the app's own
-   (capturemenu/ui_menu.py, ui_widgets.py, ui_notices.py, ui_theme.py). */
+   (clipxp/ui_menu.py, ui_widgets.py, ui_notices.py, ui_theme.py). */
 @font-face { font-family: "PromptFont"; src: url("assets/app/promptfont.woff") format("woff"); }
 .pc {
   --ink: #f4f6fb; --dark: #0d1120; --muted: rgba(236, 240, 250, 0.76); --faint: rgba(236, 240, 250, 0.58); --red: #ff453a;

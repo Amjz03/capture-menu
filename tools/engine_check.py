@@ -1,4 +1,4 @@
-"""Runs capturemenu.engine on its own, with your Settings, into a folder of its own (not the app's Buffer):
+"""Runs clipxp.engine on its own, with your Settings, into a folder of its own (not the app's Buffer):
 the last minutes split into files, a split on demand, a screenshot, the microphone, the colours.
 
     py -3 tools\\engine_check.py [--seconds 8] [--resolution 1080p] [--fps 60] [--quality high] [--codec av1]
@@ -44,7 +44,7 @@ def main() -> int:
     ap.add_argument("--fps", type=int)
     a = ap.parse_args()
 
-    from capturemenu import engine as eng, obs_client, preferences, windows
+    from clipxp import engine as eng, obs_client, preferences, windows
     import libobs_probe
     if not (eng.app_dir() / "obs-nvenc-test.exe").exists():
         out = Path.home() / "Videos" / "libobs-probe"
