@@ -254,6 +254,10 @@ preferences.move_old_clips(new, old)
 assert (new / "Elden Ring" / "Clip_b.mp4").read_bytes() == b"b" and (new / "Desktop" / "Screenshot_x.png").exists()
 assert (new / "Elden Ring" / "Clip_a.mp4").read_bytes() == b"a" and (old / "Elden Ring" / "Clip_a.mp4").read_bytes() == b"other a",     "a name in both stays where it is"
 preferences.move_old_clips(new, tmp / "nowhere")                  # no old folder: nothing happens
+with patch.object(Path, "rename", side_effect=PermissionError(5, "denied")), \
+        patch.object(Path, "mkdir", side_effect=FileNotFoundError(2, "blocked")):   # Controlled folder access
+    preferences.move_old_clips(tmp / "blocked", old)                 # the app goes on; nothing moved
+assert not (tmp / "blocked").exists() and old.is_dir()
 # 0.0.52: Capture Menu Clips, written in config.json or not, becomes ClipXP Clips the same way
 renamed = home / "Videos" / "Capture Menu Clips"; (renamed / "Game").mkdir(parents=True); (renamed / "Game" / "Clip_c.mp4").write_bytes(b"c")
 written_cfg.write_text(json.dumps({"clips_dir": str(renamed)}), encoding="utf-8")

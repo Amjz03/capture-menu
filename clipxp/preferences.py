@@ -184,7 +184,11 @@ def move_old_clips(new: Path, old: Path | None = None):
             return
         except OSError as e:
             runtime.log.warning("couldn't move %s in one go (%s): moving what's in it", old, e)
-            new.mkdir(parents=True, exist_ok=True)
+            try:
+                new.mkdir(parents=True, exist_ok=True)
+            except OSError as e:   # Windows won't let us (Controlled folder access): the app goes on, it moves later
+                runtime.log.warning("can't make %s yet (%s)", new, e)
+                return
     _merge(old, new)
 
 

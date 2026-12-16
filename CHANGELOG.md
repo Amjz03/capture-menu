@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.53 · 2026-12-16
+
+- **ClipXP starts even when Windows blocks it from Videos:** with Controlled folder access on, 0.0.52 closed at start while moving Videos\Capture Menu Clips. Now it starts, saves to the fallback folder and says so; the clips move once ClipXP is allowed.
+
 ## 0.0.52 · 2026-12-16
 
 - **From 0.0.51, update once by hand:** 0.0.51 can't find this update by itself (it looks for the old name), so download ClipXP-Setup.exe from the website and run it. It moves the old install to the new name with everything in it.
