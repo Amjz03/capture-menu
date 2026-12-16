@@ -310,13 +310,13 @@ class PhoneLink:
         return f"""<!doctype html><html lang="{language.LANG}" dir="{'rtl' if rtl else 'ltr'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
 <title>{version.APP_NAME}</title><style>
-*{{box-sizing:border-box}}body{{margin:0;min-height:100vh;background:#0b0d12;color:#f2f4f8;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+*{{box-sizing:border-box}}body{{margin:0;min-height:100vh;background:#06070b;color:#ffffff;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
 display:flex;flex-direction:column;align-items:center;gap:16px;padding:max(18px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}}
 .app{{font-weight:700;opacity:.6;font-size:14px;letter-spacing:.02em}}
 video,img{{display:block;width:100%;max-width:960px;max-height:62vh;border-radius:16px;background:#000;object-fit:contain}}
 h1{{font-size:17px;margin:0;font-weight:600;text-align:center;word-break:break-word}}
 .dl{{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:520px;padding:18px 22px;border-radius:999px;
-background:#fff;color:#0b0d12;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}}
+background:#fff;color:#06070b;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}}
 .dl svg{{width:24px;height:24px}}p{{margin:0;font-size:14px;opacity:.6;text-align:center;max-width:520px}}</style></head><body>
 <div class="app">{version.APP_NAME}</div>{media}<h1>{name}</h1>
 <a class="dl" href="{self.token}/file?dl=1" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>{save}</a>

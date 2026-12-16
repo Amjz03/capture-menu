@@ -36,10 +36,10 @@ const T = {
     works_with: "Works with",
     nav_try: "Try it", nav_features: "Features", download_short: "Download",
     kicker: "Free and open source, for Windows 10 and 11",
-    h1: "Save the last 30 minutes <span>of any game.</span>",
-    lede: "ClipXP records in the background. Press Alt + C once to pick what to save, or twice to save the last 30 seconds.",
+    h1: "Save the last minutes <span>of any game.</span>",
+    lede: "ClipXP records in the background. Press Alt + C and it is saved.",
     download: "Download for Windows", github: "Source on GitHub",
-    fine: "About 65 MB. No account, no ads. Setup gets FFmpeg for you.",
+    fine: "About 65 MB. No account, no ads.",
     more_pads: "and most other controllers",
     try_h: "Try the menu",
     try_p: "Press Alt + C once to open it, then move with the arrows or the mouse and pick with Enter. Press twice to save the last 30 seconds. A controller plugged into this computer works too.",
@@ -70,7 +70,7 @@ const T = {
     
     final_h: "Download ClipXP",
     tm: "PlayStation and Xbox are trademarks of their owners. ClipXP is not affiliated with Sony or Microsoft.",
-    title: "ClipXP · Save the last 30 minutes of any game",
+    title: "ClipXP · Save the last minutes of any game",
   },
   ar: {
     nav_install: "التثبيت",
@@ -106,10 +106,10 @@ const T = {
     works_with: "يعمل مع",
     nav_try: "جرّبه", nav_features: "المميزات", download_short: "تنزيل",
     kicker: "مجاني ومفتوح المصدر، لويندوز 10 و11",
-    h1: "احفظ آخر 30 دقيقة <span>من أي لعبة.</span>",
-    lede: "ClipXP يسجّل في الخلفية. اضغط Alt + C مرة واختر ما تحفظه، أو مرتين ويحفظ آخر 30 ثانية.",
+    h1: "احفظ آخر الدقائق <span>من أي لعبة.</span>",
+    lede: "ClipXP يسجّل في الخلفية. اضغط Alt + C ويُحفظ.",
     download: "نزّله لويندوز", github: "الكود على GitHub",
-    fine: "حوالي 65 ميجابايت، بدون حساب أو إعلانات. ملف التثبيت يجهّز لك FFmpeg.",
+    fine: "حوالي 65 ميجابايت، بدون حساب أو إعلانات.",
     more_pads: "ومعظم الكنترولرات الأخرى",
     try_h: "جرّب القائمة",
     try_p: "اضغط Alt + C مرة لتفتحها، وتنقّل بالأسهم أو بالماوس، واختر بـ Enter. اضغط مرتين ويحفظ آخر 30 ثانية. والكنترولر الموصّل بالكمبيوتر يعمل أيضًا.",
@@ -140,7 +140,7 @@ const T = {
     
     final_h: "نزّل ClipXP",
     tm: "PlayStation وXbox علامتان تجاريتان لمالكيهما، ولا علاقة لـ ClipXP بسوني أو مايكروسوفت.",
-    title: "ClipXP · احفظ آخر 30 دقيقة من أي لعبة",
+    title: "ClipXP · احفظ آخر الدقائق من أي لعبة",
   },
 };
 
@@ -452,3 +452,30 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
 applyLang();
+
+// The hero: a sentence you finish by picking a length, and under it the last hour as one strip whose
+// end is what you keep. It picks lengths by itself until the visitor picks one.
+const line = document.getElementById("hero-timeline"), keep = document.getElementById("hero-keep");
+if (line && keep) {
+  const W = {
+    en: { keep: "Keep the last", from: "An hour ago", now: "Now", all: "All of this is recorded while you play", kept: "You keep this: the last {l}", lens: ["30 sec", "1 min", "5 min", "15 min", "30 min", "hour"] },
+    ar: { keep: "احفظ آخر", from: "قبل ساعة", now: "الآن", all: "كل هذا يُسجَّل وأنت تلعب", kept: "هذا ما تحفظه: آخر {l}", lens: ["30 ثانية", "دقيقة", "5 دقائق", "15 دقيقة", "30 دقيقة", "ساعة"] },
+  };
+  const SECS = [30, 60, 300, 900, 1800, 3600], PICS = ["cod1", "cod2", "cod3"];
+  let at = 2, auto = null;
+  keep.innerHTML = `<span></span>${SECS.map((_, i) => `<button type="button" data-i="${i}"></button>`).join("")}`;
+  line.innerHTML = `<div class="tl-ends"><span></span><span></span></div>
+    <div class="tl-strip">${Array.from({ length: 24 }, (_, i) => `<i style="background-image:url(assets/app/${PICS[i % 3]}.jpg)"></i>`).join("")}<div class="tl-dim"></div><div class="tl-keep"></div></div>
+    <div class="tl-notes"><span></span><b></b></div>`;
+  const draw = () => {
+    const t = W[document.documentElement.lang === "ar" ? "ar" : "en"], w = Math.max(1.4, (SECS[at] / 3600) * 100);
+    keep.firstChild.textContent = t.keep;
+    keep.querySelectorAll("button").forEach((b, i) => { b.textContent = t.lens[i]; b.classList.toggle("on", i === at); });
+    const ends = line.querySelectorAll(".tl-ends span"); ends[0].textContent = t.from; ends[1].textContent = t.now;
+    line.querySelector(".tl-keep").style.width = `${w}%`; line.querySelector(".tl-dim").style.width = `${100 - w}%`;
+    line.querySelector(".tl-notes span").textContent = t.all; line.querySelector(".tl-notes b").textContent = t.kept.replace("{l}", t.lens[at]);
+  };
+  keep.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { clearInterval(auto); at = +b.dataset.i; draw(); } });
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  draw(); auto = setInterval(() => { at = (at + 1) % SECS.length; draw(); }, 2000);
+}

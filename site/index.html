@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ClipXP · Save the last 30 minutes of any game</title>
+  <title>ClipXP · Save the last minutes of any game</title>
   <meta name="description" content="Free and open source. ClipXP keeps the last 30 minutes of any game: press once to pick what to save, press twice to save the last 30 seconds. Keyboard, PlayStation and Xbox controllers.">
-  <meta property="og:title" content="ClipXP · Save the last 30 minutes of any game">
+  <meta property="og:title" content="ClipXP · Save the last minutes of any game">
   <meta property="og:description" content="Save the last 30 seconds up to 30 minutes of any game with Alt + C or your controller. Free, no account, no ads.">
   <meta property="og:image" content="https://amjz03.github.io/capture-menu/assets/social-preview.jpg">
   <meta property="og:url" content="https://amjz03.github.io/capture-menu/">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=59">
+  <link rel="stylesheet" href="style.css?v=61">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -40,26 +40,19 @@
   </header>
 
   <main id="top">
-    <section class="hero" id="main">
-      <div class="hero-bg" aria-hidden="true">
-        <video id="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/hero-bg.jpg">
-          <source src="assets/hero-bg-sm.av1.mp4" type='video/mp4; codecs="av01.0.05M.10"' media="(max-width: 700px)">
-          <source src="assets/hero-bg.av1.mp4" type='video/mp4; codecs="av01.0.08M.10"'>
-          <source src="assets/hero-bg-sm.mp4" type="video/mp4" media="(max-width: 700px)">
-          <source src="assets/hero-bg.mp4" type="video/mp4">
-        </video>
-      </div>
+    <section class="hero hero-e" id="main">
+      <div class="hv-art"><div class="tl" id="hero-timeline"></div></div>
       <div class="hero-inner">
         <div class="hero-copy reveal">
           <p class="kicker" data-i18n="kicker">Free and open source, for Windows 10 and 11</p>
-          <h1 data-i18n-html="h1">Save the last 30 minutes <span>of any game.</span></h1>
-          <p class="lede" data-i18n="lede">ClipXP records in the background. Press Alt + C once to pick what to save, or twice to save the last 30 seconds.</p>
+          <h1 data-i18n-html="h1">Save the last minutes <span>of any game.</span></h1>
+          <div class="keep" id="hero-keep"></div>
+          <p class="lede" data-i18n="lede">ClipXP records in the background. Press Alt + C and it is saved.</p>
           <div class="ctas">
             <a class="btn" href="https://github.com/Amjz03/capture-menu/releases/latest/download/CaptureMenu-Setup.exe">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span data-i18n="download">Download for Windows</span>
             </a>
-            <a class="link" href="https://github.com/Amjz03/capture-menu"><span data-i18n="github">Source on GitHub</span> <span class="arrow" aria-hidden="true">→</span></a>
           </div>
           <p class="release" id="release" hidden><a id="release-link" href="https://github.com/Amjz03/capture-menu/releases/latest"></a></p>
           <div class="on-phone" id="on-phone">
@@ -71,7 +64,7 @@
             <p class="on-phone-status" id="copy-status" role="status" aria-live="polite"></p>
             <label class="on-phone-manual" id="manual-link" hidden><span data-i18n="phone_manual">Copy this link:</span> <input id="manual-input" type="text" readonly dir="ltr"></label>
           </div>
-          <p class="fine" data-i18n="fine">About 65 MB. No account, no ads. Setup gets FFmpeg for you.</p>
+          <p class="fine" data-i18n="fine">About 65 MB. No account, no ads.</p>
         </div>
       </div>
     </section>
@@ -215,9 +208,9 @@
     <span data-i18n="tm">PlayStation and Xbox are trademarks of their owners. ClipXP is not affiliated with Sony or Microsoft.</span>
   </footer>
 
-  <script src="pages.js?v=9"></script>
+  <script src="pages.js?v=10"></script>
 <script src="demo.js?v=53"></script>
-  <script src="app.js?v=52"></script>
+  <script src="app.js?v=53"></script>
   <script data-goatcounter="https://capturemenu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

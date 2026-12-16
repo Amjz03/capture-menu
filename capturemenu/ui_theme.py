@@ -146,32 +146,29 @@ def release_window(w: QtWidgets.QWidget):
     w.dressed = False
 
 
-# ---- look: the PS5's night blue; white is the focus colour, red only means recording
-INK = "#f4f6fb"
+# ---- look: the ClipXP brand. Canvas #06070b, white is the focus colour, red #ff3939 is the one accent
+INK = "#ffffff"
 
 
-MUTED = "rgba(236,240,250,0.76)"
+MUTED = "rgba(255,255,255,0.76)"
 
 
-FAINT = "rgba(236,240,250,0.58)"
+FAINT = "rgba(255,255,255,0.58)"
 
 
-NIGHT = (7, 10, 20)         # every surface sits on this blue-black, like the PS5's menus
+NIGHT = (6, 7, 11)         # the brand canvas: every surface sits on it
 
 
-PANEL = "rgba(24,29,44,0.92)"   # a raised card: notices, dialogs
+PANEL = "rgba(22,24,36,0.92)"   # a raised card: notices, dialogs
 
 
-DARK = "#0d1120"            # ink on a white (focused) surface
+DARK = "#090a10"            # ink on a white (focused) surface
 
 
-RED = "#ff453a"
+RED = "#ff3939"             # the brand red: recording, danger, and a switch that is on
 
 
 GREEN = "#32d74b"
-
-
-BLUE = "#2f7bf5"            # PlayStation blue: a switch that's on
 
 
 AMBER = "#ffb340"
@@ -484,9 +481,9 @@ QLabel {{ color: {INK}; background: transparent; }}
 #game {{ font-family: {DISPLAY}; font-size: 32px; font-weight: 600; }}
 #status {{ color: {INK}; font-size: 18px; background: rgba(255,255,255,26); border: 1px solid transparent; border-radius: 20px; padding: 7px 17px 7px 15px; }}
 #caption {{ color: {INK}; font-size: 21px; font-weight: 600; }}
-#focusInfo {{ color: rgba(236,240,250,0.84); font-size: 17px; }}
+#focusInfo {{ color: rgba(255,255,255,0.84); font-size: 17px; }}
 #storage {{ color: {AMBER}; font-size: 16px; }}
-QPushButton#update {{ color: {BLUE}; font-size: 15px; font-weight: 600; border: none; background: transparent; padding: 0; }}
+QPushButton#update {{ color: {RED}; font-size: 15px; font-weight: 600; border: none; background: transparent; padding: 0; }}
 QPushButton#update:hover {{ text-decoration: underline; }}
 QPushButton#back {{
     color: {INK}; font-size: 14px; font-weight: 600; border: none; border-radius: 20px;
@@ -510,7 +507,7 @@ QLabel {{ color: {INK}; background: transparent; }}
 #time {{ color: {MUTED}; font-size: 14px; font-family: "Cascadia Mono", Consolas, monospace; }}
 #stage {{ background: transparent; }}
 #videoCard {{ background: #000000; border: 1px solid rgba(255,255,255,22); border-radius: 20px; }}
-#ctlBar {{ background: rgba(24,29,44,200); border-top: 1px solid rgba(255,255,255,14);
+#ctlBar {{ background: rgba(22,24,36,200); border-top: 1px solid rgba(255,255,255,14);
            border-bottom-left-radius: 19px; border-bottom-right-radius: 19px; }}
 #footer {{ border-top: 1px solid rgba(255,255,255,16); }}
 #rule {{ background: rgba(255,255,255,40); }}
@@ -520,7 +517,7 @@ QPushButton {{
     padding: 0 20px 0 18px; min-height: 46px; font-size: 16px;
 }}
 QPushButton:hover {{ background: rgba(255,255,255,24); }}
-QPushButton:disabled {{ color: rgba(236,240,250,0.28); border-color: rgba(255,255,255,14); }}
+QPushButton:disabled {{ color: rgba(255,255,255,0.28); border-color: rgba(255,255,255,14); }}
 QPushButton#primary {{ background: {INK}; color: {DARK}; border: 4px solid {INK}; padding: 0 22px; }}
 QPushButton#primary:hover {{ background: #ffffff; border-color: #ffffff; }}
 QPushButton:focus {{ border: 2px solid {INK}; padding: 0 21px; }}
@@ -538,7 +535,7 @@ QPushButton#ctl:hover {{ background: rgba(255,255,255,24); }}
 QLineEdit {{
     color: {INK}; background: rgba(255,255,255,10); border: 1px solid rgba(255,255,255,40);
     border-radius: 14px; padding: 0 16px; min-height: 50px; font-size: 16px;
-    selection-background-color: {BLUE}; selection-color: white;    /* typing replaces what's selected */
+    selection-background-color: {RED}; selection-color: white;    /* typing replaces what's selected */
 }}
 QLineEdit:focus {{ border: 2px solid {INK}; padding: 0 15px; }}
 QLineEdit#titleEdit {{ font-family: {DISPLAY}; font-size: 30px; font-weight: 600; min-height: 54px; min-width: 520px; }}
@@ -552,14 +549,14 @@ QPushButton#metaChip {{ min-height: 32px; padding: 0 12px; border-radius: 16px; 
     color: #dfe3ec; background: rgba(255,255,255,18); border: none; }}
 QPushButton#metaChip:hover {{ background: rgba(255,255,255,18); }}
 #videoCard {{ background: #000000; border: 1px solid rgba(255,255,255,30); border-radius: 22px; }}
-#dock {{ background: rgba(16,20,31,204); border: 1px solid rgba(255,255,255,30); border-radius: 28px; }}
-#glassPanel {{ background: rgba(10,13,24,150); border: 1px solid rgba(255,255,255,36); border-radius: 32px; }}
+#dock {{ background: rgba(15,17,26,204); border: 1px solid rgba(255,255,255,30); border-radius: 28px; }}
+#glassPanel {{ background: rgba(9,10,16,150); border: 1px solid rgba(255,255,255,36); border-radius: 32px; }}
 #trimInfo {{ color: {INK}; font-size: 20px; font-weight: 600; font-family: "Cascadia Mono", Consolas, monospace; }}
 QPushButton#back {{ min-height: 46px; border-radius: 23px; font-size: 16px; }}
 QPushButton#round {{ min-width: 46px; max-width: 46px; min-height: 46px; max-height: 46px; border-radius: 23px; }}
 #hint {{ font-size: 18px; }}
 #vSub {{ font-size: 17px; }}
-#shareDialog {{ background: rgba(16,20,31,204); border: 1px solid rgba(255,255,255,36); border-radius: 32px; }}
+#shareDialog {{ background: rgba(15,17,26,204); border: 1px solid rgba(255,255,255,36); border-radius: 32px; }}
 #optionsBox {{ background: rgba(255,255,255,26); border: none; border-radius: 22px; }}
 #optLine {{ background: transparent; border: none; }}
 #optText {{ color: {INK}; font-size: 16px; font-weight: 600; }}
@@ -567,9 +564,9 @@ QPushButton#link {{ background: transparent; border: 2px solid transparent; bord
     padding: 0 12px; font-size: 17px; font-weight: 400; text-decoration: underline; color: {INK}; }}
 QPushButton#link:hover {{ background: rgba(255,255,255,18); }}
 QPushButton#link:focus {{ border: 2px solid {INK}; padding: 0 12px; }}
-#shareNote {{ color: rgba(236,240,250,0.66); font-size: 17px; }}
-#shareSub {{ color: rgba(236,240,250,0.84); font-size: 17px; }}
-#capsTitle {{ color: rgba(236,240,250,0.66); font-size: 15px; font-weight: 400; letter-spacing: 1px; padding-top: 6px; }}
+#shareNote {{ color: rgba(255,255,255,0.66); font-size: 17px; }}
+#shareSub {{ color: rgba(255,255,255,0.84); font-size: 17px; }}
+#capsTitle {{ color: rgba(255,255,255,0.66); font-size: 15px; font-weight: 400; letter-spacing: 1px; padding-top: 6px; }}
 """
 
 
@@ -645,12 +642,12 @@ QPushButton#sideTab {{ text-align: left; min-height: 48px; padding: 0 14px; bord
 QPushButton#sideTab:hover {{ background: rgba(255,255,255,14); }}
 QPushButton#sideTab[on="true"] {{ background: rgba(255,255,255,56); font-weight: 600; }}
 #panelTitle {{ color: {INK}; font-size: 19px; font-weight: 600; }}
-#statName {{ color: rgba(236,240,250,0.84); font-size: 17px; min-height: 52px; }}
+#statName {{ color: rgba(255,255,255,0.84); font-size: 17px; min-height: 52px; }}
 #statValue {{ color: {INK}; font-size: 17px; font-weight: 600; min-height: 52px; }}
 QPushButton#pcChip {{ min-height: 36px; padding: 0 12px 0 10px; border-radius: 14px; font-size: 15px; font-weight: 400;
     background: rgba(255,255,255,26); border: none; color: {INK}; }}
-QPushButton[danger="true"] {{ background: #ff6961; color: {DARK}; border: 1px solid #ff6961; }}
-QPushButton[danger="true"]:hover {{ background: #ff7b74; }}
+QPushButton[danger="true"] {{ background: #ff3939; color: {DARK}; border: 1px solid #ff3939; }}
+QPushButton[danger="true"]:hover {{ background: #ff5c5c; }}
 QScrollBar:vertical {{ background: transparent; width: 8px; margin: 0; }}
 QScrollBar::handle:vertical {{ background: rgba(255,255,255,45); border-radius: 4px; min-height: 40px; }}
 QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0; }}

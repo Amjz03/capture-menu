@@ -1475,7 +1475,7 @@ class PhonePanel(QtWidgets.QWidget):
         outer = QtWidgets.QVBoxLayout(self)
         outer.setAlignment(Qt.AlignCenter)
         self.card = QtWidgets.QFrame(objectName="phoneCard")
-        self.card.setStyleSheet("#phoneCard { background: rgba(20,24,36,235); border-radius: 30px; border: 1px solid rgba(255,255,255,26); }"   # the Share window's look
+        self.card.setStyleSheet("#phoneCard { background: rgba(18,20,30,235); border-radius: 30px; border: 1px solid rgba(255,255,255,26); }"   # the Share window's look
                                 "QLabel { background: transparent; }")
         outer.addWidget(self.card)
         lay = QtWidgets.QVBoxLayout(self.card)
@@ -1567,7 +1567,7 @@ class PhonePanel(QtWidgets.QWidget):
             self._blur = small.scaled(280, 280, Qt.IgnoreAspectRatio, Qt.SmoothTransformation)
         pm = QtGui.QPixmap(self._blur)
         p = QtGui.QPainter(pm)
-        p.fillRect(pm.rect(), QtGui.QColor(11, 13, 18, 150))            # darker, so the number stands out
+        p.fillRect(pm.rect(), QtGui.QColor(9, 10, 16, 150))            # darker, so the number stands out
         p.setRenderHint(QtGui.QPainter.TextAntialiasing)
         p.setFont(ui_theme.font(60, QtGui.QFont.Bold))
         p.setPen(QtGui.QColor(ui_theme.INK))
