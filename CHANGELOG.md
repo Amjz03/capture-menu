@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.55 · 2026-12-16
+
+- **ClipXP's icon is next to the clock again after updating from Capture Menu:** Windows treats ClipXP.exe as a new program and hid its icon behind the ^ arrow.
+
 ## 0.0.54 · 2026-12-16
 
 - **Nothing of Capture Menu is left after updating:** Setup also clears its temp files and its old tray-icon entries, and its old folder if that couldn't be renamed.

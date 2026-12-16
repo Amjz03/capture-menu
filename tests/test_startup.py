@@ -14,3 +14,24 @@ assert "unhandled error" in after and "ZeroDivisionError" in after, after
 if not runtime.IS_WINDOWS:   # on Windows this would start the real OBS
     assert obs_client.find_obs_exe() is None and obs_client.start_obs() is False
 print("boot PASS")
+
+# the tray icon is shown next to the clock once per program name: 0.0.51 saved True for CaptureMenu.exe
+from unittest.mock import patch, MagicMock
+from clipxp import preferences, windows
+if runtime.IS_WINDOWS:
+    import winreg
+    state = {"tray_promoted": True}
+    root = MagicMock(); root.__enter__.return_value = root
+    entry = MagicMock(); entry.__enter__.return_value = entry
+    exe = Path(sys.executable).name
+    with patch.object(preferences, "load_state", lambda: state), \
+            patch.object(preferences, "update_state", lambda f: f(state)), \
+            patch.object(winreg, "OpenKey", side_effect=[root, entry, root, entry]), \
+            patch.object(winreg, "QueryInfoKey", return_value=(1,)), patch.object(winreg, "EnumKey", return_value="k"), \
+            patch.object(winreg, "QueryValueEx", return_value=(rf"C:\x\{exe}", 1)), \
+            patch.object(winreg, "SetValueEx") as promoted:
+        windows.promote_tray_icon()
+        assert promoted.call_count == 1 and state["tray_promoted"] == exe.lower(), state
+        windows.promote_tray_icon()                      # done for this name: the player's later choice stays
+        assert promoted.call_count == 1
+    print("tray icon per program name PASS")

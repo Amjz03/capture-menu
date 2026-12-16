@@ -560,10 +560,11 @@ def restart_app() -> bool:
 def promote_tray_icon():
     """Windows 11 hides new tray icons behind the ^ arrow. Show ours next to the clock, once:
     if the player hides it again later, that choice is kept."""
-    if not runtime.IS_WINDOWS or preferences.load_state().get("tray_promoted"):
+    exe = Path(sys.executable).name.lower()
+    # once per program name: up to 0.0.51 it was CaptureMenu.exe (saved as True), and ClipXP.exe is new to Windows
+    if not runtime.IS_WINDOWS or preferences.load_state().get("tray_promoted") == exe:
         return
     import winreg
-    exe = Path(sys.executable).name.lower()
     try:
         root = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Control Panel\NotifyIconSettings")
     except OSError:
@@ -581,4 +582,4 @@ def promote_tray_icon():
             except OSError:
                 continue
     if found:
-        preferences.update_state(lambda s: s.update(tray_promoted=True))
+        preferences.update_state(lambda s: s.update(tray_promoted=exe))
