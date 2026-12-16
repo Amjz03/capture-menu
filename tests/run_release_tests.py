@@ -84,7 +84,7 @@ def main():
     for name in selected:
         # a helper a test started (PowerShell asking for the graphics card) can still hold a file in the folder
         # for a moment after the test ended: it's deleted below once let go, and named if it never is
-        with tempfile.TemporaryDirectory(prefix="CaptureMenu-tests-", ignore_cleanup_errors=True) as folder:
+        with tempfile.TemporaryDirectory(prefix="ClipXP-tests-", ignore_cleanup_errors=True) as folder:
             root = Path(folder)
             for filename in ("capture_menu.py", "VERSION"):
                 shutil.copy2(REPO / filename, root / filename)

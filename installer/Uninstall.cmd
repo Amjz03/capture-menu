@@ -1,5 +1,5 @@
 @echo off
-rem Removes Capture Menu: stops it, deletes its shortcuts and its folder.
+rem Removes ClipXP: stops it, deletes its shortcuts and its folder.
 rem Your captures (Videos\Clips), OBS and FFmpeg are kept.
 cd /d "%TEMP%"
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0uninstall.ps1"

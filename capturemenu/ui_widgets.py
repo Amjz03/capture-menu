@@ -5,7 +5,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from PySide6.QtCore import Qt
 from pathlib import Path
 
-from . import input_devices, language, media, ui_theme
+from . import input_devices, language, media, ui_theme, version
 
 
 class HintBar(QtWidgets.QWidget):
@@ -1167,7 +1167,7 @@ class Timeline(QtWidgets.QWidget):
 def confirm(text: str, yes: str, no: str) -> bool:
     """A question with two answers, in the app's colours and language; `no` is the one Enter picks."""
     box = QtWidgets.QMessageBox()
-    box.setWindowTitle("Capture Menu")
+    box.setWindowTitle(version.APP_NAME)
     box.setWindowIcon(ui_theme.tray_icon())
     box.setText(text)
     yes_btn = box.addButton(yes, QtWidgets.QMessageBox.AcceptRole)

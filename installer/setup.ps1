@@ -1,13 +1,13 @@
-# Capture Menu one-click setup: installs what it needs, copies the app to a fixed folder,
+# ClipXP one-click setup: installs what it needs, copies the app to a fixed folder,
 # connects OBS, adds shortcuts, starts it, then checks that everything is ready.
 # Running it again updates an existing install and keeps its settings.
-param([string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Programs\CaptureMenu"))
+param([string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Programs\ClipXP"))
 
 $ErrorActionPreference = "Continue"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 # The release zip has everything side by side; in the repo this script sits in installer\
 $appSource = $here
-if (-not (Test-Path (Join-Path $here "capture_menu.py")) -and -not (Test-Path (Join-Path $here "CaptureMenu.exe")) -and
+if (-not (Test-Path (Join-Path $here "capture_menu.py")) -and -not (Test-Path (Join-Path $here "ClipXP.exe")) -and
     (Test-Path (Join-Path $here "..\capture_menu.py"))) {
     $appSource = (Resolve-Path (Join-Path $here "..")).Path
 }
@@ -60,7 +60,7 @@ function Find-Python {
     return $null
 }
 
-# Same places Capture Menu itself looks
+# Same places ClipXP itself looks
 function Find-FFmpeg {
     $local = Join-Path $InstallDir "ffmpeg.exe"
     if (Test-Path $local) { return $local }
@@ -75,13 +75,13 @@ function Find-FFmpeg {
     return $null
 }
 
-# Capture Menu runs its own OBS: the official portable zip, checked against its published SHA-256, in a
+# ClipXP runs its own OBS: the official portable zip, checked against its published SHA-256, in a
 # folder of its own. The player's own OBS (if they have one) is never touched.
 # Not 33.0.1: its MP4 output splits only when a keyframe lands within 1 ms of the split time, so the
 # last minutes grow into one file that's never split. Check a newer one splits before moving to it.
 $ObsVersion = "32.2.2"
 $ObsSha256 = "4d6e40e3ab155f56b30de517380566a206d74b63cdf5ad49aa596924768f97e1"
-$ObsDir = Join-Path $env:LOCALAPPDATA "CaptureMenu\OBS"
+$ObsDir = Join-Path $env:LOCALAPPDATA "ClipXP\OBS"
 $ObsExe = Join-Path $ObsDir "bin\64bit\obs64.exe"
 $ObsConfig = Join-Path $ObsDir "config\obs-studio"
 
@@ -104,8 +104,8 @@ function Install-OurObs {
         Write-Host "   OBS Studio $ObsVersion already in place"
         return
     }
-    Write-Host "   OBS Studio $ObsVersion for Capture Menu (about 190 MB) ..." -NoNewline
-    $zip = Join-Path $env:TEMP "CaptureMenu-OBS-$ObsVersion.zip"
+    Write-Host "   OBS Studio $ObsVersion for ClipXP (about 190 MB) ..." -NoNewline
+    $zip = Join-Path $env:TEMP "ClipXP-OBS-$ObsVersion.zip"
     $new = "$ObsDir.new"
     $old = "$ObsDir.old"
     try {
@@ -133,33 +133,53 @@ function Install-OurObs {
     }
 }
 
-function Stop-CaptureMenu {
+function Stop-ClipXP {
     # stopped on purpose: the watch task (every 3 minutes) mustn't start it again mid-install
-    Remove-Item "$env:LOCALAPPDATA\CaptureMenu\alive" -Force -ErrorAction SilentlyContinue
+    Remove-Item "$env:LOCALAPPDATA\ClipXP\alive", "$env:LOCALAPPDATA\CaptureMenu\alive" -Force -ErrorAction SilentlyContinue
     Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -eq "CaptureMenu.exe" -or
+        Where-Object { $_.Name -in "ClipXP.exe", "CaptureMenu.exe" -or
                        ($_.Name -like "python*.exe" -and $_.CommandLine -like "*capture_menu.py*") } |
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
 }
 
 Write-Host ""
-Write-Host "  Capture Menu setup" -ForegroundColor White
+Write-Host "  ClipXP setup" -ForegroundColor White
 Write-Host "  This takes a few minutes the first time. Leave this window open." -ForegroundColor Gray
 
+# 0.0.51 and older were Capture Menu: their folders are renamed once, with the app (and its OBS) stopped.
+# Whatever can't be renamed yet (open in another window) is used where it is, and tried again next time.
+$oldInstall = Join-Path $env:LOCALAPPDATA "Programs\CaptureMenu"
+if (-not $PSBoundParameters.ContainsKey("InstallDir") -and (Test-Path $oldInstall) -and -not (Test-Path $InstallDir)) {
+    Stop-ClipXP
+    try { Rename-Item $oldInstall $InstallDir -ErrorAction Stop } catch { $InstallDir = $oldInstall }
+}
+$oldData = Join-Path $env:LOCALAPPDATA "CaptureMenu"
+if ((Test-Path $oldData) -and -not (Test-Path (Join-Path $env:LOCALAPPDATA "ClipXP"))) {
+    Stop-ClipXP
+    Get-CimInstance Win32_Process -Filter "Name = 'obs64.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.ExecutablePath -like "$oldData\*" } | ForEach-Object {
+            taskkill /PID $_.ProcessId *> $null
+            Wait-Process -Id $_.ProcessId -Timeout 20 -ErrorAction SilentlyContinue
+            Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
+        }
+    try { Rename-Item $oldData "ClipXP" -ErrorAction Stop }
+    catch { $ObsDir = Join-Path $oldData "OBS"; $ObsExe = Join-Path $ObsDir "bin\64bit\obs64.exe"; $ObsConfig = Join-Path $ObsDir "config\obs-studio" }
+}
+
 New-Item -ItemType Directory -Force $InstallDir | Out-Null
-Start-Transcript -Path (Join-Path $InstallDir "setup.log") -Force | Out-Null   # CaptureMenu-Setup.exe shows it if something's off
+Start-Transcript -Path (Join-Path $InstallDir "setup.log") -Force | Out-Null   # ClipXP-Setup.exe shows it if something's off
 
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
     Fail "winget isn't available. Install 'App Installer' from the Microsoft Store, then run Setup again."
 }
 
 # ---------------------------------------------------------------- 1. copy the app
-Step "Copying Capture Menu to $InstallDir"
+Step "Copying ClipXP to $InstallDir"
 $sameDir = $appSource.TrimEnd('\') -ieq [IO.Path]::GetFullPath($InstallDir).TrimEnd('\')
 if ($sameDir) {
     Ok "Already in place"
 } else {
-    Stop-CaptureMenu   # an older copy may be running from there
+    Stop-ClipXP   # an older copy may be running from there
     New-Item -ItemType Directory -Force $InstallDir | Out-Null
     $keepConfig = Test-Path (Join-Path $InstallDir "config.json")
     $skip = @(".git", ".github", ".gitignore", "tests", "tools", "docs", "installer", "dist", "build", "Output",
@@ -177,20 +197,20 @@ Get-ChildItem $InstallDir -Recurse -File | Unblock-File -ErrorAction SilentlyCon
 
 # ---------------------------------------------------------------- 2. programs
 Step "Installing Python, OBS Studio and FFmpeg (skips what you already have)"
-$exe = Join-Path $InstallDir "CaptureMenu.exe"
+$exe = Join-Path $InstallDir "ClipXP.exe"
 $frozen = Test-Path $exe
 if ($frozen) {
-    Write-Host "   Python not needed (standalone CaptureMenu.exe)"
+    Write-Host "   Python not needed (standalone ClipXP.exe)"
 } elseif (Find-Python) {
     Write-Host "   Python already installed"
 } else {
     Install-Package "Python.Python.3.12" "Python 3.12"
 }
-Stop-CaptureMenu   # it would start our OBS again while it's being replaced
+Stop-ClipXP   # it would start our OBS again while it's being replaced
 if ($frozen) {
-    # CaptureMenu.exe records with OBS's engine, which comes with it. An OBS Studio an older version
-    # downloaded stays for now (Capture Menu closes it): set "engine": "obs" in config.json to use it again.
-    Write-Host "   OBS Studio not needed (its engine comes with Capture Menu)"
+    # ClipXP.exe records with OBS's engine, which comes with it. An OBS Studio an older version
+    # downloaded stays for now (ClipXP closes it): set "engine": "obs" in config.json to use it again.
+    Write-Host "   OBS Studio not needed (its engine comes with ClipXP)"
     Stop-OurObs
 } else {
     Install-OurObs
@@ -199,7 +219,7 @@ if (Find-FFmpeg) { Write-Host "   FFmpeg already installed" } else { Install-Pac
 Refresh-Path   # pick up the new PATH entries without reopening the window
 
 # ---------------------------------------------------------------- 3. python libraries
-Step "Installing Capture Menu's Python libraries"
+Step "Installing ClipXP's Python libraries"
 $python = $null
 if ($frozen) {
     Ok "Not needed"
@@ -212,9 +232,9 @@ if ($frozen) {
 }
 
 # ---------------------------------------------------------------- 4. OBS websocket
-Step "Connecting Capture Menu's OBS"
+Step "Connecting ClipXP's OBS"
 if ($frozen) {
-    Ok "Not needed: Capture Menu records with OBS's engine itself"
+    Ok "Not needed: ClipXP records with OBS's engine itself"
 } else {
 Stop-OurObs   # OBS rewrites its settings when it exits
 $wsDir = Join-Path $ObsConfig "plugin_config\obs-websocket"
@@ -233,7 +253,7 @@ foreach ($kv in @{ server_enabled = $true; auth_required = $true; server_passwor
 }
 [IO.File]::WriteAllText($wsFile, ($ws | ConvertTo-Json), $utf8)
 
-# OBS opens its Auto-Configuration Wizard on the very first start. Capture Menu sets OBS up
+# OBS opens its Auto-Configuration Wizard on the very first start. ClipXP sets OBS up
 # itself, so mark that first start as done and OBS stays quietly in the tray. FirstRun=true means
 # "it has run" (OBS writes it after its first start); false is what opens the wizard.
 function Set-IniValue($file, $section, $key, $value) {
@@ -271,9 +291,9 @@ Ok "WebSocket on, password saved to config.json"
 }
 
 # ---------------------------------------------------------------- 5. shortcuts
-Step "Adding Capture Menu to the Start menu and Windows startup"
-# Shortcuts start Python (or CaptureMenu.exe) directly: nothing in between that can be blocked
-# or missing at sign-in. Capture Menu starts OBS itself when it isn't running.
+Step "Adding ClipXP to the Start menu and Windows startup"
+# Shortcuts start Python (or ClipXP.exe) directly: nothing in between that can be blocked
+# or missing at sign-in. ClipXP starts OBS itself when it isn't running.
 if ($frozen) {
     $target = $exe; $arguments = ""
 } else {
@@ -282,11 +302,11 @@ if ($frozen) {
 }
 if (-not (Test-Path $target)) { Fail "Couldn't find $target" }
 $shell = New-Object -ComObject WScript.Shell
-$s = $shell.CreateShortcut((Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Capture Menu.lnk"))
+$s = $shell.CreateShortcut((Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\ClipXP.lnk"))
 $s.TargetPath = $target
 $s.Arguments = $arguments
 $s.WorkingDirectory = $InstallDir
-$s.Description = "Capture Menu"
+$s.Description = "ClipXP"
 $s.Save()
 # Start with Windows through a Task Scheduler task that runs the moment you sign in: the Startup
 # folder and the Run list wait half a minute or more and Windows sometimes skips them. The Run
@@ -295,31 +315,36 @@ $me = "$env:USERDOMAIN\$env:USERNAME"
 try {
     $action = if ($arguments) { New-ScheduledTaskAction -Execute $target -Argument $arguments -WorkingDirectory $InstallDir }
               else { New-ScheduledTaskAction -Execute $target -WorkingDirectory $InstallDir }
-    Register-ScheduledTask -TaskName "Capture Menu ($env:USERNAME)" -Force -ErrorAction Stop `
-        -Description "Starts Capture Menu when you sign in" -Action $action `
+    Register-ScheduledTask -TaskName "ClipXP ($env:USERNAME)" -Force -ErrorAction Stop `
+        -Description "Starts ClipXP when you sign in" -Action $action `
         -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $me) `
         -Principal (New-ScheduledTaskPrincipal -UserId $me -LogonType Interactive -RunLevel Limited) `
         -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
                    -ExecutionTimeLimit ([TimeSpan]::Zero) -Priority 5 -MultipleInstances IgnoreNew) | Out-Null
 } catch {
-    Warn "Couldn't add the sign-in task, so Capture Menu starts a little later after sign-in"
+    Warn "Couldn't add the sign-in task, so ClipXP starts a little later after sign-in"
 }
 $run = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
 if (-not (Test-Path $run)) { New-Item -Path $run -Force | Out-Null }
-Set-ItemProperty -Path $run -Name "Capture Menu" -Value ("`"$target`" $arguments").Trim()
+Set-ItemProperty -Path $run -Name "ClipXP" -Value ("`"$target`" $arguments").Trim()
 Remove-Item (Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Startup\Capture Menu.lnk") -Force -ErrorAction SilentlyContinue
+# the names up to 0.0.51
+Remove-Item (Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Capture Menu.lnk") -Force -ErrorAction SilentlyContinue
+Remove-ItemProperty -Path $run -Name "Capture Menu" -ErrorAction SilentlyContinue
+Unregister-ScheduledTask -TaskName "Capture Menu ($env:USERNAME)" -Confirm:$false -ErrorAction SilentlyContinue
+Unregister-ScheduledTask -TaskName "Capture Menu watch ($env:USERNAME)" -Confirm:$false -ErrorAction SilentlyContinue
 # Windows keeps a per-app "allowed to start" switch (Task Manager > Startup apps); make sure it's on
 foreach ($approved in @("HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run",
                         "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder")) {
     if (Test-Path $approved) {
-        Remove-ItemProperty -Path $approved -Name "Capture Menu", "Capture Menu.lnk" -ErrorAction SilentlyContinue
+        Remove-ItemProperty -Path $approved -Name "ClipXP", "ClipXP.lnk", "Capture Menu", "Capture Menu.lnk" -ErrorAction SilentlyContinue
     }
 }
 Ok "Start menu + starts with Windows"
 
 # ---------------------------------------------------------------- 6. start
-Step "Starting Capture Menu"
-Stop-CaptureMenu
+Step "Starting ClipXP"
+Stop-ClipXP
 if ($arguments) { Start-Process -FilePath $target -ArgumentList $arguments -WorkingDirectory $InstallDir }
 else { Start-Process -FilePath $target -WorkingDirectory $InstallDir }
 Start-Sleep -Seconds 5
@@ -327,25 +352,25 @@ Start-Sleep -Seconds 5
 # ---------------------------------------------------------------- 7. check
 Step "Checking everything"
 $problems = 0
-if ($frozen) { Ok "Capture Menu (standalone .exe)" }
+if ($frozen) { Ok "ClipXP (standalone .exe)" }
 else {
     & $python -c "import sys; sys.path.insert(0, sys.argv[1]); import PySide6, obsws_python, sdl2, capturemenu.app" $InstallDir 2>$null
     if ($LASTEXITCODE -eq 0) { Ok "Python libraries" } else { Warn "Python libraries didn't load. Run Setup again."; $problems++ }
 }
 if ($frozen) {
-    if (Test-Path (Join-Path $InstallDir "obs\bin\64bit\obs.dll")) { Ok "OBS's engine (comes with Capture Menu)" }
+    if (Test-Path (Join-Path $InstallDir "obs\bin\64bit\obs.dll")) { Ok "OBS's engine (comes with ClipXP)" }
     else { Warn "OBS's engine is missing from $InstallDir. Run Setup again."; $problems++ }
-} elseif (Test-Path $ObsExe) { Ok "OBS Studio (Capture Menu's own copy)" } else { Warn "Capture Menu's OBS didn't download. Check the internet connection and run Setup again."; $problems++ }
+} elseif (Test-Path $ObsExe) { Ok "OBS Studio (ClipXP's own copy)" } else { Warn "ClipXP's OBS didn't download. Check the internet connection and run Setup again."; $problems++ }
 if (Find-FFmpeg) { Ok "FFmpeg (saving, trimming and sharing clips)" } else { Warn "FFmpeg isn't installed, so clips can't be saved. Run Setup again."; $problems++ }
 $running = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue |
-           Where-Object { $_.Name -eq "CaptureMenu.exe" -or ($_.Name -like "python*.exe" -and $_.CommandLine -like "*capture_menu.py*") }
-if ($running) { Ok "Capture Menu is running (icon next to the clock)" }
-else { Warn "Capture Menu didn't start. Look at capture_menu.log in $InstallDir"; $problems++ }
+           Where-Object { $_.Name -eq "ClipXP.exe" -or ($_.Name -like "python*.exe" -and $_.CommandLine -like "*capture_menu.py*") }
+if ($running) { Ok "ClipXP is running (icon next to the clock)" }
+else { Warn "ClipXP didn't start. Look at clipxp.log in $InstallDir"; $problems++ }
 
 Write-Host ""
 if ($problems -eq 0) {
     Write-Host "  All set! Press Alt + C (or Create on your controller) while playing." -ForegroundColor Green
-    if (-not $frozen) { Write-Host "  The first time, Capture Menu sets up OBS for your PC and restarts it once." }
+    if (-not $frozen) { Write-Host "  The first time, ClipXP sets up OBS for your PC and restarts it once." }
 } else {
     Write-Host "  Almost there: fix the item(s) marked !! above, then run Setup again." -ForegroundColor Yellow
 }

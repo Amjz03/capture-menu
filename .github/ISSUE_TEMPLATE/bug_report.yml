@@ -21,7 +21,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Capture Menu version
+      label: ClipXP version
       description: Settings → General → Updates shows it.
       placeholder: "0.0.32"
     validations:
@@ -52,6 +52,6 @@ body:
     attributes:
       label: Logs
       description: |
-        Drag `capture_menu.log`, and `crash.log` or `setup.log` if you have them, into this box.
-        They're in `%LOCALAPPDATA%\Programs\CaptureMenu` (paste that into the File Explorer address bar).
+        Drag `clipxp.log`, and `crash.log` or `setup.log` if you have them, into this box.
+        They're in `%LOCALAPPDATA%\Programs\ClipXP` (paste that into the File Explorer address bar).
         They hold your game names and folder paths; nothing else personal.

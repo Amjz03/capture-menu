@@ -26,6 +26,7 @@ for f in ("SegUIVar.ttf", "segoeui.ttf", "seguisb.ttf", "segoeuib.ttf"):   # off
 sys.path.insert(0, str(Path(__file__).resolve().parent)); from scene import draw_scene, game_name
 preferences.STATE_PATH = Path(tempfile.mkdtemp()) / "state.json"
 W, H = 1920, 960                    # 2:1, so it also works as GitHub's social preview
+WM_X, WM_Y, WM_H, TAG_X = 44, 34, 124, 74   # the wordmark (its art has room around it) and the line under it
 GAME = game_name("Neon Highway")
 # (mockup game, palette, seed, where the picture's subject is (0..1 across, down), zoom)
 PANELS = [("Frostfall", "snow", 2, 0.55, 0.5, 1.0), ("Neon Highway", "dusk", 7, 0.45, 0.5, 1.0)]
@@ -78,11 +79,10 @@ shade = QtGui.QLinearGradient(0, 0, 0, H)
 for at, alpha in ((0, 240), (0.14, 200), (0.3, 60), (0.42, 0), (0.6, 60), (1, 235)):
     shade.setColorAt(at, QtGui.QColor(*ui_theme.NIGHT, alpha))
 p.fillRect(img.rect(), shade)
-p.drawImage(QRectF(72, 56, 92, 92), QtGui.QImage(str(Path(sys.argv[1]) / "docs" / "icon.png")))
-p.setPen(QtGui.QColor(ui_theme.INK)); p.setFont(ui_theme.font(72, QtGui.QFont.Bold, display=True))
-p.drawText(QRectF(188, 44, 1000, 90), Qt.AlignLeft | Qt.AlignVCenter, "Capture Menu")
+from PySide6 import QtSvg   # the ClipXP wordmark as drawn, never retyped
+QtSvg.QSvgRenderer(str(Path(sys.argv[1]) / "assets" / "brand" / "ClipXP.svg")).render(p, QRectF(WM_X, WM_Y, WM_H * 2180 / 510, WM_H))
 p.setPen(QtGui.QColor(255, 255, 255, 200)); p.setFont(ui_theme.font(30, QtGui.QFont.Normal, display=True))
-p.drawText(QRectF(190, 128, 1200, 44), Qt.AlignLeft | Qt.AlignVCenter, "The PS5 Create button, on your PC")
+p.drawText(QRectF(TAG_X, WM_Y + WM_H, 1200, 44), Qt.AlignLeft | Qt.AlignVCenter, "The PS5 Create button, on your PC")
 p.drawPixmap(W - toast.width() - 48, 52, toast)
 p.drawPixmap(0, H - BH, bar)
 p.end()

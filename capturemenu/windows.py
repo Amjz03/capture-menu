@@ -232,7 +232,7 @@ _ui_screen: QtGui.QScreen | None = None
 
 
 def ui_screen(fresh: bool = False) -> QtGui.QScreen:
-    """The screen Capture Menu's pages open on. It's picked (the game's screen) when the app is opened
+    """The screen ClipXP's pages open on. It's picked (the game's screen) when the app is opened
     from outside: the Create button, the hotkey, the tray, a notice. Every page reached from there
     (Settings, the gallery, the viewer, and Back) stays on it. Picking it again on each page followed
     whatever window was in front once the last page had closed, often one on another monitor."""
@@ -407,12 +407,13 @@ def launch_outside(cmd: list[str] | str, cwd: str | None = None, flags: int = 0)
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
 
-RUN_NAME = "Capture Menu"
+RUN_NAME = "ClipXP"
+OLD_NAME = "Capture Menu"   # the Run entry and task names up to 0.0.51: moved to the new names
 
 
 def logon_task_name() -> str:
     """One task per Windows user (task names are shared by everyone on the PC)."""
-    return f"Capture Menu ({os.environ.get('USERNAME', 'user')})"
+    return f"ClipXP ({os.environ.get('USERNAME', 'user')})"
 
 
 def set_logon_task(on: bool):
@@ -421,19 +422,22 @@ def set_logon_task(on: bool):
         subprocess.run(["schtasks", "/Delete", "/TN", logon_task_name(), "/F"], capture_output=True,
                        creationflags=0x08000000)
         return
-    _create_task(logon_task_name(), "Starts Capture Menu when you sign in",
+    _create_task(logon_task_name(), "Starts ClipXP when you sign in",
                  "<LogonTrigger><Enabled>true</Enabled><UserId>{user}</UserId></LogonTrigger>")
 
 
 def watch_task_name() -> str:
-    return f"Capture Menu watch ({os.environ.get('USERNAME', 'user')})"
+    return f"ClipXP watch ({os.environ.get('USERNAME', 'user')})"
 
 
 def set_watch_task():
-    """Every 3 minutes: Capture Menu again if it closed without Quit (see runtime.ALIVE). Only
-    the installed CaptureMenu.exe, like the sign-in task."""
+    """Every 3 minutes: ClipXP again if it closed without Quit (see runtime.ALIVE). Only
+    the installed ClipXP.exe, like the sign-in task."""
     if runtime.IS_WINDOWS and runtime.FROZEN:
-        _create_task(watch_task_name(), "Starts Capture Menu again if it closed without Quit",
+        user = os.environ.get('USERNAME', 'user')
+        for old in (f"{OLD_NAME} ({user})", f"{OLD_NAME} watch ({user})"):   # 0.0.51's, pointing at CaptureMenu.exe
+            subprocess.run(["schtasks", "/Delete", "/TN", old, "/F"], capture_output=True, creationflags=0x08000000)
+        _create_task(watch_task_name(), "Starts ClipXP again if it closed without Quit",
                      "<TimeTrigger><Repetition><Interval>PT3M</Interval><StopAtDurationEnd>false</StopAtDurationEnd>"
                      "</Repetition><StartBoundary>2026-01-01T00:00:00</StartBoundary><Enabled>true</Enabled></TimeTrigger>",
                      "--watch")
@@ -484,13 +488,7 @@ def start_command() -> str:
 def starts_with_windows() -> bool:
     if not runtime.IS_WINDOWS:
         return False
-    import winreg
-    try:
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
-            winreg.QueryValueEx(key, RUN_NAME)
-        return True
-    except OSError:
-        return startup_shortcut().exists()
+    return bool(registered_command()) or startup_shortcut().exists()
 
 
 def set_start_with_windows(on: bool):
@@ -502,6 +500,10 @@ def set_start_with_windows(on: bool):
     set_logon_task(on)
     try:
         with winreg.CreateKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
+            try:
+                winreg.DeleteValue(key, OLD_NAME)
+            except FileNotFoundError:
+                pass
             if on:
                 winreg.SetValueEx(key, RUN_NAME, 0, winreg.REG_SZ, start_command())
             else:
@@ -516,7 +518,7 @@ def set_start_with_windows(on: bool):
 def update_start_with_windows():
     """At start: moves older setups (a Startup shortcut, a Run entry alone) to the sign-in task,
     and keeps the path current."""
-    # only the installed CaptureMenu.exe: a copy run from source (a test, a developer) must not point
+    # only the installed ClipXP.exe: a copy run from source (a test, a developer) must not point
     # Windows at itself. The Python version gets this from Setup.cmd, which updates run again.
     if runtime.IS_WINDOWS and runtime.FROZEN and starts_with_windows():
         # another copy that still exists keeps it: running a copy from Downloads or a test build must
@@ -532,9 +534,14 @@ def registered_command() -> str:
     import winreg
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
-            return str(winreg.QueryValueEx(key, RUN_NAME)[0])
+            for name in (RUN_NAME, OLD_NAME):
+                try:
+                    return str(winreg.QueryValueEx(key, name)[0])
+                except FileNotFoundError:
+                    pass
     except OSError:
-        return ""
+        pass
+    return ""
 
 
 def restart_app() -> bool:

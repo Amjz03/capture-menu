@@ -9,4 +9,4 @@ end = time.time() + 2
 while time.time() < end: app.processEvents(); time.sleep(0.05)
 alive = [t for t in threading.enumerate() if t.daemon and t.is_alive()]
 print("reader thread alive:", bool(alive))
-print(open(runtime.APP_DIR / "capture_menu.log").read()[-400:] or "(no log entries)")
+print(open(runtime.APP_DIR / "clipxp.log").read()[-400:] or "(no log entries)")

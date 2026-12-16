@@ -137,7 +137,8 @@ said = []
 ctl.toast.connect(lambda t, k: said.append(t))
 s.restart = lambda: False
 s._restart(); app.processEvents()
-assert said and "restart Capture Menu" in said[-1], said
+from capturemenu import version
+assert said and f"restart {version.APP_NAME}" in said[-1], said
 toast, clicked = ui_notices.Toast(), []
 toast.show_update("9.9.9", lambda: clicked.append(True))
 toast.mousePressEvent(None)

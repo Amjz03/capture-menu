@@ -7,8 +7,8 @@ if not runtime.IS_WINDOWS:
 import winreg
 # a throwaway key, task and APPDATA, so the real Run list, tasks and Startup folder are never touched
 windows.RUN_KEY = r"Software\CaptureMenuTest\Run"
-runtime.FROZEN = True    # act like the installed CaptureMenu.exe (a source copy leaves Windows alone)
-windows.logon_task_name = lambda: "Capture Menu test (delete me)"
+runtime.FROZEN = True    # act like the installed ClipXP.exe (a source copy leaves Windows alone)
+windows.logon_task_name = lambda: "ClipXP test (delete me)"
 os.environ["APPDATA"] = tempfile.mkdtemp()
 def run_value():
     try:
@@ -39,7 +39,7 @@ try:
         winreg.SetValueEx(key, windows.RUN_NAME, 0, winreg.REG_SZ, f'"{os.environ["WINDIR"]}\\notepad.exe"')
     windows.update_start_with_windows()
     assert run_value().endswith('notepad.exe"') and task_xml() == xml, "an existing other copy is left alone"
-    gone = Path(tempfile.mkdtemp()) / "CaptureMenu.exe"
+    gone = Path(tempfile.mkdtemp()) / "ClipXP.exe"
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, windows.RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
         winreg.SetValueEx(key, windows.RUN_NAME, 0, winreg.REG_SZ, f'"{gone}"')
     windows.update_start_with_windows()

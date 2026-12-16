@@ -1,7 +1,7 @@
 """Saving can't lose what was saved: one Stop at a time, a name nothing else has, no pruning while a save joins,
 a failed join removes only its own file, state changes at once all stay, a write that breaks leaves the old
 file, an OBS that can't say whether it streams isn't restarted, and a screenshot that never came isn't "saved"."""
-import sys, threading, time, tempfile, json
+import os, sys, threading, time, tempfile, json
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0, sys.argv[1])
@@ -235,8 +235,8 @@ with patch.object(preferences, "CONFIG_PATH", cfg_file):
     assert preferences.load_config()["controller_button"] == "create"
 print("combo on one controller PASS")
 
-# ---- the clips folder is "Capture Menu Clips" for everyone: the old Videos\Clips moves over, favorites and all
-home = tmp / "home"; old = home / "Videos" / "Clips"; new = home / "Videos" / "Capture Menu Clips"
+# ---- the clips folder is "ClipXP Clips" for everyone: the old Videos\Clips moves over, favorites and all
+home = tmp / "home"; old = home / "Videos" / "Clips"; new = home / "Videos" / "ClipXP Clips"
 (old / "Elden Ring").mkdir(parents=True); (old / "Elden Ring" / "Clip_a.mp4").write_bytes(b"a")
 (old / ".thumbs").mkdir(); (old / ".thumbs" / "t.jpg").write_bytes(b"t")
 written_cfg = tmp / "old_config.json"; written_cfg.write_text(json.dumps({"clips_dir": str(old)}), encoding="utf-8")
@@ -254,4 +254,18 @@ preferences.move_old_clips(new, old)
 assert (new / "Elden Ring" / "Clip_b.mp4").read_bytes() == b"b" and (new / "Desktop" / "Screenshot_x.png").exists()
 assert (new / "Elden Ring" / "Clip_a.mp4").read_bytes() == b"a" and (old / "Elden Ring" / "Clip_a.mp4").read_bytes() == b"other a",     "a name in both stays where it is"
 preferences.move_old_clips(new, tmp / "nowhere")                  # no old folder: nothing happens
+# 0.0.52: Capture Menu Clips, written in config.json or not, becomes ClipXP Clips the same way
+renamed = home / "Videos" / "Capture Menu Clips"; (renamed / "Game").mkdir(parents=True); (renamed / "Game" / "Clip_c.mp4").write_bytes(b"c")
+written_cfg.write_text(json.dumps({"clips_dir": str(renamed)}), encoding="utf-8")
+with patch.object(preferences, "CONFIG_PATH", written_cfg), patch.object(preferences, "RENAMED_CLIPS_DIR", renamed), \
+        patch.dict(preferences.DEFAULTS, clips_dir=str(new)):
+    assert Path(preferences.load_config()["clips_dir"]) == new
+preferences.move_old_clips(new, renamed)
+assert not renamed.exists() and (new / "Game" / "Clip_c.mp4").read_bytes() == b"c"
+# the data folder: the old one until Setup renames it, then the new one
+from capturemenu import runtime
+with patch.dict(os.environ, LOCALAPPDATA=str(tmp / "lad")):
+    (tmp / "lad" / "CaptureMenu").mkdir(parents=True); assert runtime.data_dir() == tmp / "lad" / "CaptureMenu"
+    (tmp / "lad" / "CaptureMenu").rename(tmp / "lad" / "ClipXP"); assert runtime.data_dir() == tmp / "lad" / "ClipXP"
+print("Capture Menu folders carry over to ClipXP PASS")
 print("old clips folder moves PASS")

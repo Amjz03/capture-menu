@@ -1,4 +1,4 @@
-// Capture Menu website: English / Arabic, the try-it demo (Alt + C or a controller's Create / View),
+// ClipXP website: English / Arabic, the try-it demo (Alt + C or a controller's Create / View),
 // scroll reveals and the official PlayStation and Xbox marks.
 
 const T = {
@@ -6,7 +6,7 @@ const T = {
     nav_install: "Install",
     faq_h: "Questions",
     q_perf_h: "Will it slow my game down?",
-    q_perf_p: "It records on your graphics card, and the last minutes are kept on your drive, not in RAM. Capture Menu itself waits quietly in the tray.",
+    q_perf_p: "It records on your graphics card, and the last minutes are kept on your drive, not in RAM. ClipXP itself waits quietly in the tray.",
     q_pads_h: "Which controllers work?",
     q_pads_p: "DualSense, Xbox and most others, plus Alt + C on the keyboard. The buttons on screen match the controller in your hands.",
     q_files_h: "Where do my clips go?",
@@ -16,7 +16,7 @@ const T = {
     q_share_h: "How do I share a clip?",
     q_share_p: "Pick Discord, Your phone (scan a QR code) or Copy. For Discord a copy that fits 10, 50 or 500 MB is made and copied, ready to paste with Ctrl + V; Copy makes an MP4 that plays everywhere when the clip needs it.",
     q_safe_h: "Why does my browser or Windows warn me?",
-    q_safe_p: "Capture Menu isn't code-signed yet, so Windows can't show a verified publisher. Download it only from the <a href=\"https://github.com/Amjz03/capture-menu/releases/latest\">official release on GitHub</a> and follow the install steps below. A clean virus scan is a good sign, not a guarantee.",
+    q_safe_p: "ClipXP isn't code-signed yet, so Windows can't show a verified publisher. Download it only from the <a href=\"https://github.com/Amjz03/capture-menu/releases/latest\">official release on GitHub</a> and follow the install steps below. A clean virus scan is a good sign, not a guarantee.",
     q_privacy_h: "Does anything leave my PC?",
     q_privacy_p: "Your clips and settings aren't sent anywhere. It records on your PC, and asks GitHub for the latest version number to tell you about updates. This website counts visits with GoatCounter, without cookies.",
     q_free_h: "Is it really free?",
@@ -24,14 +24,14 @@ const T = {
     install_h: "Install it in a minute",
     install_p: "Windows 10 or 11. No admin rights needed.",
     i_dl_h: "Download",
-    i_dl_p: "Get <a href=\"https://github.com/Amjz03/capture-menu/releases/latest/download/CaptureMenu-Setup.exe\">CaptureMenu-Setup.exe</a>, about 65 MB.",
+    i_dl_p: "Get <a href=\"https://github.com/Amjz03/capture-menu/releases/latest/download/CaptureMenu-Setup.exe\">ClipXP Setup</a>, about 65 MB.",
     i_browser_h: "If your browser warns you",
-    i_browser_p: "Capture Menu isn't code-signed yet, so browsers don't recognise it and may warn you. Keep the file only if it came from the <a href=\"https://github.com/Amjz03/capture-menu/releases/latest\">official release page</a>. <b>Chrome:</b> open Downloads and press <span class=\"ui\">Keep</span>. <b>Edge:</b> press <span class=\"ui\">···</span> next to the file, then <span class=\"ui\">Keep</span>, then <span class=\"ui\">Keep anyway</span>.",
+    i_browser_p: "ClipXP isn't code-signed yet, so browsers don't recognise it and may warn you. Keep the file only if it came from the <a href=\"https://github.com/Amjz03/capture-menu/releases/latest\">official release page</a>. <b>Chrome:</b> open Downloads and press <span class=\"ui\">Keep</span>. <b>Edge:</b> press <span class=\"ui\">···</span> next to the file, then <span class=\"ui\">Keep</span>, then <span class=\"ui\">Keep anyway</span>.",
     i_smartscreen_h: "If Windows says “Windows protected your PC”",
     i_smartscreen_p: "Without a signature, Windows shows the publisher as unknown. If the file came from the official release, press <span class=\"ui\">More info</span>, then <span class=\"ui\">Run anyway</span>.",
     i_install_h: "Press Install",
     g_h: "Your download has started",
-    g_sub: "Capture Menu isn't code-signed yet, so you'll see two warnings. Both are expected.",
+    g_sub: "ClipXP isn't code-signed yet, so you'll see two warnings. Both are expected.",
     g_1h: "Your browser asks about the file",
     g_1p: "Press <span class=\"ui\">Keep</span>. In Edge: <span class=\"ui\">···</span>, then <span class=\"ui\">Keep</span>, then <span class=\"ui\">Keep anyway</span>.",
     g_2h: "Windows shows a blue window",
@@ -41,7 +41,7 @@ const T = {
     g_3p: "About a minute later, press <span class=\"ui\">Alt + C</span> in any game.",
     g_ok: "Got it",
     g_again: "Didn't start? Download again",
-    i_install_p: "Setup installs Capture Menu with its recording engine built in, installs FFmpeg if you don't have it and sets everything up for your PC. A minute later, press <span class=\"ui\">Alt + C</span> in a game.",
+    i_install_p: "Setup installs ClipXP with its recording engine built in, installs FFmpeg if you don't have it and sets everything up for your PC. A minute later, press <span class=\"ui\">Alt + C</span> in a game.",
     skip: "Skip to content",
     all_releases: "All releases",
     final_p: "Free for Windows 10 and 11. Setup takes about a minute.",
@@ -54,7 +54,7 @@ const T = {
     nav_try: "Try it", nav_features: "Features", download_short: "Download",
     kicker: "Free and open source, for Windows 10 and 11",
     h1: "The PS5 Create button, <span>on your PC.</span>",
-    lede: "Capture Menu keeps the last 30 minutes of any game. Press once to pick what to save. Press twice to save the last 30 seconds.",
+    lede: "ClipXP keeps the last 30 minutes of any game. Press once to pick what to save. Press twice to save the last 30 seconds.",
     download: "Download for Windows", github: "Source on GitHub",
     fine: "About 65 MB. No account, no ads. Setup gets FFmpeg for you.",
     ago: "30 min ago", now: "now", more_pads: "and most other controllers",
@@ -71,7 +71,7 @@ const T = {
     j1_h: "Save the moment", j1_p: "Press twice, or see the last 30 minutes as pictures and pick where the clip starts.", j1_alt: "Save recent gameplay: a big picture of where the clip starts over a strip of the last 30 minutes",
     j2_h: "Trim it", j2_p: "Cut it to the frame. The original stays.", j2_alt: "Trimming a clip on a timeline of frames",
     j3_h: "Share it", j3_p: "Press Share, pick Discord, your phone or Copy, and a copy that fits is ready to paste.", j3_alt: "The clip viewer, with Share first in its row of buttons",
-    phone_p: "Capture Menu is for Windows PCs. Try the demo here, and open this link on your computer to install it.", phone_try: "Try the demo",
+    phone_p: "ClipXP is for Windows PCs. Try the demo here, and open this link on your computer to install it.", phone_try: "Try the demo",
     phone_copy: "Copy site link", phone_share: "Share link", phone_copied: "Link copied. Open it on your computer.",
     phone_manual: "Copy this link:", phone_failed: "Couldn't copy it. Select the link below and copy it.", phone_share_failed: "Couldn't share it. Select the link below and copy it.",
     alt_picker: "Save recent gameplay over Call of Duty: where the clip starts, and a strip of the last 30 minutes", alt_library: "The Captures page: games on the side, clips and screenshots grouped by Today, This week and earlier", alt_settings: "The Settings page: sections on the side, the recording settings, and what they add up to", alt_rec: "Red Dead Redemption 2 with a small REC 12:34 timer and a green mic in the corner", alt_game: "Call of Duty on a snowy rooftop, the game the menu opens over",
@@ -90,15 +90,15 @@ const T = {
     
     
     
-    final_h: "Download Capture Menu",
-    tm: "PlayStation and Xbox are trademarks of their owners. Capture Menu is not affiliated with Sony or Microsoft.",
-    title: "Capture Menu · The PS5 Create button, on your PC",
+    final_h: "Download ClipXP",
+    tm: "PlayStation and Xbox are trademarks of their owners. ClipXP is not affiliated with Sony or Microsoft.",
+    title: "ClipXP · The PS5 Create button, on your PC",
   },
   ar: {
     nav_install: "التثبيت",
     faq_h: "أسئلة",
     q_perf_h: "هل يبطّئ لعبتي؟",
-    q_perf_p: "يسجّل بكرت الشاشة، وآخر الدقائق تُحفظ على القرص لا في الذاكرة. وCapture Menu نفسه ينتظر بهدوء بجانب الساعة.",
+    q_perf_p: "يسجّل بكرت الشاشة، وآخر الدقائق تُحفظ على القرص لا في الذاكرة. وClipXP نفسه ينتظر بهدوء بجانب الساعة.",
     q_pads_h: "أي كنترولر يعمل؟",
     q_pads_p: "DualSense وإكس بوكس وأغلب الأنواع الأخرى، ومعها Alt + C على الكيبورد. والأزرار على الشاشة تطابق الكنترولر الذي في يدك.",
     q_files_h: "أين تذهب مقاطعي؟",
@@ -108,7 +108,7 @@ const T = {
     q_share_h: "كيف أشارك مقطعًا؟",
     q_share_p: "اختر Discord، أو جوالك (امسح رمز QR)، أو نسخ. لـ Discord نجهّز نسخة بحجم 10 أو 50 أو 500 ميجابايت وننسخها جاهزة للصق بـ Ctrl + V، و«نسخ» يحوّل المقطع لـ MP4 يشتغل في كل مكان لو احتاج.",
     q_safe_h: "لماذا يحذّرني المتصفح أو ويندوز؟",
-    q_safe_p: "لأن Capture Menu ما زال بدون توقيع رقمي، فلا يعرض ويندوز ناشرًا موثّقًا. نزّله فقط من <a href=\"https://github.com/Amjz03/capture-menu/releases/latest\">صفحة الإصدار الرسمية على GitHub</a> وتابع خطوات التثبيت في الأسفل. ونتيجة فحص الفيروسات النظيفة علامة جيدة، لكنها ليست ضمانًا.",
+    q_safe_p: "لأن ClipXP ما زال بدون توقيع رقمي، فلا يعرض ويندوز ناشرًا موثّقًا. نزّله فقط من <a href=\"https://github.com/Amjz03/capture-menu/releases/latest\">صفحة الإصدار الرسمية على GitHub</a> وتابع خطوات التثبيت في الأسفل. ونتيجة فحص الفيروسات النظيفة علامة جيدة، لكنها ليست ضمانًا.",
     q_privacy_h: "هل يخرج شيء من جهازي؟",
     q_privacy_p: "لا نرسل مقاطعك ولا إعداداتك إلى أي مكان. البرنامج يسجّل على جهازك، ويسأل GitHub عن رقم آخر إصدار لينبّهك بالتحديثات. وهذا الموقع يعدّ الزيارات بـ GoatCounter بدون كوكيز.",
     q_free_h: "هل هو مجاني فعلًا؟",
@@ -116,9 +116,9 @@ const T = {
     install_h: "ثبّته في دقيقة",
     install_p: "ويندوز 10 أو 11، وبدون صلاحيات المسؤول.",
     i_dl_h: "نزّله",
-    i_dl_p: "نزّل <a href=\"https://github.com/Amjz03/capture-menu/releases/latest/download/CaptureMenu-Setup.exe\">CaptureMenu-Setup.exe</a>، وحجمه حوالي 65 ميجابايت.",
+    i_dl_p: "نزّل <a href=\"https://github.com/Amjz03/capture-menu/releases/latest/download/CaptureMenu-Setup.exe\">ClipXP Setup</a>، وحجمه حوالي 65 ميجابايت.",
     i_browser_h: "إذا حذّرك المتصفح",
-    i_browser_p: "Capture Menu ما زال بدون توقيع رقمي، لذلك قد لا تعرفه المتصفحات وتحذّرك منه. احتفظ بالملف فقط إذا نزّلته من <a href=\"https://github.com/Amjz03/capture-menu/releases/latest\">صفحة الإصدار الرسمية</a>. <b>كروم:</b> افتح التنزيلات واضغط <span class=\"ui\">الاحتفاظ</span>. <b>إيدج:</b> اضغط <span class=\"ui\">···</span> بجانب الملف، ثم <span class=\"ui\">الاحتفاظ</span>، ثم <span class=\"ui\">الاحتفاظ على أي حال</span>.",
+    i_browser_p: "ClipXP ما زال بدون توقيع رقمي، لذلك قد لا تعرفه المتصفحات وتحذّرك منه. احتفظ بالملف فقط إذا نزّلته من <a href=\"https://github.com/Amjz03/capture-menu/releases/latest\">صفحة الإصدار الرسمية</a>. <b>كروم:</b> افتح التنزيلات واضغط <span class=\"ui\">الاحتفاظ</span>. <b>إيدج:</b> اضغط <span class=\"ui\">···</span> بجانب الملف، ثم <span class=\"ui\">الاحتفاظ</span>، ثم <span class=\"ui\">الاحتفاظ على أي حال</span>.",
     i_smartscreen_h: "إذا ظهرت رسالة «قام Windows بحماية الكمبيوتر»",
     i_smartscreen_p: "بدون توقيع، يعرض ويندوز الناشر على أنه غير معروف. إذا نزّلت الملف من صفحة الإصدار الرسمية، اضغط <span class=\"ui\">مزيد من المعلومات</span>، ثم <span class=\"ui\">تشغيل على أي حال</span>.",
     i_install_h: "اضغط تثبيت",
@@ -146,7 +146,7 @@ const T = {
     nav_try: "جرّبه", nav_features: "المميزات", download_short: "تنزيل",
     kicker: "مجاني ومفتوح المصدر، لويندوز 10 و11",
     h1: "زر Create من PS5، <span>على الكمبيوتر.</span>",
-    lede: "Capture Menu يحتفظ بآخر 30 دقيقة من أي لعبة. اضغط مرة واختر ما تحفظه، أو اضغط مرتين ويحفظ آخر 30 ثانية.",
+    lede: "ClipXP يحتفظ بآخر 30 دقيقة من أي لعبة. اضغط مرة واختر ما تحفظه، أو اضغط مرتين ويحفظ آخر 30 ثانية.",
     download: "نزّله لويندوز", github: "الكود على GitHub",
     fine: "حوالي 65 ميجابايت، بدون حساب أو إعلانات. ملف التثبيت يجهّز لك FFmpeg.",
     ago: "قبل 30 دقيقة", now: "الآن", more_pads: "ومعظم الكنترولرات الأخرى",
@@ -163,7 +163,7 @@ const T = {
     j1_h: "احفظ اللقطة", j1_p: "اضغط مرتين، أو شف آخر 30 دقيقة كصور واختر من وين يبدأ المقطع.", j1_alt: "حفظ اللعب الأخير: صورة كبيرة لبداية المقطع فوق شريط صور آخر 30 دقيقة",
     j2_h: "قصّها", j2_p: "قص الفيديو بدقة، والأصلي يبقى كما هو.", j2_alt: "قص مقطع على شريط من الفريمات",
     j3_h: "شاركها", j3_p: "اضغط «مشاركة»، واختر Discord أو جوالك أو نسخ، فتجهز نسخة بالحجم المناسب جاهزة للصق.", j3_alt: "عارض المقاطع، وزر «مشاركة» أول الأزرار",
-    phone_p: "Capture Menu برنامج لكمبيوترات ويندوز. جرّب العرض هنا، وافتح الرابط على الكمبيوتر للتثبيت.", phone_try: "جرّب العرض",
+    phone_p: "ClipXP برنامج لكمبيوترات ويندوز. جرّب العرض هنا، وافتح الرابط على الكمبيوتر للتثبيت.", phone_try: "جرّب العرض",
     phone_copy: "انسخ رابط الموقع", phone_share: "مشاركة الرابط", phone_copied: "تم نسخ الرابط. افتحه على الكمبيوتر.",
     phone_manual: "انسخ هذا الرابط:", phone_failed: "لم ينجح النسخ. حدّد الرابط في الأسفل وانسخه.", phone_share_failed: "لم تنجح المشاركة. حدّد الرابط في الأسفل وانسخه.",
     alt_picker: "حفظ اللعب الأخير فوق Call of Duty: بداية المقطع وشريط صور آخر 30 دقيقة", alt_library: "صفحة المعرض: الألعاب على الجانب، والمقاطع ولقطات الشاشة مقسومة: اليوم، هذا الأسبوع، وكل اللقطات السابقة", alt_settings: "صفحة الإعدادات: الأقسام على الجانب، وإعدادات التسجيل، والنتيجة", alt_rec: "Red Dead Redemption 2، وفي الزاوية مؤقت REC 12:34 صغير ومايك أخضر", alt_game: "Call of Duty فوق سطح عليه ثلج، وهي اللعبة التي تفتح القائمة فوقها",
@@ -182,9 +182,9 @@ const T = {
     
     
     
-    final_h: "نزّل Capture Menu",
-    tm: "PlayStation وXbox علامتان تجاريتان لمالكيهما، ولا علاقة لـ Capture Menu بسوني أو مايكروسوفت.",
-    title: "Capture Menu · زر Create من PS5، على الكمبيوتر",
+    final_h: "نزّل ClipXP",
+    tm: "PlayStation وXbox علامتان تجاريتان لمالكيهما، ولا علاقة لـ ClipXP بسوني أو مايكروسوفت.",
+    title: "ClipXP · زر Create من PS5، على الكمبيوتر",
   },
 };
 
@@ -442,7 +442,9 @@ if (!store.get("seen")) {
   if (store.get("seen")) count("new-device", "New device");   // only where it's remembered: private windows that forget it aren't counted every time
 }
 document.addEventListener("click", (e) => {
-  const dl = e.target.closest('a[href$="CaptureMenu-Setup.exe"]');
+  // releases carry the same Setup as ClipXP-Setup.exe and CaptureMenu-Setup.exe; the links use the old name,
+  // which 0.0.51 (the latest until the next release) has too
+  const dl = e.target.closest('a[href$="-Setup.exe"]');
   if (!dl) return;
   count("download", "Download Setup.exe");
   // the download goes ahead; a moment later, what the warnings will say and what to press
@@ -460,7 +462,7 @@ document.addEventListener("click", (e) => {
 // when it can't, the link shows in a field to copy by hand. Share only where the browser has it.
 const SITE = "https://amjz03.github.io/capture-menu/";
 // A phone or tablet, and never Windows: a touch screen on a Windows PC (or a Surface in tablet mode)
-// can install Capture Menu, so it gets the normal download. iPadOS says "Macintosh", so a Mac
+// can install ClipXP, so it gets the normal download. iPadOS says "Macintosh", so a Mac
 // with touch points counts as a tablet.
 function isPhoneVisitor({ ua, platform, touchPoints }) {
   if (/windows/i.test(platform) || /Windows/.test(ua)) return false;
@@ -493,7 +495,7 @@ document.getElementById("copy-link").addEventListener("click", async () => {
 const shareBtn = document.getElementById("share-link");
 shareBtn.hidden = !navigator.share;
 shareBtn.addEventListener("click", async () => {
-  try { await navigator.share({ title: "Capture Menu", text: T[lang].phone_p, url: siteLink() }); }
+  try { await navigator.share({ title: "ClipXP", text: T[lang].phone_p, url: siteLink() }); }
   catch (e) { if (e.name !== "AbortError") { copyStatus.textContent = T[lang].phone_share_failed; showManual(); } }   // closing the share sheet isn't a failure
 });
 
@@ -508,7 +510,7 @@ document.querySelectorAll(".features img").forEach((img) => {
 });
 
 // ---------------------------------------------------------------- the hero: REC counts
-// The clock is how long this page has been open: the time Capture Menu would already be keeping.
+// The clock is how long this page has been open: the time ClipXP would already be keeping.
 const recClock = document.getElementById("rec-clock"), opened = Date.now();
 setInterval(() => {
   const sec = Math.floor((Date.now() - opened) / 1000);

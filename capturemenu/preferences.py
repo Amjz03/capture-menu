@@ -24,7 +24,7 @@ DEFAULTS = {
     "obs_host": "localhost",
     "obs_port": 4456,
     "obs_password": "",
-    "clips_dir": str(Path.home() / "Videos" / "Capture Menu Clips"),
+    "clips_dir": str(Path.home() / "Videos" / "ClipXP Clips"),
     "screenshots_dir": "",      # empty: screenshots go in clips_dir with the clips
     "library_dirs": [],         # clips folders used before: what's in them still shows in the gallery
     "language": "auto",         # auto (Windows' language) / en / ar
@@ -160,16 +160,17 @@ def load_config() -> dict:
             cfg["controller_button"] = "create"
         if user.get("capture_follow_game") is False and "capture_screen" not in user:
             cfg["capture_screen"] = "main"   # up to 0.0.10 "Follow the game's screen" off kept the main screen
-    if Path(cfg["clips_dir"]) == OLD_CLIPS_DIR:   # the old default, written out: the new one (move_old_clips)
+    if Path(cfg["clips_dir"]) in (OLD_CLIPS_DIR, RENAMED_CLIPS_DIR):   # the old default, written out: the new one (move_old_clips)
         cfg["clips_dir"] = DEFAULTS["clips_dir"]
     return cfg
 
 
 OLD_CLIPS_DIR = Path.home() / "Videos" / "Clips"   # the default folder up to 0.0.40
+RENAMED_CLIPS_DIR = Path.home() / "Videos" / "Capture Menu Clips"   # the default folder up to 0.0.51
 
 
 def move_old_clips(new: Path, old: Path | None = None):
-    """Up to 0.0.40 captures went to Videos\\Clips; now Videos\\Capture Menu Clips. What's in the old folder moves
+    """Up to 0.0.40 captures went to Videos\\Clips; now Videos\\ClipXP Clips. What's in the old folder moves
     over (the same drive: renamed, never copied). Favorites and titles are kept relative to the folder, so they
     come along. Anything that can't move now (open somewhere, or a name already in the new folder) stays and
     moves on a later start; nothing is overwritten or deleted."""

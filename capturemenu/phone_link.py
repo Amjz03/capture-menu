@@ -23,7 +23,7 @@ import threading
 import time
 from urllib.parse import quote
 
-from . import language, media, runtime
+from . import language, media, runtime, version
 
 LIFETIME_S = 30 * 60
 TYPES = {".mp4": "video/mp4", ".mkv": "video/x-matroska", ".mov": "video/quicktime", ".png": "image/png", ".jpg": "image/jpeg"}
@@ -58,7 +58,7 @@ def sdr_lut() -> Path | None:
     on the clip tagged as plain BT.709 (so libplacebo converts nothing itself): in = the 10-bit YCbCr codes / 1023,
     out = the 8-bit result's codes as libplacebo writes them (code * 4 / 1023)."""
     n = LUT_SIZE
-    cube = Path(tempfile.gettempdir()) / f"CaptureMenu-sdr-{hashlib.md5(media.TO_SDR.encode()).hexdigest()[:10]}.cube"
+    cube = Path(tempfile.gettempdir()) / f"ClipXP-sdr-{hashlib.md5(media.TO_SDR.encode()).hexdigest()[:10]}.cube"
     if cube.exists():
         return cube
     ffmpeg = media.find_tool("ffmpeg")
@@ -83,7 +83,7 @@ def sdr_lut() -> Path | None:
         runtime.log.warning("the HDR colour table couldn't be made")
         return None
     luma, cb, cr = out[:ysize], out[ysize:ysize * 5 // 4], out[ysize * 5 // 4:]
-    lines = [f"# Capture Menu: media.TO_SDR as a LUT\nLUT_3D_SIZE {n}"]
+    lines = [f"# ClipXP: media.TO_SDR as a LUT\nLUT_3D_SIZE {n}"]
     for row in range(n * n):
         y_at, c_at = (row * b + b // 2) * w, (row * c + c // 2) * cw
         for col in range(n):
@@ -182,7 +182,7 @@ class PhoneLink:
         self.slowed = media.frame_rate(self.source) > PHONE_FPS + 0.5   # goes over at 30 FPS
         self.sdr = media.is_hdr(self.source)    # HDR goes over in normal colours
         self.progress = 0                       # 0-100 while the phone's copy is made
-        self.work = Path(tempfile.mkdtemp(prefix="CaptureMenu-phone-"))
+        self.work = Path(tempfile.mkdtemp(prefix="ClipXP-phone-"))
         self.token = secrets.token_urlsafe(16)
         ip = host or local_ip()
         self.url: str | None = None
@@ -309,7 +309,7 @@ class PhoneLink:
         cant = html.escape(language.tr("This phone can't play this video here, but you can still download it"))
         return f"""<!doctype html><html lang="{language.LANG}" dir="{'rtl' if rtl else 'ltr'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
-<title>Capture Menu</title><style>
+<title>{version.APP_NAME}</title><style>
 *{{box-sizing:border-box}}body{{margin:0;min-height:100vh;background:#0b0d12;color:#f2f4f8;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
 display:flex;flex-direction:column;align-items:center;gap:16px;padding:max(18px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}}
 .app{{font-weight:700;opacity:.6;font-size:14px;letter-spacing:.02em}}
@@ -318,7 +318,7 @@ h1{{font-size:17px;margin:0;font-weight:600;text-align:center;word-break:break-w
 .dl{{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:520px;padding:18px 22px;border-radius:999px;
 background:#fff;color:#0b0d12;font-weight:800;font-size:19px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}}
 .dl svg{{width:24px;height:24px}}p{{margin:0;font-size:14px;opacity:.6;text-align:center;max-width:520px}}</style></head><body>
-<div class="app">Capture Menu</div>{media}<h1>{name}</h1>
+<div class="app">{version.APP_NAME}</div>{media}<h1>{name}</h1>
 <a class="dl" href="{self.token}/file?dl=1" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>{save}</a>
 <p id="cant" hidden>{cant}</p>{f"<p>{early}</p>" if making else ""}<p>{note}</p><p>{ios}</p>
 <script>var v=document.querySelector("video");if(v){{v.addEventListener("error",function(){{document.getElementById("cant").hidden=false}});

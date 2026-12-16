@@ -37,7 +37,7 @@ class Controller(QtCore.QObject):
         super().__init__()
         self.cfg = cfg
         # OBS's engine inside the app (engine.Engine); "obs" in config.json, or no engine files, keeps the
-        # OBS Studio Capture Menu starts and drives over obs-websocket (obs_client.Obs)
+        # OBS Studio ClipXP starts and drives over obs-websocket (obs_client.Obs)
         self.engine = cfg.get("engine", "libobs") == "libobs" and engine.available()
         self.obs = engine.Engine(cfg) if self.engine else obs_client.Obs(cfg)
         self.best_encoder: str | None = None     # found during OBS setup; Settings uses it
@@ -676,7 +676,7 @@ class Controller(QtCore.QObject):
         return obs_client.start_obs() and self._wait_for_obs()
 
     def _close_old_obs(self):
-        """The engine records now: the OBS Studio Capture Menu used before stops recording into the
+        """The engine records now: the OBS Studio ClipXP used before stops recording into the
         Buffer folder and closes (the player's own OBS is never touched)."""
         if not obs_client.obs_running():
             return
@@ -691,7 +691,7 @@ class Controller(QtCore.QObject):
                 break
         else:
             obs_client.close_obs(force=True)
-        runtime.log.info("closed the OBS Studio Capture Menu used before the engine")
+        runtime.log.info("closed the OBS Studio ClipXP used before the engine")
 
     def _wait_for_obs(self) -> bool:
         """OBS takes a few seconds to answer once started (longer at sign-in)."""
@@ -704,7 +704,7 @@ class Controller(QtCore.QObject):
                 continue
         return False
 
-    # ---- OBS records the whole time Capture Menu runs, whatever happens to it
+    # ---- OBS records the whole time ClipXP runs, whatever happens to it
     HEAL_PAUSE = 120      # after a repair that didn't work, the background check waits this long
 
     def heal_buffer(self) -> bool:
@@ -750,7 +750,7 @@ class Controller(QtCore.QObject):
                     self.best_encoder = fallback
                     self._heal_failed_at = -1e9
                     name = fallback.replace("_", " ").upper()
-                    self.toast.emit(language.tr("Your graphics card couldn't record, so Capture Menu now uses {encoder}",
+                    self.toast.emit(language.tr("Your graphics card couldn't record, so ClipXP now uses {encoder}",
                                                 encoder=name) if self.engine else
                                     language.tr("Your graphics card couldn't record, so OBS now uses {encoder}",
                                                 encoder=name), "ok")
@@ -778,7 +778,7 @@ class Controller(QtCore.QObject):
         preferences.update_state(change)
 
     def _watch_buffer(self):
-        """Every minute, in the background, while Capture Menu runs: OBS is running (started again
+        """Every minute, in the background, while ClipXP runs: OBS is running (started again
         if it was closed or crashed), really recording (restarted if the graphics driver reset under
         it or the recording stopped growing) and recording the last minutes (heal_buffer). Old
         minutes are deleted, and a drive running out of room is said once. After a repair that
@@ -879,7 +879,7 @@ class Controller(QtCore.QObject):
             return
         if free < self.BUFFER_FREE_GB and "buffer_drive" not in self._warned:
             self._warned.add("buffer_drive")
-            self.toast.emit(language.tr("Only {free} GB free on {drive} · Capture Menu needs room there for the "
+            self.toast.emit(language.tr("Only {free} GB free on {drive} · ClipXP needs room there for the "
                                         "last minutes", free=f"{free:.0f}", drive=obs_client.BUFFER_DIR.drive), "error")
         elif free >= self.BUFFER_FREE_GB:
             self._warned.discard("buffer_drive")
@@ -1091,7 +1091,7 @@ class Controller(QtCore.QObject):
                     pass
                 except Exception:
                     runtime.log.exception("OBS auto setup failed")
-                    self.toast.emit(language.tr("Couldn't set up recording · restart Capture Menu to try again")
+                    self.toast.emit(language.tr("Couldn't set up recording · restart ClipXP to try again")
                                     if self.engine else
                                     language.tr("Couldn't set up OBS automatically · see README for the manual steps"),
                                     "error")
@@ -1101,7 +1101,7 @@ class Controller(QtCore.QObject):
                     self.heal_buffer()      # started at every start: it says so only when it can't
             except obs_client.ObsOffline:
                 self.toast.emit(language.tr("Recording isn't running · try again in a moment") if self.engine else
-                                language.tr("OBS isn't running. Start it to use Capture Menu"), "error")
+                                language.tr("OBS isn't running. Start it to use ClipXP"), "error")
             except Exception:
                 runtime.log.exception("couldn't start the replay buffer")
                 self.toast.emit(self._cant_record(), "error")

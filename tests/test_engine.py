@@ -191,7 +191,7 @@ assert not ctl.heal_buffer()
 assert toasts[-1] == ctl._cant_record() and "OBS" not in " ".join(toasts), "no OBS to open: %s" % toasts
 print("encoder fallback PASS")
 
-# the OBS Studio Capture Menu used before stops recording and closes, once
+# the OBS Studio ClipXP used before stops recording and closes, once
 closed, stopped, running = [], [], [True]
 real = obs_client.obs_running, obs_client.close_obs, obs_client.Obs, capture_controller.time.sleep
 obs_client.obs_running = lambda: running[0]

@@ -1,22 +1,22 @@
 # Third-party notices
 
-Capture Menu is free software: you can redistribute it and/or modify it under the terms of the GNU General
+ClipXP is free software: you can redistribute it and/or modify it under the terms of the GNU General
 Public License as published by the Free Software Foundation, either version 2 of the License, or (at your
 option) any later version. The full text is in [LICENSE](LICENSE).
 
-`CaptureMenu.exe` and `CaptureMenu-Setup.exe` also carry the programs and libraries below, each under its
+`ClipXP.exe` and `ClipXP-Setup.exe` also carry the programs and libraries below, each under its
 own license. OBS Studio's FFmpeg is built with `--enable-gpl --enable-version3`, and obsws-python is
 GPL-3.0-only, so the release files as a whole are distributed under the **GNU GPL version 3 or later**.
-Capture Menu's own source stays GPL-2.0-or-later. Setup puts this file beside `CaptureMenu.exe`, with the
+ClipXP's own source stays GPL-2.0-or-later. Setup puts this file beside `ClipXP.exe`, with the
 GPL version 2 (`LICENSE.txt`) and version 3 (`licenses\GPL-3.0.txt`).
 
 ## OBS Studio's engine (libobs)
 
-Capture Menu records with OBS Studio's engine. The files are taken unchanged, signed by OBS Project, from
+ClipXP records with OBS Studio's engine. The files are taken unchanged, signed by OBS Project, from
 the official `OBS-Studio-32.2.2-Windows-x64.zip`
 (SHA-256 `4d6e40e3ab155f56b30de517380566a206d74b63cdf5ad49aa596924768f97e1`) by
 [installer/stage_engine.ps1](installer/stage_engine.ps1), and sit in the `obs` folder and beside
-`CaptureMenu.exe`.
+`ClipXP.exe`.
 
 | Component | Version | License | Source |
 |---|---|---|---|
@@ -32,7 +32,7 @@ OBS Project builds FFmpeg and these libraries with [obs-deps](https://github.com
 FFmpeg also contains, built in: libaom (BSD-2-Clause), SVT-AV1 (BSD-3-Clause-Clear), libvpx, libopus,
 libvorbis and libtheora (BSD-3-Clause), and LAME (LGPL-2.0-or-later).
 
-## Python and its libraries (inside CaptureMenu.exe)
+## Python and its libraries (inside ClipXP.exe)
 
 | Component | License | Source |
 |---|---|---|
@@ -53,7 +53,7 @@ libvorbis and libtheora (BSD-3-Clause), and LAME (LGPL-2.0-or-later).
 
 ## Source code
 
-Capture Menu's own source is at https://github.com/Amjz03/capture-menu; each release is tagged there. The
+ClipXP's own source is at https://github.com/Amjz03/capture-menu; each release is tagged there. The
 source of everything above is at the links given. For three years after a release, the complete
 corresponding source of the third-party parts it carries is also available on request: open an issue at
 https://github.com/Amjz03/capture-menu/issues.

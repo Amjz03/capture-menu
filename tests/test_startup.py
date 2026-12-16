@@ -4,7 +4,7 @@ sys.path.insert(0, sys.argv[1])
 import logging
 from capturemenu import diagnostics, obs_client, runtime
 runtime.configure_logging()
-log_file = runtime.APP_DIR / "capture_menu.log"
+log_file = runtime.APP_DIR / "clipxp.log"
 before = log_file.read_text() if log_file.exists() else ""
 diagnostics.install_crash_log()
 threading.Thread(target=lambda: 1 / 0).start(); time.sleep(0.3)

@@ -77,12 +77,12 @@ const SET_AR = {
 "A notice once a day while the clips drive is this low": "تنبيه مرة في اليوم ما دامت المساحة في قرص المقاطع بهذا القدر",
 "No notice when the clips drive runs low": "بدون تنبيه عند انخفاض مساحة قرص المقاطع",
 "Start with Windows": "التشغيل مع ويندوز",
-"Capture Menu starts when you sign in": "يبدأ Capture Menu عند تسجيل الدخول إلى ويندوز",
+"ClipXP starts when you sign in": "يبدأ ClipXP عند تسجيل الدخول إلى ويندوز",
 "Language": "اللغة",
-"Capture Menu restarts in the new language when you save": "يعيد Capture Menu تشغيل نفسه باللغة الجديدة عند الحفظ",
+"ClipXP restarts in the new language when you save": "يعيد ClipXP تشغيل نفسه باللغة الجديدة عند الحفظ",
 "Updates": "التحديثات",
 "Press Enter to look for a new version. Nothing is installed unless you say so": "اضغط Enter للبحث عن إصدار جديد. لا نثبّت شيئًا بدون موافقتك",
-"Share Capture Menu": "شارك Capture Menu",
+"Share ClipXP": "شارك ClipXP",
 "Opens the website, to send its link to anyone": "يفتح موقع البرنامج لترسل رابطه لأي شخص",
 "Open the website": "افتح الموقع",
 "Restore defaults": "استعادة الافتراضي",
@@ -467,16 +467,16 @@ function makePages(ctx) {
       ["low", "Warn me when the drive has less than", (v) => v.low ? tr("A notice once a day while the clips drive is this low") : tr("No notice when the clips drive runs low"), "choice",
         [[0, tr("Never")], [5, ngb(5)], [10, ngb(10)], [20, ngb(20)], [50, ngb(50)]]]]],
     [t.general, "settings", [
-      ["boot", "Start with Windows", () => tr("Capture Menu starts when you sign in"), "bool"],
-      ["lang", "Language", () => tr("Capture Menu restarts in the new language when you save"), "choice", [["auto", tr("Default")], ["en", "English"], ["ar", "العربية"]]],
+      ["boot", "Start with Windows", () => tr("ClipXP starts when you sign in"), "bool"],
+      ["lang", "Language", () => tr("ClipXP restarts in the new language when you save"), "choice", [["auto", tr("Default")], ["en", "English"], ["ar", "العربية"]]],
       ["_upd", "Updates", () => st.upd ? tr("You have the newest version, {version}", { version: "0.0.51" }) : tr("Press Enter to look for a new version. Nothing is installed unless you say so"), "action",
         () => st.upd ? tr("Up to date") : tr("Version {version}", { version: "0.0.51" })],
-      ["_share", "Share Capture Menu", () => tr("Opens the website, to send its link to anyone"), "action", () => tr("Open the website")],
+      ["_share", "Share ClipXP", () => tr("Opens the website, to send its link to anyone"), "action", () => tr("Open the website")],
       ["_def", "Restore defaults", () => tr("Every setting back to how it came. Nothing changes until you save"), "action", () => tr("Restore")]]],
   ];
   const SET_DEFAULT = { res: "n", fps: 60, q: "bal", codec: "auto", buf: 30, track: true, hdr: "auto", col: "natural", ind: "tl", screen: "follow",
     mic: "default", micon: true, hk: "Alt + C", hks: "", hkr: "", btn: "create", hold: 0, dbl: 30, rumble: true, sounds: true,
-    clips: "C:\\Users\\You\\Videos\\Capture Menu Clips", shots: "", warn: 200, low: 10, boot: true, lang: "auto" };
+    clips: "C:\\Users\\You\\Videos\\ClipXP Clips", shots: "", warn: 200, low: 10, boot: true, lang: "auto" };
   const kbps = (v) => 8000 * ({ n: 3.69, 1080: 2.07, 720: 0.92 }[v.res] / 3.69) * (v.fps / 60) * { light: 0.6, bal: 1, high: 1.5, max: 4 }[v.q] * (v.codec === "h264" ? 1.6 : v.codec === "hevc" ? 1.2 : 1);
   function sizes(v) { return kbps(v) * 60 / 8 / 1000 * (v.track ? 1.6 : 1.25); }       // MB a minute
   const fits = (opts) => opts.length <= 6 && opts.reduce((s, o) => s + String(o[1]).length * 9.5 + 40, 0) < 760;
@@ -528,7 +528,7 @@ function makePages(ctx) {
     else if (kind === "keys") st.listen = st.listen === k ? null : k;
     else if (kind === "folder") ctx.message(lang === "ar" ? "اختيار مجلد · في البرنامج يفتح نافذة اختيار المجلد" : "Choose a folder · in the app this opens the folder picker");
     else if (k === "_upd") st.upd = true;
-    else if (k === "_share") ctx.message(lang === "ar" ? "مشاركة Capture Menu · يفتح الموقع" : "Share Capture Menu · opens the website");
+    else if (k === "_share") ctx.message(lang === "ar" ? "مشاركة ClipXP · يفتح الموقع" : "Share ClipXP · opens the website");
     else if (k === "_def") st.vals = { ...SET_DEFAULT };
   }
   // a new shortcut: the next keys pressed (with Ctrl, Alt or Shift), Backspace turns the extra ones off, Esc keeps it

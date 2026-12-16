@@ -17,7 +17,7 @@ assert runtime.APP_DIR == root and runtime.ASSETS == root / "assets"
 assert preferences.CONFIG_PATH == root / "config.json" and preferences.STATE_PATH == root / "state.json"
 assert version.APP_VERSION == (root / "VERSION").read_text().strip().lstrip("v")
 assert len((root / "capture_menu.py").read_text().splitlines()) <= 10
-assert not (root / "capture_menu.log").exists()
+assert not (root / "clipxp.log").exists()
 assert input_devices._input_mode is None
 
 modules = sorted(p.stem for p in (root / "capturemenu").glob("*.py") if p.stem != "__init__")
@@ -28,7 +28,7 @@ with patch("threading.Thread.start", side_effect=AssertionError("thread started 
         importlib.import_module("capturemenu." + name)
     import capture_menu
 assert QtWidgets.QApplication.instance() is None
-assert input_devices._input_mode is None and not (root / "capture_menu.log").exists()
+assert input_devices._input_mode is None and not (root / "clipxp.log").exists()
 print("all modules import without starting threads, processes, logging or QApplication PASS")
 
 graph = {}
@@ -66,7 +66,7 @@ root = Path(sys.argv[1]).resolve()   # the app resolves its folder: a short 8.3 
 sys.path.insert(0, str(root))
 if sys.argv[2] == "frozen":
     sys.frozen = True
-    sys.executable = str(root / "CaptureMenu.exe")
+    sys.executable = str(root / "ClipXP.exe")
     sys._MEIPASS = str(root / "_internal")
 from capturemenu import runtime, preferences
 import capture_menu
@@ -75,7 +75,7 @@ assert runtime.BUNDLE_DIR == (root / "_internal" if sys.argv[2] == "frozen" else
 assert runtime.ASSETS == runtime.BUNDLE_DIR / "assets"
 assert preferences.CONFIG_PATH == root / "config.json"
 assert preferences.STATE_PATH == root / "state.json"
-assert not (root / "capture_menu.log").exists()
+assert not (root / "clipxp.log").exists()
 '''
     for mode in ("source", "frozen"):
         subprocess.run([sys.executable, "-B", "-c", probe, str(install), mode], check=True, timeout=30)

@@ -1,4 +1,4 @@
-# OBS records the whole time Capture Menu runs, whatever happens: OBS closed or crashed, the graphics
+# OBS records the whole time ClipXP runs, whatever happens: OBS closed or crashed, the graphics
 # driver updated or reset under it, a recording that stopped growing, a drive filling up, Capture
 # Menu itself closing without Quit. Never restarts OBS while it streams; says a failure once.
 import sys, tempfile, time
@@ -11,10 +11,10 @@ from PySide6 import QtWidgets
 app = QtWidgets.QApplication([])
 tmp = Path(tempfile.mkdtemp())
 preferences.STATE_PATH = tmp / "state.json"
-obs_client.BUFFER_DIR = tmp / "CaptureMenu" / "Buffer"
-runtime.ALIVE = tmp / "CaptureMenu" / "alive"
+obs_client.BUFFER_DIR = tmp / "ClipXP" / "Buffer"
+runtime.ALIVE = tmp / "ClipXP" / "alive"
 
-# ---- Capture Menu comes back after closing without Quit, and only then
+# ---- ClipXP comes back after closing without Quit, and only then
 now = 1_000_000.0; boot = now - 3600
 assert not runtime.came_back_needed(now, boot), "Quit deletes ALIVE: stays closed"
 runtime.touch_alive()
@@ -33,13 +33,17 @@ with patch.object(runtime, "came_back_needed", lambda: True):
 assert sys.argv == ["capture_menu.py"], sys.argv
 seen = {}
 def schtasks(cmd, **kw):
+    if "/Delete" in cmd:                      # 0.0.51's tasks, under the old name
+        seen.setdefault("deleted", []).append(cmd[3])
+        return type("R", (), {"returncode": 0, "stderr": b""})()
     seen["cmd"], seen["xml"] = cmd, Path(cmd[cmd.index("/XML") + 1]).read_text(encoding="utf-16")
     return type("R", (), {"returncode": 0, "stderr": b""})()
 with patch.object(runtime, "FROZEN", True), patch.object(runtime, "IS_WINDOWS", True), \
         patch.object(windows.subprocess, "run", schtasks):
     windows.set_watch_task()
 assert "<Interval>PT3M</Interval>" in seen["xml"] and "<Arguments>--watch</Arguments>" in seen["xml"], seen["xml"]
-assert seen["cmd"][3].startswith("Capture Menu watch ("), seen["cmd"]
+assert seen["cmd"][3].startswith("ClipXP watch ("), seen["cmd"]
+assert [t.split(" (")[0] for t in seen["deleted"]] == ["Capture Menu", "Capture Menu watch"], seen["deleted"]
 print("comes back after a crash, not after Quit or a Windows restart PASS")
 
 
@@ -89,7 +93,7 @@ gpu = {"lost": False}
 capture_controller.Controller._obs_lost_gpu = classmethod(lambda cls: gpu["lost"])
 runtime.IS_WINDOWS = True
 
-# fine: nothing done, Capture Menu says it's alive
+# fine: nothing done, ClipXP says it's alive
 ctl = controller(); runtime.ALIVE.unlink()
 ctl._watch_buffer(); ctl.obs.written += 5; ctl._watch_buffer()
 assert ctl.restarts == 0 and not started and runtime.ALIVE.exists() and ctl.toasts == [], ctl.toasts

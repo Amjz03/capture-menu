@@ -82,7 +82,7 @@ def set_on_top(w: QtWidgets.QWidget, on: bool):
 
 
 def make_room_above():
-    """Another app opens over Capture Menu (File Explorer on a capture): the open pages stay where they
+    """Another app opens over ClipXP (File Explorer on a capture): the open pages stay where they
     are but stop being always on top until they're used again, so that window isn't stuck behind them."""
     for w in QtWidgets.QApplication.topLevelWidgets():
         if w.property("captureMenuPage") in ("viewer", "gallery", "settings") and w.isVisible():
@@ -658,18 +658,5 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{ height: 0; }}
 
 
 def tray_icon() -> QtGui.QIcon:
-    pm = QtGui.QPixmap(64, 64)
-    pm.fill(Qt.transparent)
-    p = QtGui.QPainter(pm)
-    p.setRenderHint(QtGui.QPainter.Antialiasing)
-    p.setPen(Qt.NoPen)
-    p.setBrush(QtGui.QColor("#1c1c21"))
-    p.drawRoundedRect(4, 4, 56, 56, 16, 16)
-    p.setPen(QtGui.QPen(QtGui.QColor(INK), 4))
-    p.setBrush(Qt.NoBrush)
-    p.drawEllipse(QtCore.QPointF(32, 32), 15, 15)
-    p.setPen(Qt.NoPen)
-    p.setBrush(QtGui.QColor(RED))
-    p.drawEllipse(QtCore.QPointF(32, 32), 7, 7)
-    p.end()
-    return QtGui.QIcon(pm)
+    """The ClipXP symbol for the tray, taskbar and windows: the .ico carries 16-256 px, drawn for each size."""
+    return QtGui.QIcon(str(runtime.BUNDLE_DIR / "assets" / "brand" / "ClipXP.ico"))

@@ -60,7 +60,7 @@ updates.download_update = fake_download
 runtime.FROZEN = True            # the installed app; the Python version opens the download page instead
 s.update_row.activate()
 wait("ready")
-assert installed and installed[0].name == "CaptureMenu-Setup.exe" and installed[0].read_bytes() == b"setup"
+assert installed and installed[0].name == "ClipXP-Setup.exe" and installed[0].read_bytes() == b"setup"
 
 # Missing integrity metadata never reaches a downloader or the installer.
 s.update = dict(release, state="available", digest=None)
@@ -102,5 +102,5 @@ if "--online" in sys.argv:
     import importlib
     real = importlib.reload(updates)
     rel = real.latest_release()
-    assert updates.version_tuple(rel["version"]) >= (0, 0, 1) and rel["url"].endswith("CaptureMenu-Setup.exe") and rel["size"] > 10e6, rel
+    assert updates.version_tuple(rel["version"]) >= (0, 0, 1) and rel["url"].endswith("ClipXP-Setup.exe") and rel["size"] > 10e6, rel
     print(f"github PASS: latest {rel['version']}, {rel['size'] / 1e6:.0f} MB")

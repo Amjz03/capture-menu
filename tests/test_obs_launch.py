@@ -24,10 +24,10 @@ print("obs launch PASS")
 # the player's own OBS runs too: only ours (told apart by where its .exe is) counts and is ever closed
 obs_client.obs_running = real_running
 runtime.IS_WINDOWS = True
-obs_client.OBS_DIR = Path(r"C:\Users\p\AppData\Local\CaptureMenu\OBS")
+obs_client.OBS_DIR = Path(r"C:\Users\p\AppData\Local\ClipXP\OBS")
 obs_client.OBS_EXE = obs_client.OBS_DIR / "bin" / "64bit" / "obs64.exe"
-paths = {111: r"C:\Program Files\obs-studio\bin\64bit\obs64.exe", 222: r"c:\users\p\appdata\local\capturemenu\obs\bin\64bit\OBS64.EXE",
-         333: r"D:\Games\NotCaptureMenu\OBS\bin\64bit\obs64.exe"}
+paths = {111: r"C:\Program Files\obs-studio\bin\64bit\obs64.exe", 222: r"c:\users\p\appdata\local\clipxp\obs\bin\64bit\OBS64.EXE",
+         333: r"D:\Games\NotClipXP\OBS\bin\64bit\obs64.exe"}
 windows.process_path = lambda pid: paths.get(pid, "")
 commands = []
 def run_quiet(cmd, **kw):

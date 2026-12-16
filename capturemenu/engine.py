@@ -1,13 +1,13 @@
-"""OBS's engine (libobs) inside Capture Menu: no OBS window, no OBS process, no WebSocket.
+"""OBS's engine (libobs) inside ClipXP: no OBS window, no OBS process, no WebSocket.
 
 Engine has the methods the controller uses on obs_client.Obs, so either can record. As with OBS, the last
 minutes go to disk: one recording split into a new file every obs_client.SPLIT_SECONDS in
 obs_client.BUFFER_DIR, which the controller joins and prunes as it always has. The plan the controller
 makes (obs_client.obs_plan) is read the same way: video size and FPS, encoder, bitrate, tracks, HDR.
 
-The engine's files come with the app (an obs folder beside CaptureMenu.exe, OBS's own layout); while
+The engine's files come with the app (an obs folder beside ClipXP.exe, OBS's own layout); while
 developing, the portable OBS Setup unpacks (obs_client.OBS_DIR) is used. A few OBS helpers (the MP4
-writer and the encoder tests) are only looked for beside the running program, CaptureMenu.exe.
+writer and the encoder tests) are only looked for beside the running program, ClipXP.exe.
 """
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ SPEAKERS_STEREO = 2
 BOUNDS_SCALE_INNER, ALIGN_TOP_LEFT = 2, 5
 LOG_LEVELS = {100: 40, 200: 30, 300: 20, 400: 10}  # libobs -> logging
 GPU_LOST = ("0x887A0005", "0x887A0006", "0x887A0007")
-# win-capture looks for game capture's hook and helpers at load; Capture Menu records the screen and ships none
+# win-capture looks for game capture's hook and helpers at load; ClipXP records the screen and ships none
 GAME_CAPTURE_NOISE = ("graphics-hook", "graphics-offsets", "CreateProcessW failed: 87")
 
 LOG_HANDLER = C.CFUNCTYPE(None, c_int, c_char_p, c_void_p, c_void_p)
@@ -71,7 +71,7 @@ RAW_VIDEO = C.CFUNCTYPE(None, c_void_p, C.POINTER(VideoData))
 MODULES = ["win-capture", "win-wasapi", "obs-outputs", "obs-filters",
            "obs-nvenc", "obs-ffmpeg", "obs-qsv11", "obs-x264"]
 HELPERS = ["obs-ffmpeg-mux.exe", "obs-nvenc-test.exe", "obs-amf-test.exe", "obs-qsv-test.exe"]
-# Capture Menu's encoder names (OBS Simple mode's) -> libobs encoder ids, newest first where OBS renamed them
+# ClipXP's encoder names (OBS Simple mode's) -> libobs encoder ids, newest first where OBS renamed them
 ENCODER_IDS = {
     "nvenc": ["obs_nvenc_h264_tex", "jim_nvenc"], "nvenc_hevc": ["obs_nvenc_hevc_tex", "jim_hevc_nvenc"],
     "nvenc_av1": ["obs_nvenc_av1_tex", "jim_av1_nvenc"],
@@ -97,7 +97,7 @@ def engine_root() -> Path | None:
 
 def available() -> bool:
     """The engine's files are here and its helpers beside the program (installer\\stage_engine.ps1 puts both
-    beside CaptureMenu.exe). Without the helpers no GPU encoder would pass its test, so Capture Menu run
+    beside ClipXP.exe). Without the helpers no GPU encoder would pass its test, so ClipXP run
     from source records with OBS Studio instead."""
     return (runtime.IS_WINDOWS and C.sizeof(c_void_p) == 8 and engine_root() is not None
             and all((app_dir() / h).exists() for h in HELPERS))
@@ -418,7 +418,7 @@ class Engine:
                 settings["preset"] = "veryfast"
             if hdr and obs_client.codec_of(encoder) == "hevc":
                 settings["profile"] = "main10"
-            video = self._new(lib.obs_video_encoder_create, ids[0].encode(), b"Capture Menu video", settings, None)
+            video = self._new(lib.obs_video_encoder_create, ids[0].encode(), b"ClipXP video", settings, None)
             if not video:
                 self.last_error = f"{ids[0]} could not be created"
                 return False
@@ -428,7 +428,7 @@ class Engine:
             kbps = 192 if self.profile.get("RecQuality") == "HQ" else 160
             audios = []
             for track in range(tracks):
-                audio = self._new(lib.obs_audio_encoder_create, b"ffmpeg_aac", f"Capture Menu audio {track + 1}".encode(),
+                audio = self._new(lib.obs_audio_encoder_create, b"ffmpeg_aac", f"ClipXP audio {track + 1}".encode(),
                                   {"bitrate": kbps}, track, None)
                 if not audio:
                     self.last_error = "the AAC encoder could not be created"
@@ -439,7 +439,7 @@ class Engine:
                 lib.obs_encoder_set_audio(audio, lib.obs_get_audio())
             obs_client.BUFFER_DIR.mkdir(parents=True, exist_ok=True)
             first = obs_client.BUFFER_DIR / (time.strftime("%Y-%m-%d %H-%M-%S") + ".mp4")
-            self.output = self._new(lib.obs_output_create, b"mp4_output", b"Capture Menu buffer", {
+            self.output = self._new(lib.obs_output_create, b"mp4_output", b"ClipXP buffer", {
                 "path": str(first), "directory": str(obs_client.BUFFER_DIR), "format": "%CCYY-%MM-%DD %hh-%mm-%ss",
                 "extension": "mp4", "allow_spaces": True, "split_file": True,
                 "max_time_sec": obs_client.SPLIT_SECONDS, "max_size_mb": 0}, None)
@@ -492,7 +492,7 @@ class Engine:
     # ---- screen
     def _make_sources(self):
         lib = self.lib
-        self.scene = lib.obs_scene_create(b"Capture Menu")
+        self.scene = lib.obs_scene_create(b"ClipXP")
         monitors = self._monitors()
         self.monitor_id = monitors[0]["itemValue"] if monitors else ""
         self.screen = self._new(lib.obs_source_create, b"monitor_capture", SCREEN.encode(),

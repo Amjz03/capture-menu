@@ -1,8 +1,8 @@
-# Puts OBS's engine (libobs) beside CaptureMenu.exe: only the files Capture Menu records with, taken from the
+# Puts OBS's engine (libobs) beside ClipXP.exe: only the files ClipXP records with, taken from the
 # official OBS Studio zip (checked against its published SHA-256), and only files OBS Project signed.
-#   pwsh installer\stage_engine.ps1 -Dest dist\CaptureMenu [-Zip OBS-Studio-32.2.2-Windows-x64.zip]
+#   pwsh installer\stage_engine.ps1 -Dest dist\ClipXP [-Zip OBS-Studio-32.2.2-Windows-x64.zip]
 # Layout: <Dest>\obs\ keeps OBS's own (bin\64bit, data, obs-plugins), where capturemenu/engine.py looks;
-# the helpers libobs only looks for beside the running program go beside CaptureMenu.exe.
+# the helpers libobs only looks for beside the running program go beside ClipXP.exe.
 param([Parameter(Mandatory)][string]$Dest, [string]$Zip = "")
 
 $ErrorActionPreference = "Stop"
@@ -17,10 +17,10 @@ $Bin = "obs.dll", "libobs-d3d11.dll", "libobs-winrt.dll", "w32-pthreads.dll", "z
        "avcodec-62.dll", "avdevice-62.dll", "avfilter-11.dll", "avformat-62.dll", "avutil-60.dll",
        "swresample-6.dll", "swscale-9.dll", "librist.dll", "srt.dll", "libx264-164.dll"
 $Helpers = "obs-ffmpeg-mux.exe", "obs-nvenc-test.exe", "obs-amf-test.exe", "obs-qsv-test.exe"
-# Game capture's hook and its helpers: Capture Menu records the screen, never injects into a game
+# Game capture's hook and its helpers: ClipXP records the screen, never injects into a game
 $Skip = "graphics-hook*.dll", "inject-helper*.exe", "get-graphics-offsets*.exe", "*.pdb"
 
-$work = Join-Path ([IO.Path]::GetTempPath()) "CaptureMenu-engine-$ObsVersion"
+$work = Join-Path ([IO.Path]::GetTempPath()) "ClipXP-engine-$ObsVersion"
 if (-not $Zip) {
     $Zip = Join-Path ([IO.Path]::GetTempPath()) "OBS-Studio-$ObsVersion-Windows-x64.zip"
     if (-not (Test-Path $Zip)) {

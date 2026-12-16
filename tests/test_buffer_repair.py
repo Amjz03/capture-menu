@@ -47,7 +47,7 @@ class FakeObs(obs_client.Obs):
 
 
 app = QtWidgets.QApplication([])
-obs_client.BUFFER_DIR = Path(tempfile.mkdtemp()) / "CaptureMenu" / "Buffer"
+obs_client.BUFFER_DIR = Path(tempfile.mkdtemp()) / "ClipXP" / "Buffer"
 obs_client.Obs.start_buffer.__defaults__ = (0.0,)      # no real waiting in the test
 
 

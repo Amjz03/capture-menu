@@ -1,4 +1,4 @@
-/* Capture Menu's site. The app's own rules: a quiet blue-black, white for the thing to press,
+/* ClipXP's site. The app's own rules: a quiet blue-black, white for the thing to press,
    red only where something is being recorded. */
 :root {
   --bg: #0d0e13;
@@ -52,7 +52,7 @@ kbd {
   backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 15px; }
-.brand img { border-radius: 7px; }
+.brand-mark { display: none; }
 .links { display: flex; gap: 28px; }
 .links a { text-decoration: none; color: var(--muted); font-size: 14px; transition: color .2s; }
 .links a:hover, .links a.here { color: var(--ink); }
@@ -501,7 +501,8 @@ html[dir="rtl"] .final::after { background: linear-gradient(270deg, var(--bg-2) 
   .hero-rec { left: 16px; top: 16px; }
   html[dir="rtl"] .hero-rec { right: 16px; }
   .hero-panel { padding: 18px 16px 14px; }
-  .brand span { display: none; }
+  .brand-word { display: none; }
+  .brand-mark { display: block; }
   .grid { grid-template-columns: 1fr; gap: 40px; }
   .try-hint { font-size: 13px; padding: 10px 14px; }
   .inputs .slash { display: none; }

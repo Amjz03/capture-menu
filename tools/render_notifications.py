@@ -44,7 +44,7 @@ rows = [
     ("Recording started", "keyboard", lambda t: t.show_message("Recording started · open the menu and choose Stop to finish", "rec")),
     ("Mic off", "keyboard", lambda t: t.show_message("Mic off · your voice won't be recorded", "info")),
     ("Capture moved to the TV", "keyboard", lambda t: t.show_message("Recording this screen · SAMSUNG", "info")),
-    ("Ready", "keyboard", lambda t: t.show_message("Capture Menu is ready · press ALT+C", "ok")),
+    ("Ready", "keyboard", lambda t: t.show_message("ClipXP is ready · press ALT+C", "ok")),
     ("Storage warning", "keyboard", lambda t: t.show_message("Captures use 214 GB, over your 200 GB limit · delete some in the gallery", "error")),
     ("Long message (wraps to two lines)", "keyboard", lambda t: t.show_message("Couldn't set up OBS automatically, see the README for the manual steps and try again later", "error")),
     ("OBS is closed", "keyboard", lambda t: t.show_message("Can't reach OBS · make sure it's running, then try again", "error")),

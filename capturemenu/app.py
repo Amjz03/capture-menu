@@ -35,6 +35,7 @@ def main():
     cfg = preferences.load_config()
     if Path(cfg["clips_dir"]) == Path(preferences.DEFAULTS["clips_dir"]):
         preferences.move_old_clips(Path(cfg["clips_dir"]))   # 0.0.41: Videos\Clips became Capture Menu Clips
+        preferences.move_old_clips(Path(cfg["clips_dir"]), preferences.RENAMED_CLIPS_DIR)   # 0.0.52: ClipXP Clips
     language.set_language(cfg.get("language", "auto"))
     app = QtWidgets.QApplication(sys.argv)
     if language.is_rtl():
@@ -92,7 +93,7 @@ def main():
         ctl.heal_buffer()
     # (a notice, word for word in English, the button that fixes it, what the button does)
     toast.fixes = [("Can't reach OBS · make sure it's running, then try again", "Start OBS", start_obs),
-                   ("OBS isn't running. Start it to use Capture Menu", "Start OBS", start_obs),
+                   ("OBS isn't running. Start it to use ClipXP", "Start OBS", start_obs),
                    ("OBS can't start recording · open OBS to see why", "Restart OBS", ctl.restart_obs),
                    ("Recording isn't running · try again in a moment", "Start recording", start_obs),
                    ("Recording can't start · update your graphics driver, then try again", "Try again", ctl.restart_obs)]
@@ -119,7 +120,7 @@ def main():
     ctl.copy_file.connect(to_clipboard)
 
     tray = QtWidgets.QSystemTrayIcon(ui_theme.tray_icon())
-    tray.setToolTip(language.tr("Capture Menu is running · {keys} to open", keys=cfg["hotkey"].upper()))
+    tray.setToolTip(language.tr("ClipXP is running · {keys} to open", keys=cfg["hotkey"].upper()))
     tm = QtWidgets.QMenu()
     tm.addAction(language.tr("Open menu"), lambda: menu.show_menu())
     tm.addAction(language.tr("Open gallery"), lambda: gallery.open(fresh=True))
@@ -142,7 +143,7 @@ def main():
             stopped = False
         if not stopped and not ui_widgets.confirm(
                 language.tr("OBS is still recording the last minutes, and nothing deletes the old ones while "
-                            "Capture Menu is closed. Quit anyway?"),
+                            "ClipXP is closed. Quit anyway?"),
                 language.tr("Quit anyway"), language.tr("Keep running")):
             return                             # keep running: it goes on looking after the files
         def finish():
@@ -151,7 +152,7 @@ def main():
                 ctl.obs.shutdown()
             app.quit()
         # a clip being saved, trimmed or made ready to share is finished first: closing now would lose it
-        ctl.when_idle(finish, language.tr("Finishing the clip that's being saved · Capture Menu closes right after"))
+        ctl.when_idle(finish, language.tr("Finishing the clip that's being saved · ClipXP closes right after"))
     tm.addAction(language.tr("Quit"), quit_app)
     tray.setContextMenu(tm)
     tray.activated.connect(lambda r: menu.show_menu()
@@ -227,7 +228,7 @@ def main():
         extra.pressed.connect(act)
         extra_keys.append(extra)       # kept: the shortcut lives as long as its object
         if not extra.valid():
-            problems.append(language.tr("{keys} isn't a shortcut Capture Menu can use · "
+            problems.append(language.tr("{keys} isn't a shortcut ClipXP can use · "
                                         "pick other keys in Settings", keys=spec.upper()))
         elif not extra.start() and runtime.IS_WINDOWS:
             problems.append(language.tr("{keys} is taken by another app · "
@@ -235,7 +236,7 @@ def main():
                                         keys=spec.upper()))
     app._extra_keys = extra_keys
     if not usable:
-        problems.append(language.tr("{keys} isn't a shortcut Capture Menu can use · "
+        problems.append(language.tr("{keys} isn't a shortcut ClipXP can use · "
                                     "pick other keys in Settings", keys=cfg["hotkey"].upper()))
     elif runtime.IS_WINDOWS and not registered:
         problems.append(language.tr("{keys} is taken by another app · "
@@ -248,7 +249,7 @@ def main():
         toast.show_message(problems[0], "error")
         menu.note_problem(problems[0])
     else:
-        toast.show_running(language.tr("Settings saved") if restarted else language.tr("Capture Menu is running"),
+        toast.show_running(language.tr("Settings saved") if restarted else language.tr("ClipXP is running"),
                            language.tr("Press {keys} or {button} to open", keys=keys, button=pad_name))
     if moved_notice:
         def tell_moved():

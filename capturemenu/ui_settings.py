@@ -435,17 +435,17 @@ class Settings(QtWidgets.QWidget):
                   "No notice when the clips drive runs low", custom=lambda v: language.tr("{n} GB", n=v))
         self._section("GENERAL")
         self._row("start_with_windows", "Start with Windows", "bool",
-                  describe=lambda v: "Capture Menu starts when you sign in" if self.ctl.engine else
-                  "Capture Menu and OBS start when you sign in")
+                  describe=lambda v: "ClipXP starts when you sign in" if self.ctl.engine else
+                  "ClipXP and OBS start when you sign in")
         self._row("language", "Language", "choice",
                   [("auto", "Default"), *language.LANGUAGES.items()],
-                  lambda v: "Capture Menu restarts in the new language when you save")
+                  lambda v: "ClipXP restarts in the new language when you save")
         # not a setting: "_" keeps it out of config.json
         self.update_row = self._row("_update", "Updates", "action", describe=lambda v: self._update_describe(),
                                     display=lambda v: self._update_value())
         self.update_row.on_activate = lambda row: self.check_or_install()
         # the website, to send to anyone, and every setting back to how it came: at the end, away from Save
-        share = self._row("_share", "Share Capture Menu", "action",
+        share = self._row("_share", "Share ClipXP", "action",
                           describe=lambda v: "Opens the website, to send its link to anyone",
                           display=lambda v: language.tr("Open the website"))
         share.on_activate = lambda row: QtGui.QDesktopServices.openUrl(QtCore.QUrl(version.SITE))
@@ -599,7 +599,7 @@ class Settings(QtWidgets.QWidget):
         if state == "error":
             return language.tr("Update failed · nothing was installed. Press Enter to try again")
         if state in ("downloading", "ready"):
-            return language.tr("When the download finishes, Capture Menu closes, installs it in the background and opens again")
+            return language.tr("When the download finishes, ClipXP closes, installs it in the background and opens again")
         if state == "checking":
             return ""
         return language.tr("Press Enter to look for a new version. Nothing is installed unless you say so")
@@ -635,8 +635,8 @@ class Settings(QtWidgets.QWidget):
             update_dir = None
             try:
                 updates.update_sha256(rel["size"], rel.get("digest"))
-                update_dir = Path(tempfile.mkdtemp(prefix="CaptureMenu-update-"))
-                out = update_dir / "CaptureMenu-Setup.exe"
+                update_dir = Path(tempfile.mkdtemp(prefix="ClipXP-update-"))
+                out = update_dir / "ClipXP-Setup.exe"
                 updates.download_update(rel["url"], rel["size"], out,
                                 lambda pct: runtime.safe_emit(self.update_event, dict(rel, state="downloading", pct=pct)),
                                 digest=rel["digest"])
@@ -819,7 +819,7 @@ class Settings(QtWidgets.QWidget):
             self.ctl.toast.emit(language.tr("Settings saved"), "ok")
             return
         # a clip being saved, trimmed or made ready to share is finished first: restarting now would lose it
-        self.ctl.when_idle(self._restart, language.tr("Settings saved · Capture Menu restarts once the clip is saved"))
+        self.ctl.when_idle(self._restart, language.tr("Settings saved · ClipXP restarts once the clip is saved"))
 
     def _keep_library(self, new: Path) -> list[str]:
         """The clips folder changes to `new`: nothing is moved. The folder used until now is noted (the
@@ -831,7 +831,7 @@ class Settings(QtWidgets.QWidget):
 
     def _restart(self):
         if self.restart() is False:        # the new copy didn't start: this one goes on, saved settings and all
-            self.ctl.toast.emit(language.tr("Settings saved · restart Capture Menu to use them"), "error")
+            self.ctl.toast.emit(language.tr("Settings saved · restart ClipXP to use them"), "error")
 
     def _listen_hotkey(self, row: ui_widgets.SettingRow):
         row.listening = True
@@ -954,8 +954,8 @@ class Welcome(Settings):
                          lambda v: "The page switches to it right away.")
         lang.changed.connect(self._switch_language)
         self._row("start_with_windows", "Start with Windows?", "bool",
-                  describe=lambda v: ("Capture Menu starts when you sign in" if self.ctl.engine else
-                                      "Capture Menu and OBS start when you sign in") if v else
+                  describe=lambda v: ("ClipXP starts when you sign in" if self.ctl.engine else
+                                      "ClipXP and OBS start when you sign in") if v else
                   "Start it yourself from the Start menu")
         self._row("mic_on", "Record your microphone?", "bool",
                   describe=lambda v: "Your voice goes into your clips." if v else "Clips have the game's sound only.")

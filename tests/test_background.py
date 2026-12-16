@@ -31,7 +31,7 @@ assert b.returncode == 0 and time.time() - t < 15
 assert "VISIBLE ['Toast']" in out, out
 assert "TASKBAR []" in out
 # here OBS isn't installed, so its warning replaces the "running" notice
-assert ("Capture Menu is running" in out and "Press Alt + C or Create to open" in out) or "OBS isn't running" in out
+assert ("ClipXP is running" in out and "Press Alt + C or Create to open" in out) or "OBS isn't running" in out
 print("background PASS")
 # the "running" notice itself
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
@@ -39,6 +39,6 @@ sys.path.insert(0, str(app_dir))
 from PySide6 import QtWidgets
 qa = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
 from capturemenu import ui_notices
-t = ui_notices.Toast(); t.show_running("Capture Menu is running", "Press Alt + C or Create to open")
-assert t.isVisible() and t.thumb.isVisible() and t.title.text() == "Capture Menu is running" and t.path is None
+t = ui_notices.Toast(); t.show_running("ClipXP is running", "Press Alt + C or Create to open")
+assert t.isVisible() and t.thumb.isVisible() and t.title.text() == "ClipXP is running" and t.path is None
 print("running notice PASS")

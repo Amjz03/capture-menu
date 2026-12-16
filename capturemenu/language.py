@@ -22,7 +22,7 @@ _TRANSLATIONS: dict[str, str] = {}
 
 
 def system_language() -> str:
-    """Windows' display language, if Capture Menu has it; English otherwise."""
+    """Windows' display language, if ClipXP has it; English otherwise."""
     if runtime.IS_WINDOWS:
         try:
             primary = ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3FF

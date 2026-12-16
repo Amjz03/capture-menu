@@ -20,11 +20,11 @@ def latest_release(timeout: float = 10) -> dict:
     """The newest release on GitHub: its version, page, and the Setup.exe to download."""
     import urllib.request
     req = urllib.request.Request(f"https://api.github.com/repos/{version.REPO}/releases/latest",
-                                 headers={"User-Agent": f"CaptureMenu/{version.APP_VERSION}",
+                                 headers={"User-Agent": f"ClipXP/{version.APP_VERSION}",
                                           "Accept": "application/vnd.github+json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = json.load(r)
-    asset = next((a for a in data.get("assets", []) if a.get("name") == "CaptureMenu-Setup.exe"), None)
+    asset = next((a for a in data.get("assets", []) if a.get("name") in ("ClipXP-Setup.exe", "CaptureMenu-Setup.exe")), None)
     return {"version": str(data.get("tag_name", "")).lstrip("v"), "page": data.get("html_url", ""),
             "url": asset["browser_download_url"] if asset else None, "size": asset["size"] if asset else 0,
             "digest": asset.get("digest") if asset else None}
@@ -53,9 +53,9 @@ def download_update(url: str, size: int, out: Path, on_progress=None, *, digest:
     import urllib.request
     update_sha256(size, digest)
     if not isinstance(url, str) or not re.fullmatch(
-            rf"https://github\.com/{re.escape(version.REPO)}/releases/download/[^/?#]+/CaptureMenu-Setup\.exe", url):
+            rf"https://github\.com/{re.escape(version.REPO)}/releases/download/[^/?#]+/(?:ClipXP|CaptureMenu)-Setup\.exe", url):
         raise ValueError("unexpected installer URL")
-    req = urllib.request.Request(url, headers={"User-Agent": f"CaptureMenu/{version.APP_VERSION}"})
+    req = urllib.request.Request(url, headers={"User-Agent": f"ClipXP/{version.APP_VERSION}"})
     done, shown = 0, -1
     tmp = None
     try:
@@ -81,7 +81,7 @@ def download_update(url: str, size: int, out: Path, on_progress=None, *, digest:
 
 
 def run_update_installer(exe: Path, *, size: int, digest: str):
-    """Recheck immediately before launch; leave Capture Menu running if launch fails."""
+    """Recheck immediately before launch; leave ClipXP running if launch fails."""
     verify_update(exe, size, digest)
     # before Setup starts, so nothing after it can fail: the watch task mustn't start it mid-install
     runtime.ALIVE.unlink(missing_ok=True)     # (it comes back with the next heartbeat if the launch fails)

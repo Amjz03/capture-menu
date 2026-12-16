@@ -217,7 +217,7 @@ def end_card(p, w, h, alpha, vertical):
     p.setRenderHint(QtGui.QPainter.SmoothPixmapTransform)
     p.drawImage(QRectF(w / 2 - size / 2, cy - size - 40 * s, size, size), icon)
     p.setPen(QtGui.QColor("#ffffff")); p.setFont(font(int(84 * s), QtGui.QFont.Bold))
-    p.drawText(QRectF(0, cy - 20 * s, w, 110 * s), Qt.AlignCenter, "Capture Menu")
+    p.drawText(QRectF(0, cy - 20 * s, w, 110 * s), Qt.AlignCenter, "ClipXP")
     p.setPen(QtGui.QColor("#c9cbd6")); p.setFont(font(int(36 * s), QtGui.QFont.Normal))
     lines = ["Free and open source", "for Windows"] if vertical else ["Free and open source for Windows"]
     y = cy + 95 * s

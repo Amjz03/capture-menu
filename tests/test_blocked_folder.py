@@ -11,7 +11,7 @@ app = QtWidgets.QApplication([])
 work = Path(tempfile.mkdtemp())
 preferences.STATE_PATH = work / "state.json"
 preferences.CONFIG_PATH = work / "config.json"
-catalog.FALLBACK_CLIPS_DIR = work / "Capture Menu"
+catalog.FALLBACK_CLIPS_DIR = work / "ClipXP"
 (work / "Videos").write_text("")            # a file where the folder should be: making it fails,
 blocked = work / "Videos" / "Clips"           # like Controlled folder access refusing it
 assert not catalog.usable_folder(blocked)

@@ -1,9 +1,9 @@
 @echo off
-rem One-click setup for Capture Menu
+rem One-click setup for ClipXP
 if not exist "%~dp0setup.ps1" (
   echo.
   echo   Please extract the zip first:
-  echo   right-click CaptureMenu.zip, choose "Extract All", then run Setup.cmd
+  echo   right-click ClipXP.zip, choose "Extract All", then run Setup.cmd
   echo   from the extracted folder.
   echo.
   pause

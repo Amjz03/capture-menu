@@ -13,7 +13,7 @@ from capturemenu import updates, version, windows
 
 DATA = b"disposable installer fixture, not an executable"
 DIGEST = "sha256:" + hashlib.sha256(DATA).hexdigest()
-URL = f"https://github.com/{version.REPO}/releases/download/v9.9.9/CaptureMenu-Setup.exe"
+URL = f"https://github.com/{version.REPO}/releases/download/v9.9.9/ClipXP-Setup.exe"
 
 
 class Response(io.BytesIO):
@@ -87,7 +87,7 @@ with tempfile.TemporaryDirectory() as folder:
         quit_app.assert_called_once()
     print("prelaunch verification and launch failure PASS (launch mocked)")
 
-    payload = {"tag_name": "v9.9.9", "assets": [{"name": "CaptureMenu-Setup.exe",
+    payload = {"tag_name": "v9.9.9", "assets": [{"name": "ClipXP-Setup.exe",
                "browser_download_url": URL, "size": len(DATA), "digest": DIGEST}]}
     with patch("urllib.request.urlopen", return_value=Response(json.dumps(payload).encode())):
         assert updates.latest_release()["digest"] == DIGEST

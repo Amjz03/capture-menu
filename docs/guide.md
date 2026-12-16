@@ -1,6 +1,6 @@
-# Capture Menu guide
+# ClipXP guide
 
-Everything about using and setting up Capture Menu. Back to the [README](../README.md).
+Everything about using and setting up ClipXP. Back to the [README](../README.md).
 
 - [Install details](#install-details)
 - [Using it](#using-it): [the bar](#the-bar) · [controller](#with-a-controller) · [viewer](#viewer) · [trim](#trim) · [sound](#sound) · [share](#share) · [gallery](#gallery) · [more](#more)
@@ -12,16 +12,16 @@ Everything about using and setting up Capture Menu. Back to the [README](../READ
 
 Setup does all of this by itself:
 
-- installs Capture Menu to `%LOCALAPPDATA%\Programs\CaptureMenu`
-- installs **FFmpeg** if you don't have it (everything Capture Menu records with comes with it)
-- adds Capture Menu to the Start menu and to Windows startup, and starts it
+- installs ClipXP to `%LOCALAPPDATA%\Programs\ClipXP`
+- installs **FFmpeg** if you don't have it (everything ClipXP records with comes with it)
+- adds ClipXP to the Start menu and to Windows startup, and starts it
 - checks everything, and if something isn't ready, offers a log that says what to fix
 
-**Nothing else to install or keep open.** Capture Menu records with a recording engine built into it (OBS Studio's, see [Credits](../THIRD-PARTY-NOTICES.md)): no second program, no window. If you use OBS Studio yourself, it's never changed, closed or restarted.
+**Nothing else to install or keep open.** ClipXP records with a recording engine built into it (OBS Studio's, see [Credits](../THIRD-PARTY-NOTICES.md)): no second program, no window. If you use OBS Studio yourself, it's never changed, closed or restarted.
 
-**First start.** Capture Menu sets recording up for your PC: your main screen's resolution at 60 FPS, the best encoder for your graphics card (RTX 40/50: AV1, older NVIDIA: HEVC, AMD/Intel: their hardware encoder), a bitrate that suits the resolution, and MP4 recordings. You'll see *Setting up recording · 2560×1440 · 60 FPS · NVENC AV1 8000 Kbps*, then *Ready to record*. If your graphics card can't run that encoder, it moves to the next one by itself.
+**First start.** ClipXP sets recording up for your PC: your main screen's resolution at 60 FPS, the best encoder for your graphics card (RTX 40/50: AV1, older NVIDIA: HEVC, AMD/Intel: their hardware encoder), a bitrate that suits the resolution, and MP4 recordings. You'll see *Setting up recording · 2560×1440 · 60 FPS · NVENC AV1 8000 Kbps*, then *Ready to record*. If your graphics card can't run that encoder, it moves to the next one by itself.
 
-**Always on, out of the way.** Capture Menu starts with Windows and runs in the background with no window or taskbar button. A notice says *Capture Menu is running* when the PC starts, and its icon sits next to the clock: click it to open the bar, right-click for the gallery, Settings or Quit. Only one copy runs at a time.
+**Always on, out of the way.** ClipXP starts with Windows and runs in the background with no window or taskbar button. A notice says *ClipXP is running* when the PC starts, and its icon sits next to the clock: click it to open the bar, right-click for the gallery, Settings or Quit. Only one copy runs at a time.
 
 ## Using it
 
@@ -55,7 +55,7 @@ Press **Alt + C** in a game or on the desktop. A bar slides up along the bottom 
 **A folder per game.** Captures are saved by the game (or app) on screen when you press the shortcut:
 
 ```
-Videos\Capture Menu Clips\
+Videos\ClipXP Clips\
 ├── Cyberpunk 2077\
 ├── Elden Ring\
 └── Desktop\        ← captures taken outside a game
@@ -115,7 +115,7 @@ Press **T**. A filmstrip appears with two handles:
 | Enter | Save as a new clip (the original stays) |
 | Esc | Cancel |
 
-**Replace original** keeps only the trimmed part and sends the full clip to the Recycle Bin. Trims are frame-exact, encoded on the GPU in the same format as the original. When that isn't possible, Capture Menu makes a fast lossless cut instead, which may start a second or two early.
+**Replace original** keeps only the trimmed part and sends the full clip to the Recycle Bin. Trims are frame-exact, encoded on the GPU in the same format as the original. When that isn't possible, ClipXP makes a fast lossless cut instead, which may start a second or two early.
 
 ### Sound
 
@@ -181,11 +181,11 @@ Open it from the **Settings** tile at the end of the bar, **,** on the keyboard,
 - **Library:** clips folder, screenshots folder (the clips folder unless you pick another), storage warning, low-space warning. Changing the clips folder moves nothing: the captures in the old folder stay there and stay in the gallery, with their favorites and titles.
 - **General:** start with Windows, language (Default, which follows Windows, English or العربية), updates.
 
-The page shows how much drive space the last minutes take. Saving restarts Capture Menu (after a clip that's being saved or trimmed is finished); a changed recording setting applies as it starts again. Sounds, rumble, the warnings, the REC indicator, *Record your microphone* and *Start with Windows* apply at once, with no restart. The video format never asks for more than your graphics card can do (AV1 on an older card falls back to HEVC).
+The page shows how much drive space the last minutes take. Saving restarts ClipXP (after a clip that's being saved or trimmed is finished); a changed recording setting applies as it starts again. Sounds, rumble, the warnings, the REC indicator, *Record your microphone* and *Start with Windows* apply at once, with no restart. The video format never asks for more than your graphics card can do (AV1 on an older card falls back to HEVC).
 
 ### `config.json`
 
-The Settings page writes to `config.json` in the install folder. You can also edit it while Capture Menu is closed. A typo in it never stops Capture Menu: the defaults are used, a notice says so, and your file is kept as `config.broken.json`; a single value that can't be used falls back to its default.
+The Settings page writes to `config.json` in the install folder. You can also edit it while ClipXP is closed. A typo in it never stops ClipXP: the defaults are used, a notice says so, and your file is kept as `config.broken.json`; a single value that can't be used falls back to its default.
 
 | Setting | What it does |
 |---|---|
@@ -194,7 +194,7 @@ The Settings page writes to `config.json` in the install folder. You can also ed
 | `hotkey` | The shortcut, e.g. `alt+c`, `ctrl+shift+f8` or `f9` |
 | `hotkey_screenshot` / `hotkey_record` | Shortcuts that take a screenshot, or start / stop a recording, without the bar. Empty = none |
 | `durations_seconds` | The lengths shown in Save recent, in seconds |
-| `clips_dir` | Where clips and recordings go. Empty = `Videos\Capture Menu Clips` (captures in the old `Videos\Clips` move there by themselves) |
+| `clips_dir` | Where clips and recordings go. Empty = `Videos\ClipXP Clips` (captures in the old `Videos\Clips` move there by themselves) |
 | `screenshots_dir` | Where screenshots go. Empty = the clips folder |
 | `library_dirs` | Clips folders you used before, still shown in the gallery. Settings adds the old folder when you change the clips folder; remove one here to stop showing it |
 | `language` | `auto` (same as Windows), `en` or `ar` |
@@ -205,14 +205,14 @@ The Settings page writes to `config.json` in the install folder. You can also ed
 | `double_press_ms` | How soon the second press must come, 150 to 600 (default `350`). The bar waits this long after one press, so lower opens it sooner |
 | `capture_screen` | `follow`: records the screen your game is on; or one screen, as picked in Settings |
 | `mic_device` | `default`: Windows' microphone; or a microphone's id, as picked in Settings |
-| `engine` | `libobs` (default): the recording engine built into Capture Menu. `obs`: OBS Studio over its WebSocket instead, as before 0.0.50 (it must be installed in `%LOCALAPPDATA%\CaptureMenu\OBS`) |
+| `engine` | `libobs` (default): the recording engine built into ClipXP. `obs`: OBS Studio over its WebSocket instead, as before 0.0.50 (it must be installed in `%LOCALAPPDATA%\ClipXP\OBS`) |
 | `obs_display_source` | With `engine` `obs`: the OBS Display Capture source to switch. Empty = the first one |
 | `obs_auto_setup` | `true`: set recording up for this PC on first run |
 | `voice_track` | Record your voice on its own audio track |
 | `sounds` / `rumble` | Sound cues / controller vibration |
 | `storage_warn_gb` | Warn past this many GB of captures; `0` = never |
 | `low_space_gb` | Warn when the clips drive has less than this many GB free; `0` = never |
-| `start_with_windows` | Start Capture Menu when you sign in |
+| `start_with_windows` | Start ClipXP when you sign in |
 
 **Fixing a game's folder name.** The name comes from the game's exe. If a game shows up as something odd (like `Shipping`), map its exe name; find it in Task Manager → right-click the game → **Go to details**:
 
@@ -225,11 +225,11 @@ The Settings page writes to `config.json` in the install folder. You can also ed
 
 ### HDR
 
-With **HDR** on **Auto** (the default), clips are recorded in HDR (10-bit, Rec.2100 PQ) whenever Windows HDR is on for your main screen and the video format is AV1 or HEVC; otherwise in normal colours. Capture Menu checks this when it starts, and sets recording up again when it changes. HDR clips keep their HDR when trimmed. Copies you share, thumbnails and previews are converted to normal colours, so they look right on phones, Discord and WhatsApp instead of grey and washed out. Set **HDR** to **Off** to always record normal colours.
+With **HDR** on **Auto** (the default), clips are recorded in HDR (10-bit, Rec.2100 PQ) whenever Windows HDR is on for your main screen and the video format is AV1 or HEVC; otherwise in normal colours. ClipXP checks this when it starts, and sets recording up again when it changes. HDR clips keep their HDR when trimmed. Copies you share, thumbnails and previews are converted to normal colours, so they look right on phones, Discord and WhatsApp instead of grey and washed out. Set **HDR** to **Off** to always record normal colours.
 
 ## Performance
 
-The last minutes are kept on your drive, not in RAM: Capture Menu records all the time into a hidden folder (`%LOCALAPPDATA%\CaptureMenu\Buffer`), a new file every minute, and Capture Menu deletes what's older than you keep. Saving joins the files it needs without re-encoding, so clips are the same quality and save in about a second. The space it takes is roughly bitrate × length, and never grows past it. At 1440p / 60 FPS:
+The last minutes are kept on your drive, not in RAM: ClipXP records all the time into a hidden folder (`%LOCALAPPDATA%\ClipXP\Buffer`), a new file every minute, and ClipXP deletes what's older than you keep. Saving joins the files it needs without re-encoding, so clips are the same quality and save in about a second. The space it takes is roughly bitrate × length, and never grows past it. At 1440p / 60 FPS:
 
 | Kept | AV1 8000 Kbps (default) | HEVC 12000 Kbps |
 |---|---|---|
@@ -237,9 +237,9 @@ The last minutes are kept on your drive, not in RAM: Capture Menu records all th
 | 20 min | ~1.2 GB | ~1.8 GB |
 | 30 min | ~1.8 GB | ~2.7 GB |
 
-Capture Menu records the whole time it runs. Once a minute it checks the recording and starts it again if it stopped writing (a graphics driver update or reset can do that). If Capture Menu itself crashes, Windows starts it again within about 5 minutes. **Quit** stops the recording.
+ClipXP records the whole time it runs. Once a minute it checks the recording and starts it again if it stopped writing (a graphics driver update or reset can do that). If ClipXP itself crashes, Windows starts it again within about 5 minutes. **Quit** stops the recording.
 
-Capture Menu, recording included, uses about 1% of the CPU, and around 1.2 GB of memory (most of it the graphics card's encoder). The video player loads only when you open a clip, and FFmpeg (thumbnails, trims, share copies) runs at below-normal priority so it never takes CPU from your game.
+ClipXP, recording included, uses about 1% of the CPU, and around 1.2 GB of memory (most of it the graphics card's encoder). The video player loads only when you open a clip, and FFmpeg (thumbnails, trims, share copies) runs at below-normal priority so it never takes CPU from your game.
 
 Clips are AV1 on recent cards. VLC, Chrome and Discord play them; the Windows Photos app needs the free *AV1 Video Extension* from the Microsoft Store. Choose HEVC in Settings if you share to apps that don't accept AV1.
 
@@ -250,6 +250,6 @@ Clips are AV1 on recent cards. VLC, Chrome and Discord play them; the Windows Ph
 - **"Alt + C is taken by another app".** Pick another shortcut in Settings, or use the controller or the tray icon.
 - **Clips record twice.** Turn off the NVIDIA app's Instant Replay (`Alt + Z` → Settings).
 - **1080p monitor?** Recording at 1440p adds no detail; choose 1080p in Settings.
-- **It froze.** If Capture Menu stops responding for more than 6 seconds, it writes where it was stuck to `crash.log`. Send that file with your report.
-- **Logs.** `capture_menu.log`, `crash.log` and `setup.log` are in `%LOCALAPPDATA%\Programs\CaptureMenu`.
+- **It froze.** If ClipXP stops responding for more than 6 seconds, it writes where it was stuck to `crash.log`. Send that file with your report.
+- **Logs.** `clipxp.log`, `crash.log` and `setup.log` are in `%LOCALAPPDATA%\Programs\ClipXP`.
 

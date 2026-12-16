@@ -53,7 +53,7 @@ SKIP_DIRS = {".thumbs", "Shared"}   # thumbnails and share copies aren't capture
 # Where captures go when Windows won't let us use the chosen folder. Windows Security's
 # "Controlled folder access" guards Videos, Documents, Pictures, Music and Desktop from apps it
 # doesn't know, but not the user folder itself.
-FALLBACK_CLIPS_DIR = Path.home() / "Capture Menu"
+FALLBACK_CLIPS_DIR = Path.home() / "ClipXP"
 
 
 def usable_folder(path: Path) -> bool:

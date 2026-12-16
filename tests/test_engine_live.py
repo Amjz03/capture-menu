@@ -1,6 +1,6 @@
 """The controller on OBS's engine inside the app, for real: the last minutes, saves of every length, the double
 press, a recording, a screenshot, the screen followed, an encoder that won't start. Everything goes to a
-temporary folder (clips, Buffer, state), so a Capture Menu that's running is left alone.
+temporary folder (clips, Buffer, state), so a ClipXP that's running is left alone.
 
     <python with OBS's helpers beside it> tests/test_engine_live.py <repo> [seconds to record first]
 

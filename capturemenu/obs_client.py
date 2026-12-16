@@ -24,9 +24,9 @@ class BufferDisabled(Exception):
 
 
 # The last minutes are kept on disk, not in OBS's RAM replay buffer: OBS records all the time,
-# split into a new file every SPLIT_SECONDS, and Capture Menu deletes what's older than it keeps.
+# split into a new file every SPLIT_SECONDS, and ClipXP deletes what's older than it keeps.
 # A hidden folder in AppData, away from the clips, so nobody deletes it by accident.
-BUFFER_DIR = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "CaptureMenu" / "Buffer"
+BUFFER_DIR = runtime.DATA_DIR / "Buffer"
 SPLIT_SECONDS = 60
 FILE_OUTPUT = "simple_file_output"
 
@@ -187,7 +187,7 @@ class Obs:
         self.set_colours(plan.get("force_sdr", False), plan.get("vivid"))
         return changed
 
-    VIVID = "Capture Menu colour"
+    VIVID = "Capture Menu colour"   # an OBS filter name saved in OBS's scenes: renaming it would leave the old one behind
 
     def set_colours(self, force_sdr: bool, boost: dict | None):
         """force_sdr: Windows turns an HDR screen into normal colours, as its own screenshots do
@@ -439,7 +439,7 @@ COLOUR_BOOST = {
 
 def obs_plan(cfg: dict, width: int, height: int, encoder: str, obs_version: str, hdr: bool = False,
              white: int | None = None) -> dict:
-    """The OBS settings Capture Menu wants: video size/FPS and simple-output profile keys.
+    """The OBS settings ClipXP wants: video size/FPS and simple-output profile keys.
     With voice_track on, recordings get 3 audio tracks: 1 = everything, 2 = game, 3 = mic.
     OBS's Simple mode only writes extra tracks with a quality preset (not "same as stream"),
     so the buffer is capped by size instead of bitrate. white is Windows' SDR white level (nits)
@@ -485,16 +485,16 @@ def obs_plan(cfg: dict, width: int, height: int, encoder: str, obs_version: str,
     }
 
 
-# Capture Menu runs its own OBS, a portable copy Setup unpacks here: its settings, scenes and logs stay in
+# ClipXP runs its own OBS, a portable copy Setup unpacks here: its settings, scenes and logs stay in
 # its own folder and it runs beside the player's own OBS (if they have one), which is never touched.
-OBS_DIR = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "CaptureMenu" / "OBS"
+OBS_DIR = runtime.DATA_DIR / "OBS"
 OBS_EXE = OBS_DIR / "bin" / "64bit" / "obs64.exe"
 OBS_CONFIG = OBS_DIR / "config" / "obs-studio"
 
 
 def stop_old_buffer(our_port: int):
-    """Until 0.0.41 Capture Menu recorded with the player's own OBS. If that OBS still records the last
-    minutes into BUFFER_DIR (it was running when Capture Menu updated), only that recording stops:
+    """Until 0.0.41 ClipXP recorded with the player's own OBS. If that OBS still records the last
+    minutes into BUFFER_DIR (it was running when ClipXP updated), only that recording stops:
     nothing else in their OBS changes, and it stays open."""
     ws = Path(os.environ.get("APPDATA", str(Path.home()))) / "obs-studio" / "plugin_config" / "obs-websocket" / "config.json"
     try:
@@ -524,7 +524,7 @@ def obs_pids() -> list[int]:
     if not runtime.IS_WINDOWS:
         return []
     r = media.run_quiet(["tasklist", "/FI", "IMAGENAME eq obs64.exe", "/FO", "CSV", "/NH"])
-    ours = os.path.normcase(str(OBS_EXE.relative_to(OBS_DIR.parent.parent)))   # CaptureMenu\OBS\bin\64bit\obs64.exe
+    ours = os.path.normcase(str(OBS_EXE.relative_to(OBS_DIR.parent.parent)))   # ClipXP\OBS\bin\64bit\obs64.exe
     return [pid for pid in map(int, re.findall(r'^"obs64\.exe","(\d+)"', r.stdout, re.M | re.I))
             if os.path.normcase(windows.process_path(pid)).endswith(os.sep + ours)]
 
@@ -553,7 +553,7 @@ def launch_obs(exe: str | Path):
 
 
 def start_obs() -> bool:
-    """Starts our OBS hidden in the tray (Capture Menu starts its recording)."""
+    """Starts our OBS hidden in the tray (ClipXP starts its recording)."""
     exe = find_obs_exe()
     if not exe:
         runtime.log.warning("OBS not found: %s", OBS_EXE)

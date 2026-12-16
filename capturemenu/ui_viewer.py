@@ -1237,14 +1237,14 @@ class Viewer(QtWidgets.QWidget):
             self.show_item()
 
     def _show_in_folder(self):
-        """File Explorer opens on top with the capture selected; Capture Menu stays where it is underneath."""
+        """File Explorer opens on top with the capture selected; ClipXP stays where it is underneath."""
         if self.player is not None:
             self.player.pause()
         ui_theme.make_room_above()
         self.ctl.reveal(self.current)
 
     def _step_out(self, open_it):
-        """Shows the capture in another app (its folder, a video player): Capture Menu gets out of the
+        """Shows the capture in another app (its folder, a video player): ClipXP gets out of the
         way first, the gallery behind too, so that app isn't covered."""
         path = self.current
         self._release()

@@ -1,4 +1,4 @@
-// The try-it demo: Capture Menu's Create bar, rebuilt from the app's own sizes, icons (Lucide), button
+// The try-it demo: ClipXP's Create bar, rebuilt from the app's own sizes, icons (Lucide), button
 // prompts (PromptFont) and wording (assets/lang/ar.json), on a 1920 × 1080 screen scaled to fit.
 // Everything the bar does works: the duration picker, screenshot, record / stop, mic, the recent
 // captures, All captures, Settings, the notices, the double press, keys, mouse and controllers.

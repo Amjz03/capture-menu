@@ -39,7 +39,7 @@ IS_WINDOWS = sys.platform == "win32"
 def configure_logging():
     logging.getLogger("obsws_python").setLevel(logging.CRITICAL)
     logging.basicConfig(
-        filename=APP_DIR / "capture_menu.log",
+        filename=APP_DIR / "clipxp.log",
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(message)s",
     )
@@ -62,11 +62,20 @@ def safe_emit(signal, *args):
 ASSETS = BUNDLE_DIR / "assets"
 
 
-# While Capture Menu runs, OBS records the last minutes and only Capture Menu deletes the old ones,
+# While ClipXP runs, OBS records the last minutes and only ClipXP deletes the old ones,
 # so it must not stay closed after a crash (or being ended in Task Manager). It touches ALIVE every
 # minute and deletes it on Quit; a scheduled task starts it with --watch every few minutes, and that
-# copy goes on only when ALIVE says Capture Menu was running in this Windows session and went silent.
-ALIVE = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "CaptureMenu" / "alive"
+# copy goes on only when ALIVE says ClipXP was running in this Windows session and went silent.
+def data_dir() -> Path:
+    """%LOCALAPPDATA%\\ClipXP: the last minutes, our OBS, the alive mark. Up to 0.0.51 it was ...\\CaptureMenu;
+    Setup renames it while the app is stopped. Until then (or if the rename failed) the old one is used."""
+    base = Path(os.environ.get("LOCALAPPDATA", str(Path.home())))
+    old = base / "CaptureMenu"
+    return old if old.is_dir() and not (base / "ClipXP").exists() else base / "ClipXP"
+
+
+DATA_DIR = data_dir()
+ALIVE = DATA_DIR / "alive"
 SILENT = 150          # seconds without a touch: closed without Quit
 
 
@@ -79,7 +88,7 @@ def touch_alive():
 
 
 def came_back_needed(now: float | None = None, boot: float | None = None) -> bool:
-    """--watch: start Capture Menu again? Not after Quit (no ALIVE), not while it runs (touched
+    """--watch: start ClipXP again? Not after Quit (no ALIVE), not while it runs (touched
     lately), not after a restart of Windows (touched before it: starting with Windows decides)."""
     try:
         seen = ALIVE.stat().st_mtime

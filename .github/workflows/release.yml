@@ -1,7 +1,7 @@
 name: Release
 
-# Builds CaptureMenu-Setup.exe (CaptureMenu.exe + installer, no Python needed) and
-# CaptureMenu.zip (the Python version, no tests or screenshots), and publishes them as a release.
+# Builds ClipXP-Setup.exe (ClipXP.exe + installer, no Python needed) and
+# ClipXP.zip (the Python version, no tests or screenshots), and publishes them as a release.
 # Three ways to start it: change the VERSION file on main (e.g. to v0.0.2), run it from the
 # Actions tab with a version, or push a tag that starts with "v".
 # Signing requires an approved SignPath project/policy and certificate, plus SIGNPATH_API_TOKEN
@@ -78,28 +78,28 @@ jobs:
           sed -i "s/^APP_VERSION = \"[^\"]*\"/APP_VERSION = \"${TAG#v}\"/" capturemenu/version.py
           grep -n "^APP_VERSION" capturemenu/version.py
 
-      - name: Build CaptureMenu.exe
+      - name: Build ClipXP.exe
         if: steps.version.outputs.skip != 'true'
         run: |
           python -m pip install --disable-pip-version-check -q -r requirements.txt pyinstaller
-          python -m PyInstaller --noconfirm --windowed --name CaptureMenu --icon assets/icon.ico \
+          python -m PyInstaller --noconfirm --windowed --name ClipXP --icon assets/icon.ico \
             --add-data "assets;assets" --collect-submodules capturemenu --collect-all sdl2dll --collect-all obsws_python capture_menu.py
-          test -f dist/CaptureMenu/CaptureMenu.exe
+          test -f dist/ClipXP/ClipXP.exe
 
-      - name: Put OBS's engine beside CaptureMenu.exe
+      - name: Put OBS's engine beside ClipXP.exe
         if: steps.version.outputs.skip != 'true'
         shell: pwsh
-        run: installer/stage_engine.ps1 -Dest dist/CaptureMenu
+        run: installer/stage_engine.ps1 -Dest dist/ClipXP
 
-      - name: Upload CaptureMenu.exe for signing
+      - name: Upload ClipXP.exe for signing
         id: unsigned-app
         if: steps.version.outputs.skip != 'true' && env.SIGN == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: CaptureMenu-unsigned
-          path: dist/CaptureMenu/CaptureMenu.exe
+          name: ClipXP-unsigned
+          path: dist/ClipXP/ClipXP.exe
 
-      - name: Sign CaptureMenu.exe
+      - name: Sign ClipXP.exe
         if: steps.version.outputs.skip != 'true' && env.SIGN == 'true'
         uses: signpath/github-action-submit-signing-request@v3
         with:
@@ -111,15 +111,15 @@ jobs:
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: signed/app
 
-      - name: Put the signed CaptureMenu.exe in place
+      - name: Put the signed ClipXP.exe in place
         if: steps.version.outputs.skip != 'true' && env.SIGN == 'true'
         shell: pwsh
         run: |
-          $sig = Get-AuthenticodeSignature signed/app/CaptureMenu.exe
-          if ($sig.Status -ne 'Valid') { throw "CaptureMenu.exe signature: $($sig.Status)" }
-          Copy-Item signed/app/CaptureMenu.exe dist/CaptureMenu/CaptureMenu.exe -Force
+          $sig = Get-AuthenticodeSignature signed/app/ClipXP.exe
+          if ($sig.Status -ne 'Valid') { throw "ClipXP.exe signature: $($sig.Status)" }
+          Copy-Item signed/app/ClipXP.exe dist/ClipXP/ClipXP.exe -Force
 
-      - name: Build CaptureMenu-Setup.exe
+      - name: Build ClipXP-Setup.exe
         if: steps.version.outputs.skip != 'true'
         env:
           TAG: ${{ steps.version.outputs.tag }}
@@ -127,17 +127,17 @@ jobs:
           ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
           [ -f "$ISCC" ] || choco install innosetup -y --no-progress
           "$ISCC" //Q "//DAppVersion=${TAG#v}" installer/installer.iss
-          ls -la Output/CaptureMenu-Setup.exe
+          ls -la Output/ClipXP-Setup.exe
 
-      - name: Upload CaptureMenu-Setup.exe for signing
+      - name: Upload ClipXP-Setup.exe for signing
         id: unsigned-setup
         if: steps.version.outputs.skip != 'true' && env.SIGN == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: CaptureMenu-Setup-unsigned
-          path: Output/CaptureMenu-Setup.exe
+          name: ClipXP-Setup-unsigned
+          path: Output/ClipXP-Setup.exe
 
-      - name: Sign CaptureMenu-Setup.exe
+      - name: Sign ClipXP-Setup.exe
         if: steps.version.outputs.skip != 'true' && env.SIGN == 'true'
         uses: signpath/github-action-submit-signing-request@v3
         with:
@@ -149,29 +149,35 @@ jobs:
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: signed/setup
 
-      - name: Put the signed CaptureMenu-Setup.exe in place
+      - name: Put the signed ClipXP-Setup.exe in place
         if: steps.version.outputs.skip != 'true' && env.SIGN == 'true'
         shell: pwsh
         run: |
-          $sig = Get-AuthenticodeSignature signed/setup/CaptureMenu-Setup.exe
-          if ($sig.Status -ne 'Valid') { throw "CaptureMenu-Setup.exe signature: $($sig.Status)" }
-          Copy-Item signed/setup/CaptureMenu-Setup.exe Output/CaptureMenu-Setup.exe -Force
+          $sig = Get-AuthenticodeSignature signed/setup/ClipXP-Setup.exe
+          if ($sig.Status -ne 'Valid') { throw "ClipXP-Setup.exe signature: $($sig.Status)" }
+          Copy-Item signed/setup/ClipXP-Setup.exe Output/ClipXP-Setup.exe -Force
 
-      - name: Build CaptureMenu.zip
+      - name: Build ClipXP.zip
         if: steps.version.outputs.skip != 'true'
         run: |
-          mkdir -p out/CaptureMenu
+          mkdir -p out/ClipXP
           cp -r assets capturemenu capture_menu.py config.json requirements.txt README.md LICENSE THIRD-PARTY-NOTICES.md licenses \
-                installer/Setup.cmd installer/setup.ps1 installer/Uninstall.cmd installer/uninstall.ps1 out/CaptureMenu/
-          cd out && 7z a -bso0 ../CaptureMenu.zip CaptureMenu
+                installer/Setup.cmd installer/setup.ps1 installer/Uninstall.cmd installer/uninstall.ps1 out/ClipXP/
+          cd out && 7z a -bso0 ../ClipXP.zip ClipXP
+
+      - name: Same Setup under the old name, for 0.0.51 and older
+        if: steps.version.outputs.skip != 'true'
+        # their update check looks for CaptureMenu-Setup.exe in the latest release
+        run: cp Output/ClipXP-Setup.exe Output/CaptureMenu-Setup.exe
 
       - name: Attest where the release files came from
         if: steps.version.outputs.skip != 'true'
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
+            Output/ClipXP-Setup.exe
             Output/CaptureMenu-Setup.exe
-            CaptureMenu.zip
+            ClipXP.zip
 
       - name: Publish the release
         if: steps.version.outputs.skip != 'true'
@@ -180,17 +186,17 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           cat > notes.md <<'NOTES'
-          **Install:** download **`CaptureMenu-Setup.exe`** below and double-click it. That's it.
+          **Install:** download **`ClipXP-Setup.exe`** below and double-click it. That's it.
 
-          It installs Capture Menu, plus FFmpeg if you don't have it, and starts Capture Menu with Windows. The recording engine comes with it: no Python, no other program needed. Already installed? Run the new Setup to update; your settings are kept. To remove it: Windows Settings → Apps → Capture Menu → Uninstall.
+          It installs ClipXP, plus FFmpeg if you don't have it, and starts ClipXP with Windows. The recording engine comes with it: no Python, no other program needed. Already installed? Run the new Setup to update; your settings are kept. To remove it: Windows Settings → Apps → ClipXP → Uninstall.
 
           If Windows shows "Windows protected your PC", choose **More info → Run anyway**.
 
-          To check this file was built here from this repository's code: `gh attestation verify CaptureMenu-Setup.exe --repo Amjz03/capture-menu`
+          To check this file was built here from this repository's code: `gh attestation verify ClipXP-Setup.exe --repo Amjz03/capture-menu`
 
           Press **Alt + C** (or **Create** on the controller) to open the menu.
 
-          <sub>`CaptureMenu.zip` is the Python version for tinkering: extract it and run `Setup.cmd`.</sub>
+          <sub>`ClipXP.zip` is the Python version for tinkering: extract it and run `Setup.cmd`.</sub>
           NOTES
-          gh release create "$TAG" Output/CaptureMenu-Setup.exe CaptureMenu.zip --target "$GITHUB_SHA" \
-            --title "Capture Menu $TAG" --notes-file notes.md
+          gh release create "$TAG" Output/ClipXP-Setup.exe Output/CaptureMenu-Setup.exe ClipXP.zip --target "$GITHUB_SHA" \
+            --title "ClipXP $TAG" --notes-file notes.md

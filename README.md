@@ -1,8 +1,9 @@
-<p align="center">
-  <img src="docs/icon.png" width="96" alt="">
-</p>
-
-<h1 align="center">Capture Menu</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/ClipXP.svg">
+    <img src="assets/brand/ClipXP-LightBG.svg" width="320" alt="ClipXP">
+  </picture>
+</h1>
 
 <p align="center">
   A PS5-style Create button for Windows.<br>
@@ -45,7 +46,7 @@
 - **One-click install:** the recording engine is built in and set up for your PC automatically: no second program, no window, nothing else to install but FFmpeg.
 
 <p align="center">
-  <img src="docs/poster.jpg" alt="Capture Menu over Call of Duty and Red Dead Redemption 2">
+  <img src="docs/poster.jpg" alt="ClipXP over Call of Duty and Red Dead Redemption 2">
 </p>
 
 | | | |
@@ -55,7 +56,7 @@
 
 ## Install
 
-1. Download **`CaptureMenu-Setup.exe`** from the [latest release](https://github.com/Amjz03/capture-menu/releases/latest).
+1. Download **`ClipXP-Setup.exe`** (`CaptureMenu-Setup.exe` up to 0.0.51) from the [latest release](https://github.com/Amjz03/capture-menu/releases/latest).
 2. Double-click it and press **Install**. The first time takes a minute or two.
 
 That's it: press **Alt + C** in a game. No admin rights and no Python needed.
@@ -68,9 +69,9 @@ winget install Amjz03.CaptureMenu
 
 > **"Windows protected your PC"?** Click **More info → Run anyway**. Windows shows this for any app that isn't from the Store.
 
-**Update:** when a new version is out, a notice says so. Click it, or open Settings → General → **Updates**, and press Enter to install. Capture Menu restarts by itself and keeps your settings and captures. Nothing is downloaded until you press.
+**Update:** when a new version is out, a notice says so. Click it, or open Settings → General → **Updates**, and press Enter to install. ClipXP restarts by itself and keeps your settings and captures. Nothing is downloaded until you press.
 
-**Remove:** Windows **Settings → Apps → Installed apps → Capture Menu → Uninstall**. Your captures and FFmpeg stay.
+**Remove:** Windows **Settings → Apps → Installed apps → ClipXP → Uninstall**. Your captures and FFmpeg stay.
 
 ## Using it
 
@@ -80,7 +81,7 @@ Every capture shows a notification; click it to watch, trim, change the voice/ga
 
 The [guide](docs/guide.md) has every key and controller button, the Settings page and `config.json`, disk use, and troubleshooting.
 
-**Quick fixes:** if the bar doesn't show over a game, set the game to **Borderless** or **Windowed Fullscreen**. If clips record twice, turn off the NVIDIA app's Instant Replay. Logs are in `%LOCALAPPDATA%\Programs\CaptureMenu`.
+**Quick fixes:** if the bar doesn't show over a game, set the game to **Borderless** or **Windowed Fullscreen**. If clips record twice, turn off the NVIDIA app's Instant Replay. Logs are in `%LOCALAPPDATA%\Programs\ClipXP`.
 
 ## Development
 
@@ -95,7 +96,7 @@ Release files are built only by that workflow on GitHub Actions, from the code i
 Every release file carries a signed [build attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations) that records which commit and workflow run built it. To check a download yourself, with the [GitHub CLI](https://cli.github.com/):
 
 ```powershell
-gh attestation verify CaptureMenu-Setup.exe --repo Amjz03/capture-menu
+gh attestation verify ClipXP-Setup.exe --repo Amjz03/capture-menu
 ```
 
 It fails if the file was changed after GitHub Actions built it, or was built anywhere else.
@@ -107,7 +108,7 @@ The updater checks every download against the SHA-256 that GitHub lists for the 
 
 ## Privacy
 
-Capture Menu records on your own PC. The only thing it sends out is a request to GitHub for the latest version number when it starts and once an hour, with nothing about you or your PC in it. Updates download only when you choose to install one. Your clips and screenshots stay on your PC (apart from what you send to your phone over your own Wi-Fi).
+ClipXP records on your own PC. The only thing it sends out is a request to GitHub for the latest version number when it starts and once an hour, with nothing about you or your PC in it. Updates download only when you choose to install one. Your clips and screenshots stay on your PC (apart from what you send to your phone over your own Wi-Fi).
 
 ## Credits and license
 
@@ -115,4 +116,4 @@ Capture Menu records on your own PC. The only thing it sends out is a request to
 - Interface icons: [Lucide](https://lucide.dev), ISC License (`assets/LUCIDE-LICENSE.txt`).
 - Recording: [OBS Studio](https://obsproject.com/)'s engine (GPL-2.0-or-later) and [FFmpeg](https://ffmpeg.org/) (as OBS builds it: GPL-3.0-or-later).
 
-Capture Menu is free software under the [GNU General Public License, version 2 or later](LICENSE). The release files also carry OBS Studio's engine, FFmpeg and other libraries, so as distributed they're under the GPL version 3 or later. Every third-party part, its license and where its source is: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+ClipXP is free software under the [GNU General Public License, version 2 or later](LICENSE). The release files also carry OBS Studio's engine, FFmpeg and other libraries, so as distributed they're under the GPL version 3 or later. Every third-party part, its license and where its source is: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Capture Menu is now ClipXP:** a new name and icon in the app, the tray, Setup and the website. Updating keeps everything: your settings, your clips (Videos\Capture Menu Clips becomes Videos\ClipXP Clips, moved on the same drive, nothing copied or overwritten), Start with Windows and the last minutes being kept. Captures in a folder you chose yourself stay where they are.
+
 ## 0.0.51 · 2026-12-05
 
 - **Updating with Setup works again when Capture Menu was running:** Setup could stop with "DeleteFile failed; code 5. Access is denied", and Try again kept failing, because Capture Menu started itself again in the middle of the update. Setup now makes sure it stays closed until the update is done.

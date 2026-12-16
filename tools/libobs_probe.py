@@ -1,11 +1,11 @@
 """Experiment: record a replay with libobs inside this process, with no OBS window and no WebSocket.
 
-Capture Menu today starts its own copy of OBS Studio and drives it over obs-websocket. This script checks
-whether the same engine (libobs, the core of OBS) can run inside Capture Menu instead: it starts libobs,
+ClipXP today starts its own copy of OBS Studio and drives it over obs-websocket. This script checks
+whether the same engine (libobs, the core of OBS) can run inside ClipXP instead: it starts libobs,
 captures the screen and the sound, keeps a replay buffer for a few seconds and saves it as an MP4.
 
-It touches nothing of Capture Menu: it only reads the portable OBS that Setup already unpacked
-(%LOCALAPPDATA%\\CaptureMenu\\OBS) and writes its clip and log to a folder of its own.
+It touches nothing of ClipXP: it only reads the portable OBS that Setup already unpacked
+(%LOCALAPPDATA%\\ClipXP\\OBS) and writes its clip and log to a folder of its own.
 
     py -3 tools\\libobs_probe.py                 record 15 s with your Settings, save the last 10 s
     py -3 tools\\libobs_probe.py --resolution 1080p --fps 120 --quality max --codec av1
@@ -13,12 +13,12 @@ It touches nothing of Capture Menu: it only reads the portable OBS that Setup al
 
 Every choice in Settings is here: resolution (native, 1440p, 1080p, 720p), frame rate (30, 60, 120),
 quality (light, balanced, high, max), codec (auto, av1, hevc, h264) and the voice on its own track. By default
-each one is read from your Capture Menu settings, and the size, bitrate and encoder are worked out by the
+each one is read from your ClipXP settings, and the size, bitrate and encoder are worked out by the
 same code the app uses today (obs_client), so the clip can be compared with one the app saves.
     py -3 tools\\libobs_probe.py --obs "C:\\Program Files\\obs-studio"
 
 One OBS helper, obs-ffmpeg-mux.exe, writes the MP4 files, and libobs only looks for it beside the program
-that runs (here: python.exe; in the built app: CaptureMenu.exe). If it is not there, the script says so;
+that runs (here: python.exe; in the built app: ClipXP.exe). If it is not there, the script says so;
 --put-mux copies it there (the only file it writes outside its own folder).
 
 Windows 10/11, 64-bit Python. Layouts follow libobs 32 (libobs/obs.h, callback/calldata.h).
@@ -69,7 +69,7 @@ TASK_HANDLER = C.CFUNCTYPE(None, c_void_p, c_void_p, c_bool)           # obs_tas
 
 # Plugins the replay needs: screen (win-capture), sound (win-wasapi), encoders and the replay buffer itself.
 MODULES = ["win-capture", "win-wasapi", "obs-nvenc", "obs-ffmpeg", "obs-qsv11", "obs-x264"]
-# Capture Menu's encoder names (OBS Simple mode's) -> libobs encoder ids, newest first where OBS renamed them.
+# ClipXP's encoder names (OBS Simple mode's) -> libobs encoder ids, newest first where OBS renamed them.
 ENCODER_IDS = {
     "nvenc": ["obs_nvenc_h264_tex", "jim_nvenc"],
     "nvenc_hevc": ["obs_nvenc_hevc_tex", "jim_hevc_nvenc"],
@@ -92,7 +92,7 @@ HELPERS = [MUX, "obs-nvenc-test.exe", "obs-amf-test.exe", "obs-qsv-test.exe"]
 
 
 def default_obs() -> Path:
-    return Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "CaptureMenu" / "OBS"
+    return Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "ClipXP" / "OBS"
 
 
 def running_exe() -> Path:
@@ -264,7 +264,7 @@ def rerun_from_private_python(folder: Path, bin_dir: Path, log) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--obs", type=Path, default=default_obs(), help="an OBS Studio folder (default: Capture Menu's own)")
+    ap.add_argument("--obs", type=Path, default=default_obs(), help="an OBS Studio folder (default: ClipXP's own)")
     ap.add_argument("--out", type=Path, default=Path.home() / "Videos" / "libobs-probe", help="where the clip and log go")
     ap.add_argument("--seconds", type=int, default=15, help="how long to record before saving")
     ap.add_argument("--keep", type=int, default=10, help="length of the replay buffer, in seconds")
@@ -313,7 +313,7 @@ def main() -> int:
                 return rerun_from_private_python(a.out / "python", bin_dir, log)
         else:
             log(f"{MUX} is not beside {running_exe()}: libobs could record but not write the MP4.")
-            log("Run again with --put-mux to copy it there (in the built app it simply ships beside CaptureMenu.exe).")
+            log("Run again with --put-mux to copy it there (in the built app it simply ships beside ClipXP.exe).")
             return 2
 
     clock = time.perf_counter()
