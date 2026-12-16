@@ -19,7 +19,8 @@ print("boot PASS")
 from unittest.mock import patch, MagicMock
 from clipxp import preferences, windows
 if runtime.IS_WINDOWS:
-    import winreg
+    import importlib, winreg
+    promote = importlib.reload(windows).promote_tray_icon   # the real one: the release runner stubs it out
     state = {"tray_promoted": True}
     root = MagicMock(); root.__enter__.return_value = root
     entry = MagicMock(); entry.__enter__.return_value = entry
@@ -30,8 +31,8 @@ if runtime.IS_WINDOWS:
             patch.object(winreg, "QueryInfoKey", return_value=(1,)), patch.object(winreg, "EnumKey", return_value="k"), \
             patch.object(winreg, "QueryValueEx", return_value=(rf"C:\x\{exe}", 1)), \
             patch.object(winreg, "SetValueEx") as promoted:
-        windows.promote_tray_icon()
+        promote()
         assert promoted.call_count == 1 and state["tray_promoted"] == exe.lower(), state
-        windows.promote_tray_icon()                      # done for this name: the player's later choice stays
+        promote()                      # done for this name: the player's later choice stays
         assert promoted.call_count == 1
     print("tray icon per program name PASS")
