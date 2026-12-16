@@ -29,7 +29,7 @@ Setup does all of this by itself:
 
 ### The bar
 
-Press **Alt + C** in a game or on the desktop. A bar slides up along the bottom of the screen, like the PS5 Create menu, so the game stays visible above it. Next to the game's name a green pill says the last minutes are being kept. The tiles: Save recent, Screenshot, Record and Mic (it says **On** in green or **Off** in red); your latest captures, each with its name and when; then All captures and Settings.
+Press **Alt + C** in a game or on the desktop. A bar slides up along the bottom of the screen, so the game stays visible above it. Next to the game's name a green pill says the last minutes are being kept. The tiles: Save recent, Screenshot, Record and Mic (it says **On** in green or **Off** in red); your latest captures, each with its name and when; then All captures and Settings.
 
 | Key | Action |
 |---|---|
@@ -65,7 +65,7 @@ A recording goes to the game it **started** in, even if you stop it somewhere el
 
 ### With a controller
 
-Press **Create** on a DualSense (the small button left of the touchpad), just like on the PS5. Xbox and most other controllers work too.
+Press **Create** on a DualSense (the small button left of the touchpad). Xbox and most other controllers work too.
 
 | Button (DualSense / Xbox) | In the bar | In the viewer | While trimming |
 |---|---|---|---|

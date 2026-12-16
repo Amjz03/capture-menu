@@ -401,7 +401,7 @@ class Settings(QtWidgets.QWidget):
         self._row("controller_button", "Controller button", "choice",
                   [("create", "Create / View"), ("ps", "PS / Xbox button"), ("touchpad", "Touchpad"),
                    ("mute", "Mute / Share")],
-                  lambda v: "The button that opens the menu, like Create on the PS5")
+                  lambda v: "The button that opens the menu")
         self._row("controller_hold_ms", "Open the menu with", "choice", [(0, "A press"), (400, "A hold")],
                   lambda v: "Hold keeps a quick tap for the game, if it uses the same button",
                   custom=lambda v: language.tr("A hold ({n} ms)", n=v))
@@ -986,7 +986,7 @@ class Welcome(Settings):
         self._row("controller_button", "Which controller button opens it?", "choice",
                   [("create", "Create / View"), ("ps", "PS / Xbox button"), ("touchpad", "Touchpad"),
                    ("mute", "Mute / Share")],
-                  lambda v: "Like Create on the PS5.")
+                  lambda v: "View on an Xbox controller.")
         # a game that uses the same button (View opens the map in many games on an Xbox pad) keeps its tap
         self._row("controller_hold_ms", "Open it with a press or a hold?", "choice", [(0, "A press"), (400, "A hold")],
                   lambda v: "Hold keeps a quick tap for the game, if it uses the same button",

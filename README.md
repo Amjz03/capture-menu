@@ -6,7 +6,6 @@
 </h1>
 
 <p align="center">
-  A PS5-style Create button for Windows.<br>
   Press <b>Alt + C</b> (or <b>Create</b> on your controller) to save the last minutes of gameplay, take a screenshot or record, without leaving the game.<br>
   Press it twice to save the last 30 seconds right away. Free, no account, no ads.
 </p>
@@ -35,14 +34,14 @@
 
 - **Save recent gameplay** from the last 30 minutes, kept on your drive (not in RAM): the last 15 s, 30 s, 1, 3, 5, 15 or 30 minutes, or everything. See them as a strip of pictures and move the clip earlier or later before it's saved.
 - **Screenshot and record** from the same bar, with a small REC timer while you record.
-- **A folder per game**, detected automatically, like the PS5. Clips and screenshots can go to different drives or folders.
+- **A folder per game**, detected automatically. Clips and screenshots can go to different drives or folders.
 - **Check it right away:** a viewer with play, skip and frame-exact trim.
 - **Your voice louder or quieter, per clip:** your voice and the game are recorded on their own tracks, so each clip's balance can be changed afterwards, and changed back.
 - **Share in one step:** Discord (10 / 50 / 500 MB), your phone by QR code, or a copy that plays everywhere, straight to the clipboard, with or without your voice.
 - **Gallery** grouped into Today, This week and earlier, with favorites, titles, notes, sizes, sorting and multi-delete.
 - **Works with a controller:** DualSense, Xbox and most others, with on-screen hints that match.
 - **Follows your game** across monitors and TVs, or always records the screen you pick. The menu shows in your clips and screen shares, but never in its own screenshots.
-- **English and Arabic:** the whole interface, mirrored right to left in Arabic, like the PS5.
+- **English and Arabic:** the whole interface, mirrored right to left in Arabic.
 - **One-click install:** the recording engine is built in and set up for your PC automatically: no second program, no window, nothing else to install but FFmpeg.
 
 <p align="center">

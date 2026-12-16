@@ -30,7 +30,7 @@ SolidCompression=yes
 CloseApplications=no
 
 [Messages]
-WelcomeLabel2=This installs ClipXP, a PS5-style Create button for Windows.%n%nIt records with OBS's engine, which comes with it: no OBS Studio needed (your own OBS, if you have one, isn't touched). It installs FFmpeg if you don't have it.
+WelcomeLabel2=This installs ClipXP: save the last minutes of any game with Alt + C or your controller.%n%nIt records with OBS's engine, which comes with it: no OBS Studio needed (your own OBS, if you have one, isn't touched). It installs FFmpeg if you don't have it.
 FinishedLabel=ClipXP is installed and running (its icon is next to the clock).%n%nPress Alt + C in a game, or Create on your controller.
 
 [InstallDelete]

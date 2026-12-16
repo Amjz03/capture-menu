@@ -10,7 +10,7 @@ PackageName: ClipXP
 PackageUrl: https://github.com/Amjz03/capture-menu
 License: GPL-2.0-or-later
 LicenseUrl: https://github.com/Amjz03/capture-menu/blob/main/LICENSE
-ShortDescription: A PS5-style Create button for Windows. Save the last minutes of gameplay, take screenshots and record with Alt + C or your controller.
+ShortDescription: Save the last minutes of gameplay, take screenshots and record with Alt + C or your controller.
 Description: |-
   ClipXP keeps the last 30 minutes of your game in a replay buffer. Press Alt + C, or Create / View on a
   PlayStation or Xbox controller, to open a bar over the game and save the last 15 seconds up to 30 minutes,

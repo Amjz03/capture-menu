@@ -126,7 +126,7 @@ def glyph_font(px):
 
 CREATE = ui_theme.glyph("sony-dualsense-share")
 CAPTIONS = [  # (from, to, pieces); a piece in [] is a button glyph
-    (0.0, 2.6, ["The PS5 Create button,", "\n", "on your PC"]),
+    (0.0, 2.6, ["Save the last 30 minutes", "\n", "of any game"]),
     (2.6, 4.0, ["Press ", f"[{CREATE}]", " or Alt + C"]),
     (4.0, 6.2, ["Save the last minute", "\n", "you just played"]),
     (6.2, 8.4, ["Saved. Keep playing."]),
