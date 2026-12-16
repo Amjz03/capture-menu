@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.0.52 · 2026-12-16
+
+- **From 0.0.51, update once by hand:** 0.0.51 can't find this update by itself (it looks for the old name), so download ClipXP-Setup.exe from the website and run it. It moves the old install to the new name with everything in it.
 
 - **A new name and icon, ClipXP,** in the app, the tray, Setup and the website. Updating keeps everything: your settings, your clips (moved to Videos\ClipXP Clips on the same drive, nothing copied or overwritten), Start with Windows and the last minutes being kept. Captures in a folder you chose yourself stay where they are.
 

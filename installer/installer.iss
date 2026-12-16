@@ -15,6 +15,8 @@ AppPublisher=Amjz03
 AppPublisherURL=https://github.com/Amjz03/clipxp
 DefaultDirName={localappdata}\Programs\ClipXP
 DisableDirPage=yes
+; 0.0.51 and older were in ...\Programs\CaptureMenu: PrepareToInstall renames that folder, so don't reuse it
+UsePreviousAppDir=no
 DisableProgramGroupPage=yes
 DisableReadyPage=yes
 PrivilegesRequired=lowest
@@ -82,6 +84,11 @@ begin
   Result := Pos('/NOSETUP', UpperCase(GetCmdTail)) > 0;
 end;
 
+function OldDir: String;
+begin
+  Result := ExpandConstant('{localappdata}\Programs\CaptureMenu');   // 0.0.51 and older
+end;
+
 procedure StopClipXP;
 var
   Code: Integer;
@@ -92,7 +99,7 @@ begin
   // beside ClipXP.exe stop with it. The player's own OBS is never touched.
   Exec('powershell.exe', '-NoProfile -Command "Remove-Item ($env:LOCALAPPDATA + ''\ClipXP\alive''), ($env:LOCALAPPDATA + ''\CaptureMenu\alive'') -Force -ErrorAction SilentlyContinue; ' +
        'Get-CimInstance Win32_Process | ? { $_.Name -in ''ClipXP.exe'', ''CaptureMenu.exe'' -or ($_.Name -like ''python*.exe'' -and ($_.CommandLine -like ''*run_clipxp.py*'' -or $_.CommandLine -like ''*capture_menu.py*'')) -or ' +
-       '($_.Name -like ''obs-*.exe'' -and $_.ExecutablePath -like ''' + ExpandConstant('{app}') + '\*'') } | % { Stop-Process -Id $_.ProcessId -Force }; ' +
+       '($_.Name -like ''obs-*.exe'' -and ($_.ExecutablePath -like ''' + ExpandConstant('{app}') + '\*'' -or $_.ExecutablePath -like ''' + OldDir + '\*'')) } | % { Stop-Process -Id $_.ProcessId -Force }; ' +
        'foreach ($i in 1..80) { if (-not (Get-Process ClipXP, CaptureMenu -ErrorAction SilentlyContinue)) { break }; Start-Sleep -Milliseconds 250 }"',
        '', SW_HIDE, ewWaitUntilTerminated, Code);
 end;
@@ -101,6 +108,11 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   if not NoSetup then
     StopClipXP;   // an older copy may hold its files open
+  // 0.0.51 and older: their folder (with config.json, the settings) becomes ClipXP's
+  // (renamed if it can be; if not, at least the settings come along)
+  if DirExists(OldDir) and not DirExists(ExpandConstant('{app}')) then
+    if not RenameFile(OldDir, ExpandConstant('{app}')) and ForceDirectories(ExpandConstant('{app}')) then
+      FileCopy(OldDir + '\config.json', ExpandConstant('{app}\config.json'), True);
   Result := '';
 end;
 
