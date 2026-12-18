@@ -299,6 +299,10 @@
   "2026-12-16": {
    "count": 115,
    "uniques": 43
+  },
+  "2026-12-17": {
+   "count": 84,
+   "uniques": 29
   }
  },
  "downloads": {
@@ -2265,6 +2269,72 @@
    },
    "setup_exe": 120,
    "total": 151
+  },
+  "2026-12-18": {
+   "by_release": {
+    "v0.0.41": {
+     "ClipXP-Setup.exe": 6,
+     "ClipXP.zip": 4
+    },
+    "v0.0.42": {
+     "ClipXP-Setup.exe": 6,
+     "ClipXP.zip": 3
+    },
+    "v0.0.43": {
+     "ClipXP-Setup.exe": 4,
+     "ClipXP.zip": 2
+    },
+    "v0.0.44": {
+     "ClipXP-Setup.exe": 4,
+     "ClipXP.zip": 2
+    },
+    "v0.0.45": {
+     "ClipXP-Setup.exe": 10,
+     "ClipXP.zip": 2
+    },
+    "v0.0.46": {
+     "ClipXP-Setup.exe": 4,
+     "ClipXP.zip": 2
+    },
+    "v0.0.47": {
+     "ClipXP-Setup.exe": 11,
+     "ClipXP.zip": 2
+    },
+    "v0.0.48": {
+     "ClipXP-Setup.exe": 2,
+     "ClipXP.zip": 2
+    },
+    "v0.0.49": {
+     "ClipXP-Setup.exe": 7,
+     "ClipXP.zip": 2
+    },
+    "v0.0.50": {
+     "ClipXP-Setup.exe": 23,
+     "ClipXP.zip": 2
+    },
+    "v0.0.51": {
+     "ClipXP-Setup.exe": 31,
+     "ClipXP.zip": 4
+    },
+    "v0.0.52": {
+     "ClipXP-Setup.exe": 2,
+     "ClipXP.zip": 1
+    },
+    "v0.0.53": {
+     "ClipXP-Setup.exe": 2,
+     "ClipXP.zip": 1
+    },
+    "v0.0.54": {
+     "ClipXP-Setup.exe": 5,
+     "ClipXP.zip": 1
+    },
+    "v0.0.55": {
+     "ClipXP-Setup.exe": 6,
+     "ClipXP.zip": 1
+    }
+   },
+   "setup_exe": 123,
+   "total": 154
   }
  },
  "paths": {
@@ -5444,6 +5514,44 @@
     "title": "Overview",
     "uniques": 1
    }
+  ],
+  "2026-12-18": [
+   {
+    "count": 7,
+    "path": "/Amjz03/clipxp",
+    "title": "Overview",
+    "uniques": 1
+   },
+   {
+    "count": 5,
+    "path": "/Amjz03/capture-menu",
+    "title": "Overview",
+    "uniques": 3
+   },
+   {
+    "count": 2,
+    "path": "/Amjz03/capture-menu/releases/tag/v0.0.51",
+    "title": "/releases/tag/v0.0.51",
+    "uniques": 2
+   },
+   {
+    "count": 1,
+    "path": "/Amjz03/clipxp/blob/main/docs/guide.md",
+    "title": "/blob/main/docs/guide.md",
+    "uniques": 1
+   },
+   {
+    "count": 1,
+    "path": "/Amjz03/clipxp/releases",
+    "title": "/releases",
+    "uniques": 1
+   },
+   {
+    "count": 1,
+    "path": "/Amjz03/clipxp/releases/tag/v0.0.51",
+    "title": "/releases/tag/v0.0.51",
+    "uniques": 1
+   }
   ]
  },
  "referrers": {
@@ -6074,6 +6182,18 @@
     "referrer": "github.com",
     "uniques": 1
    }
+  ],
+  "2026-12-18": [
+   {
+    "count": 8,
+    "referrer": "amjz03.github.io",
+    "uniques": 2
+   },
+   {
+    "count": 2,
+    "referrer": "github.com",
+    "uniques": 1
+   }
   ]
  },
  "repo": {
@@ -6081,7 +6201,7 @@
   "stars": 2,
   "watchers": 0
  },
- "updated": "2026-12-17T09:58:28+00:00",
+ "updated": "2026-12-18T09:44:52+00:00",
  "views": {
   "2026-10-03": {
    "count": 0,
@@ -6382,6 +6502,10 @@
   "2026-12-16": {
    "count": 4,
    "uniques": 1
+  },
+  "2026-12-17": {
+   "count": 9,
+   "uniques": 3
   }
  }
 }
