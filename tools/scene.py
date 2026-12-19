@@ -1,6 +1,6 @@
 """Draws a stylised game frame (sky, mountains, city, road, HUD) for mockups.
 
-Set CAPTURE_MENU_SHOTS to a folder of real game screenshots to use those instead. Files are
+Set CLIPXP_SHOTS to a folder of real game screenshots to use those instead. Files are
 picked by palette and seed: "dusk7_nohud.jpg" (a frame without a HUD), then "dusk7.jpg", then
 "dusk.jpg". Game names then come from that folder's games.json, e.g. {"Neon Highway": "Elden Ring"}.
 """
@@ -9,7 +9,7 @@ from pathlib import Path
 from PySide6 import QtGui, QtCore
 from PySide6.QtCore import Qt, QPointF, QRectF
 
-SHOTS = Path(os.environ["CAPTURE_MENU_SHOTS"]) if os.environ.get("CAPTURE_MENU_SHOTS") else None
+SHOTS = Path(os.environ["CLIPXP_SHOTS"]) if os.environ.get("CLIPXP_SHOTS") else None
 GAMES = json.loads((SHOTS / "games.json").read_text(encoding="utf-8")) if SHOTS and (SHOTS / "games.json").exists() else {}
 
 

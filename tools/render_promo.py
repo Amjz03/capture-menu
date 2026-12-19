@@ -2,7 +2,7 @@
 (for YouTube, Reddit, the README) and a 9:16 one (for TikTok, Shorts, Reels).
 
     set QT_QPA_PLATFORM=offscreen
-    set CAPTURE_MENU_SHOTS=<folder of game screenshots>   (optional, see scene.py)
+    set CLIPXP_SHOTS=<folder of game screenshots>   (optional, see scene.py)
     py -3 tools/render_promo.py <repo folder> <out folder>
 """
 import sys, os, time, tempfile, subprocess, shutil

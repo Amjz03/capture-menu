@@ -1,7 +1,7 @@
 """Renders the README poster: games side by side with the real Create bar and notice over them.
 
     set QT_QPA_PLATFORM=offscreen
-    set CAPTURE_MENU_SHOTS=<folder of game screenshots>   (optional, see scene.py)
+    set CLIPXP_SHOTS=<folder of game screenshots>   (optional, see scene.py)
     py -3 tools/render_poster.py <repo folder> <out folder>
 """
 import sys, os, time, tempfile, shutil
