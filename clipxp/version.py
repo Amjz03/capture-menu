@@ -15,4 +15,4 @@ APP_NAME = "ClipXP"
 
 
 REPO = "Amjz03/clipxp"
-SITE = "https://amjz03.github.io/clipxp/"   # the website, opened from Settings to share the app
+SITE = "https://clipxp.app/"   # the website, opened from Settings to share the app

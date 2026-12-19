@@ -90,5 +90,5 @@ tab, heading, card = next(t for t in s.tabs if t[1].text().lower().startswith("c
 tab.click(); app.processEvents()
 assert s.focusWidget().parent() is card and s.detail_title.text() == s.focusWidget().label
 assert "the last 30 min take up to" in s.memory.text(), s.memory.text()
-share.setFocus(); key(Qt.Key_Return); assert opened == ["https://amjz03.github.io/clipxp/"], opened
+share.setFocus(); key(Qt.Key_Return); assert opened == ["https://clipxp.app/"], opened
 print("settings PASS")

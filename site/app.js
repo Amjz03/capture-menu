@@ -385,7 +385,7 @@ document.addEventListener("click", (e) => {
 // ---------------------------------------------------------------- on a phone: the link, for the computer
 // The site's own address (never the .exe), in the visitor's language. Copy says so when it worked;
 // when it can't, the link shows in a field to copy by hand. Share only where the browser has it.
-const SITE = "https://amjz03.github.io/clipxp/";
+const SITE = "https://clipxp.app/";
 // A phone or tablet, and never Windows: a touch screen on a Windows PC (or a Surface in tablet mode)
 // can install ClipXP, so it gets the normal download. iPadOS says "Macintosh", so a Mac
 // with touch points counts as a tablet.

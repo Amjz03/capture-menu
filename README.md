@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://github.com/Amjz03/clipxp/releases/latest"><b>Download</b></a> ·
-  <a href="https://amjz03.github.io/clipxp/">Website</a> ·
+  <a href="https://clipxp.app/">Website</a> ·
   <a href="#install">Install</a> ·
   <a href="#using-it">Using it</a> ·
   <a href="docs/guide.md">Guide</a> ·
