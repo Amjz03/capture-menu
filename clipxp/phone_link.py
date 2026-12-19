@@ -53,7 +53,7 @@ LUT_SIZE = 65
 
 def sdr_lut() -> Path | None:
     """media.TO_SDR baked into a 3D LUT, so the graphics card does the HDR -> normal colours conversion (3x faster,
-    the same colours: 51 dB PSNR against the processor's). Made once from TO_SDR itself, by running it on every
+    the same colours: 43 dB PSNR against the processor's). Made once from TO_SDR itself, by running it on every
     lattice colour (each in a 2x2 block, so the 4:2:0 chroma is the colour's own). For libplacebo's "native" LUT
     on the clip tagged as plain BT.709 (so libplacebo converts nothing itself): in = the 10-bit YCbCr codes / 1023,
     out = the 8-bit result's codes as libplacebo writes them (code * 4 / 1023)."""
@@ -127,9 +127,11 @@ def phone_copy(src: Path, out: Path, fps: bool, sdr: bool, on_progress=None, gam
             tries.append((["-hwaccel", "cuda", "-hwaccel_output_format", "cuda"], nvenc, "hvc1", vf))
         elif pq10(src) and (lut := sdr_lut()) is not None:   # TO_SDR as a LUT on the card (20 s in 4.9 s, was 13.3)
             at = str(lut).replace("\\", "/").replace(":", "\\:")
-            card = ("setparams=color_trc=bt709:color_primaries=bt709:colorspace=bt709:range=tv,"
+            # tagged full range at both ends: libplacebo clamps limited-range output to 16-240 (FFmpeg 9.1), and
+            # TO_SDR's saturation reaches past that; the codes go through as they are, then are tagged tv again
+            card = ("setparams=color_trc=bt709:color_primaries=bt709:colorspace=bt709:range=pc,"
                     f"libplacebo=lut='{at}':lut_type=native:colorspace=bt709:color_primaries=bt709:color_trc=bt709:"
-                    "range=tv:format=yuv420p:dithering=none:peak_detect=0,hwdownload,format=yuv420p")
+                    "range=pc:format=yuv420p:dithering=none:peak_detect=0,hwdownload,format=yuv420p,setparams=range=tv")
             tries.append((["-init_hw_device", "vulkan=vk", "-hwaccel", "vulkan", "-hwaccel_output_format", "vulkan",
                            "-filter_hw_device", "vk"], nvenc + ["-pix_fmt", "yuv420p"], "hvc1",
                           (f"fps={PHONE_FPS}," if fps else "") + card))
